@@ -1015,7 +1015,7 @@
     <section class="game-card" aria-live="polite">
       <!-- Screen 1: Entry -->
       <div id="screen-entry" class="screen active">
-        <span class="eyebrow">🏠 宅家防線檢測中</span>
+        <span class="eyebrow">🇩🇪 宅家防線檢測中</span>
         <div class="mascot-box" id="mascot-entry" aria-hidden="true"></div>
         <h1>出門吃飯嗎</h1>
         <p class="subtitle">給不想換衣服的你，一場只要 30 秒的小冒險。</p>
@@ -1028,7 +1028,7 @@
       <!-- Screen 2: Choice (Left = 是, Right = 否) -->
       <div id="screen-choice" class="screen">
         <div class="mascot-box compact" id="mascot-choice" aria-hidden="true"></div>
-        <div class="speech-bubble" id="choice-bubble">外面陽光剛好，出門吃點熱騰騰的吧～</div>
+        <div class="speech-bubble" id="choice-bubble">外面空氣不錯，穿個外套出門吃點熱呼呼的吧～</div>
         <h2 class="choice-heading">今天要出門吃飯嗎？</h2>
 
         <div class="choice-row">
@@ -1064,7 +1064,7 @@
         </div>
 
         <button type="button" class="btn-link rest-link" id="btn-rest-mode">
-          今天真的身體不舒服／刮風下大雨？
+          今天外面又冷又濕／剛好週日店都沒開？
         </button>
       </div>
 
@@ -1073,10 +1073,10 @@
         <div class="mascot-box compact" id="mascot-rest" aria-hidden="true"></div>
         <h2>今天好好休息也完全沒關係 💛</h2>
         <div class="rest-tips">
-          你已經很棒了！天氣不好或身體累的時候，留在安全的家裡充充電才是正解：<br>
-          • 先喝一大杯溫開水 💧<br>
+          你已經很棒了！德國天氣陰冷、週日店沒開或身體累的時候，留在溫暖的家裡充充電才是正解：<br>
+          • 先泡一杯熱茶、溫水或熱可可 🍵<br>
           • 吃點熱呼呼、容易消化的東西 🥣<br>
-          • 等狀態好了，我們再一起出門冒險！
+          • 等放晴或狀態好了，我們再一起出門冒險！
         </div>
         <div class="stack-actions">
           <button type="button" class="btn btn-mint btn-full btn-row-text" id="btn-back-choice">
@@ -1094,7 +1094,7 @@
         <h2>出門去吃什麼好？</h2>
         <div class="filter-scroll" id="filter-bar" role="group" aria-label="餐點分類">
           <button type="button" class="filter-chip active" data-cat="all">全部</button>
-          <button type="button" class="filter-chip" data-cat="budget">銅板省錢</button>
+          <button type="button" class="filter-chip" data-cat="budget">平價飽足</button>
           <button type="button" class="filter-chip" data-cat="warm">熱騰騰</button>
           <button type="button" class="filter-chip" data-cat="light">散步輕食</button>
           <button type="button" class="filter-chip" data-cat="treat">犒賞自己</button>
@@ -1120,7 +1120,7 @@
 
       <!-- Screen 5: Prep Micro-quests -->
       <div id="screen-prep" class="screen">
-        <div class="target-badge" id="prep-food-badge">🎯 目標：滷肉飯＋燙青菜</div>
+        <div class="target-badge" id="prep-food-badge">🎯 目標：熱騰騰 Döner Kebab</div>
         <h2>解除宅家封印！</h2>
 
         <div class="progress-wrap">
@@ -1190,7 +1190,7 @@
       const NO_STAGES = [
         {
           mood: "no1",
-          bubble: "外送費又要加 45 元欸，出門省起來多加一顆蛋不好嗎？🍳",
+          bubble: "Lieferando 外送費加服務費動輒 €5 起跳欸，省下來去吃個熱騰騰 Döner 不香嗎？🥙",
           yesSub: "省外送費！",
           noSub: "床還在抱我",
           yesScale: 1.03,
@@ -1204,8 +1204,8 @@
         },
         {
           mood: "no2",
-          bubble: "你的腳已經忘記柏油路長什麼樣子了⋯⋯給它們五分鐘散步好嗎？👟",
-          yesSub: "出發覓食！",
+          bubble: "再不出門透透氣，你體內的維他命 D 都要抗議了⋯⋯散步五分鐘也好啦！☀️",
+          yesSub: "補點陽光！",
           noSub: "我再躺一下",
           yesScale: 1.05,
           noScale: 0.87,
@@ -1218,7 +1218,7 @@
         },
         {
           mood: "no3",
-          bubble: "轉角剛起鍋的香氣，外送悶在塑膠袋裡根本吃不到啊！🍜",
+          bubble: "剛出爐的 Brezel、熱 Pho 跟炸薯條，外送悶在紙袋裡根本會變悲劇啊！🍜",
           yesSub: "選我啦！",
           noSub: "外面有風耶",
           yesScale: 1.06,
@@ -1232,7 +1232,7 @@
         },
         {
           mood: "no4",
-          bubble: "只要踏出家門 5 分鐘就算今日英雄！只去超商尋寶也算數！🦸",
+          bubble: "在德國只要套上外套踏出門 5 分鐘就算今日英雄！只去附近超市或麵包店晃一圈也算數！🧥",
           yesSub: "走吧英雄！",
           noSub: "結界快裂了",
           yesScale: 1.07,
@@ -1246,7 +1246,7 @@
         },
         {
           mood: "no5",
-          bubble: "好吧⋯⋯那如果只是「走出去呼吸一口空氣順便看想吃什麼」呢？",
+          bubble: "好吧⋯⋯那如果只是「走出去吸一口德國新鮮空氣，順便看想吃什麼」呢？",
           yesSub: "一起出發！",
           noSub: "好啦…被你說服",
           yesScale: 1.06,
@@ -1261,160 +1261,160 @@
       ];
 
       const FOOD_LIST = [
-        // 銅板省錢 (budget)
+        // 平價飽足 (budget)
         {
-          name: "滷肉飯＋燙青菜",
-          emoji: "🍚",
+          name: "熱騰騰 Döner Kebab",
+          emoji: "🥙",
           cat: "budget",
-          reason: "銅板價就能吃得超滿足，熱騰騰滷汁一淋上去立刻醒過來。",
-          social: "極低（點完安靜開吃）",
-          mapQuery: "滷肉飯"
+          reason: "德國 CP 值王者！烤餅剛夾滿熱肉跟醬料，站著現場啃才是靈魂。",
+          social: "極低（點醬選配料 30 秒搞定）",
+          mapQuery: "Döner Kebab"
         },
         {
-          name: "酥脆鍋貼＋酸辣湯",
-          emoji: "🥟",
+          name: "麵包店剛出爐 Brezel＋三明治",
+          emoji: "🥨",
           cat: "budget",
-          reason: "剛煎好的金黃冰花外皮，外送回家絕對會軟掉，現場吃才神。",
-          social: "極低（畫單結帳就搞定）",
-          mapQuery: "鍋貼"
+          reason: "街角 Bäckerei 香氣太犯規，順便買份酥脆鹼水包當散步獎勵。",
+          social: "極低（指著櫥窗點餐超輕鬆）",
+          mapQuery: "Bäckerei"
         },
         {
-          name: "街角乾麵＋貢丸湯",
-          emoji: "🍜",
+          name: "德式咖哩香腸 Currywurst＋薯條",
+          emoji: "🌭",
           cat: "budget",
-          reason: "最簡單也最療癒的巷口美味，加點辣椒油直接滿血復活。",
-          social: "極低（一個人坐吧台很自在）",
-          mapQuery: "乾麵 麵店"
+          reason: "熱呼呼炸薯條配濃郁咖哩醬，外送一定會濕軟，現買現吃最爽。",
+          social: "極低（外帶邊走邊吃零壓力）",
+          mapQuery: "Currywurst"
         },
         {
-          name: "便利商店尋寶計畫",
-          emoji: "🏪",
+          name: "去 REWE／dm／Späti 散步尋寶",
+          emoji: "🛒",
           cat: "budget",
-          reason: "出門門檻最低的任務！走去晃一圈，挑個新品御飯糰＋飲料。",
-          social: "零壓力（完全不用講話也行）",
-          mapQuery: "便利商店"
+          reason: "出門門檻最低的任務！走去晃一圈挑個新品甜點或飲料就贏了。",
+          social: "零壓力（自助結帳完全免社交）",
+          mapQuery: "Supermarkt"
         },
         // 熱騰騰 (warm)
         {
-          name: "熱騰騰拉麵",
+          name: "越南河粉 Pho（德國救命神湯）",
+          emoji: "🍜",
+          cat: "warm",
+          reason: "冷天來一碗滾燙清甜的牛骨或雞肉湯頭，喝下去瞬間像回到亞洲。",
+          social: "極低（安靜吸麵放空超療癒）",
+          mapQuery: "Pho Vietnamese restaurant"
+        },
+        {
+          name: "日式熱騰騰拉麵 Ramen",
           emoji: "🍥",
           cat: "warm",
-          reason: "濃郁湯頭加上叉燒與溏心蛋，坐進個人隔間吃麵簡直宅宅天堂。",
-          social: "極低（很多店都有單人座）",
-          mapQuery: "拉麵"
+          reason: "濃郁高湯配溏心蛋與叉燒，冷風吹過後坐下來吃一碗最幸福。",
+          social: "極低（一個人坐吧台超自在）",
+          mapQuery: "Ramen"
         },
         {
-          name: "紅燒牛肉麵",
-          emoji: "🥩",
+          name: "亞洲熱炒／炒麵／鍋貼",
+          emoji: "🥟",
           cat: "warm",
-          reason: "大口吸麵配暖胃湯頭，走回家的時候整個人都會發光。",
-          social: "低（點完就能放空滑手機）",
-          mapQuery: "牛肉麵"
+          reason: "想念鍋氣與亞洲調味的時候，現場剛起鍋的熱食絕對比外送強十倍。",
+          social: "低（點完安靜等上菜滑手機）",
+          mapQuery: "Asian restaurant"
         },
         {
-          name: "日式咖哩飯",
+          name: "暖胃咖哩（印度／泰式／日式）",
           emoji: "🍛",
           cat: "warm",
-          reason: "濃醇咖哩配熱白飯零踩雷，是讓心情瞬間變好的溫柔碳水。",
-          social: "極低（一個人吃超常見）",
-          mapQuery: "日式咖哩"
+          reason: "香料熱咖哩配烤餅或白飯，吃完從胃暖到指尖，對抗陰天超有效。",
+          social: "低（專心沾烤餅不用多講話）",
+          mapQuery: "Curry restaurant"
         },
         {
-          name: "韓式石鍋拌飯",
-          emoji: "🥘",
-          cat: "warm",
-          reason: "滋滋作響的焦脆鍋巴只有內用吃得到，順便把今天煩惱拌一拌。",
-          social: "低（邊吃邊看鍋巴很療癒）",
-          mapQuery: "石鍋拌飯 韓式料理"
-        },
-        {
-          name: "暖胃小火鍋",
+          name: "韓式熱湯／石鍋拌飯 Bibimbap",
           emoji: "🍲",
           cat: "warm",
-          reason: "一個人也能開鍋！滾燙高湯＋自助吧，出門吹風後吃最舒服。",
-          social: "極低（專心煮料沒空尷尬）",
-          mapQuery: "小火鍋 個人鍋"
-        },
-        {
-          name: "現煮皮蛋瘦肉粥",
-          emoji: "🥣",
-          cat: "warm",
-          reason: "胃有點累或不想吃太油的時候，這碗熱粥就是溫柔的擁抱。",
-          social: "極低（快閃完食好輕鬆）",
-          mapQuery: "皮蛋瘦肉粥 廣東粥"
+          reason: "滋滋作響的焦脆鍋巴跟熱湯豆腐鍋，是陰冷天最溫柔的重開機鍵。",
+          social: "低（邊吃邊刮鍋巴超舒壓）",
+          mapQuery: "Korean restaurant"
         },
         // 散步輕食 (light)
         {
-          name: "巷弄早午餐吐司",
-          emoji: "🥪",
+          name: "街角窯烤披薩 Pizzeria",
+          emoji: "🍕",
           cat: "light",
-          reason: "走五分鐘去買份香酥熱壓吐司或蛋餅，順便曬五分鐘太陽。",
-          social: "低（外帶邊走或坐窗邊都行）",
-          mapQuery: "早午餐 吐司"
+          reason: "剛出爐的薄脆邊緣與會牽絲的起司，在德國隨便挑一間小店都常常很驚喜。",
+          social: "低（坐在角落慢慢享受熱披薩）",
+          mapQuery: "Pizzeria"
         },
         {
-          name: "清爽壽司／鮭魚丼",
+          name: "清爽壽司／Poke Bowl",
           emoji: "🍣",
           cat: "light",
-          reason: "不油膩又很有滿足感，吃完整個人輕盈又有精神。",
-          social: "極低（平板點餐超友善）",
-          mapQuery: "壽司 鮭魚丼"
+          reason: "不想吃太厚重的時候最剛好，吃完身體輕盈又很有滿足感。",
+          social: "極低（選好料就可以安靜開吃）",
+          mapQuery: "Sushi Poke Bowl"
         },
         {
-          name: "咖啡廳輕食三明治",
+          name: "咖啡廳熱拿鐵＋蛋糕 Kaffee & Kuchen",
           emoji: "☕",
           cat: "light",
-          reason: "找個安靜角落喝杯咖啡吃點輕食，假裝自己是日劇主角。",
-          social: "極低（戴上耳機就是結界）",
-          mapQuery: "咖啡廳 輕食"
+          reason: "學德國人下午去透透氣，找個窗邊角落喝杯熱咖啡戴耳機發呆。",
+          social: "極低（戴上耳機就是專屬結界）",
+          mapQuery: "Cafe"
         },
         {
-          name: "泰式打拋豬飯",
-          emoji: "🌿",
+          name: "現炸鷹嘴豆泥 Falafel 捲餅",
+          emoji: "🧆",
           cat: "light",
-          reason: "微辣開胃又超下飯，配一顆半熟荷包蛋直接拯救低氣壓。",
-          social: "低（快速上菜吃完收工）",
-          mapQuery: "泰式 打拋豬飯"
+          reason: "外酥內軟又滿滿生菜清爽不膩，外帶在路上邊吃邊散步剛剛好。",
+          social: "極低（快速拿餐就搞定）",
+          mapQuery: "Falafel"
         },
         // 犒賞自己 (treat)
         {
-          name: "義式濃郁義大利麵",
+          name: "多汁手作漢堡＋地瓜薯條",
+          emoji: "🍔",
+          cat: "treat",
+          reason: "今天肯套上外套踏出家門就是英雄，值得來份現煎多汁漢堡慶祝！",
+          social: "低（專心對付大漢堡沒空尷尬）",
+          mapQuery: "Burger restaurant"
+        },
+        {
+          name: "巷弄現煮義大利麵 Pasta",
           emoji: "🍝",
           cat: "treat",
-          reason: "今天肯走出家門已經贏過昨天的自己，值得吃盤好麵慶祝！",
-          social: "低（坐下來慢慢享受）",
-          mapQuery: "義大利麵"
+          reason: "熱騰騰醬汁裹滿彈牙麵條，對自己好一點不需要等週末。",
+          social: "低（慢慢捲麵放空超舒服）",
+          mapQuery: "Italian restaurant"
         },
         {
-          name: "脆皮雞排＋鮮奶茶",
+          name: "德式炸豬排 Schnitzel／豬腳",
           emoji: "🍗",
           cat: "treat",
-          reason: "散步買份熱騰騰雞排配上冰涼鮮奶茶，這才叫人間煙火。",
-          social: "極低（買完就能開心邊逛）",
-          mapQuery: "雞排 手搖飲"
+          reason: "偶爾進館子吃頓熱呼呼的道地大餐，外皮酥脆真的要現場吃。",
+          social: "低（享受一下出門的小儀式感）",
+          mapQuery: "German restaurant Schnitzel"
         },
         {
-          name: "鐵板燒套餐",
-          emoji: "🍳",
+          name: "去買杯珍奶＋點心犒賞自己",
+          emoji: "🧋",
           cat: "treat",
-          reason: "看師傅在面前爆炒高麗菜超舒壓，白飯湯品還能免費續。",
-          social: "低（專心看料理秀不用聊天）",
-          mapQuery: "鐵板燒"
+          reason: "出門喝一口熟悉的台灣味珍珠奶茶，瞬間把所有低氣壓趕跑！",
+          social: "極低（點完拿著開心邊逛）",
+          mapQuery: "Bubble Tea"
         },
         {
-          name: "鹹酥雞散步餐",
-          emoji: "🍢",
+          name: "悠閒早午餐 Brunch／鬆餅",
+          emoji: "🥐",
           cat: "treat",
-          reason: "去夜市或街角點幾樣最愛炸物，九層塔香氣一出來什麼煩惱都沒了。",
-          social: "極低（自己夾菜超自在）",
-          mapQuery: "鹹酥雞"
+          reason: "挑一間明亮小店補個陽光與好心情，吃飽整個人都重新開機。",
+          social: "低（窗邊座位發呆超chill）",
+          mapQuery: "Brunch Cafe"
         }
       ];
 
       const QUEST_STEPS = [
-        { text: "離開椅子／床鋪，站起來伸個懶腰", pts: 20 },
-        { text: "換上最輕鬆、不用思考的出門衣服", pts: 20 },
-        { text: "帶上手機、鑰匙、錢包（或悠遊卡）", pts: 20 },
+        { text: "離開椅子／床鋪，伸個大懶腰", pts: 20 },
+        { text: "套上舒服的衣服跟保暖外套（不用打扮！）", pts: 20 },
+        { text: "帶上手機、鑰匙、銀行卡＋一點現金 Bargeld（以防只收現金！）", pts: 20 },
         { text: "穿上鞋子，把手放到門把上！", pts: 40 }
       ];
 
@@ -1916,7 +1916,7 @@
       function applyChoiceStage() {
         if (state.noCount === 0) {
           els.mascotChoice.innerHTML = renderMascot("neutral");
-          els.choiceBubble.textContent = "外面陽光剛好，出門吃點熱騰騰的吧～";
+          els.choiceBubble.textContent = "外面空氣不錯，穿個外套出門吃點熱呼呼的吧～";
           els.yesSub.textContent = "踏出家門！";
           els.noMain.textContent = "否";
           els.noSub.textContent = "想當馬鈴薯";
