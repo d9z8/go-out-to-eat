@@ -305,6 +305,18 @@
       100% { transform: translate(-35%, -32%) rotate(28deg) scale(0.88); opacity: 0; }
     }
 
+    @keyframes weaponWindup {
+      0% { transform: translate(-55%, -105%) rotate(-72deg) scale(1.32); opacity: 1; }
+      50% { transform: translate(-58%, -112%) rotate(-78deg) scale(1.42); opacity: 1; }
+      100% { transform: translate(-54%, -106%) rotate(-68deg) scale(1.36); opacity: 1; }
+    }
+
+    @keyframes targetFlinch {
+      0%, 100% { transform: translateY(0) translateX(0); }
+      25% { transform: translateY(2px) translateX(-2px); }
+      75% { transform: translateY(2px) translateX(2px); }
+    }
+
     @keyframes teamRocketLaunch {
       0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
       20% { transform: translate(-10px, 8px) rotate(-18deg) scale(1.12); opacity: 1; }
@@ -1154,6 +1166,17 @@
       animation: weaponSlam 0.18s ease-out both;
     }
 
+    .bonk-hole.windup .bonk-weapon-fx,
+    .bonk-boss-btn.windup .boss-fx {
+      opacity: 1;
+      animation: weaponWindup 0.22s ease-in-out infinite;
+    }
+
+    .bonk-hole.windup .bonk-target,
+    .bonk-boss-btn.windup .boss-art {
+      animation: targetFlinch 0.12s linear infinite;
+    }
+
     .bonk-hp {
       position: absolute;
       top: 4px;
@@ -1885,7 +1908,7 @@
     (() => {
       "use strict";
 
-      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=13";
+      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=14";
       const SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
       const PROFILE_KEY = "bonk_standalone_profile_v1";
       const CUSTOM_KEY = "bonk_standalone_custom_v1";
@@ -1901,29 +1924,29 @@
 
       const SFX_CLIPS = {
         girlC8: [
-          "assets/sfx/girl_c8_1.m4a?v=13",
-          "assets/sfx/girl_c8_2.m4a?v=13",
-          "assets/sfx/girl_c8_3.m4a?v=13",
-          "assets/sfx/girl_c8_4.m4a?v=13"
+          "assets/sfx/girl_c8_1.m4a?v=14",
+          "assets/sfx/girl_c8_2.m4a?v=14",
+          "assets/sfx/girl_c8_3.m4a?v=14",
+          "assets/sfx/girl_c8_4.m4a?v=14"
         ],
         girlHeavy: [
-          "assets/sfx/girl_heavy_1.m4a?v=13",
-          "assets/sfx/girl_heavy_2.m4a?v=13"
+          "assets/sfx/girl_heavy_1.m4a?v=14",
+          "assets/sfx/girl_heavy_2.m4a?v=14"
         ],
         guyHit: [
-          "assets/sfx/guy_hit_1.m4a?v=13",
-          "assets/sfx/guy_hit_2.m4a?v=13",
-          "assets/sfx/guy_hit_3.m4a?v=13",
-          "assets/sfx/guy_hit_4.m4a?v=13"
+          "assets/sfx/guy_hit_1.m4a?v=14",
+          "assets/sfx/guy_hit_2.m4a?v=14",
+          "assets/sfx/guy_hit_3.m4a?v=14",
+          "assets/sfx/guy_hit_4.m4a?v=14"
         ],
         guyHeavy: [
-          "assets/sfx/guy_beg_1.m4a?v=13",
-          "assets/sfx/guy_beg_2.m4a?v=13",
-          "assets/sfx/guy_beg_3.m4a?v=13",
-          "assets/sfx/guy_beg_4.m4a?v=13"
+          "assets/sfx/guy_beg_1.m4a?v=14",
+          "assets/sfx/guy_beg_2.m4a?v=14",
+          "assets/sfx/guy_beg_3.m4a?v=14",
+          "assets/sfx/guy_beg_4.m4a?v=14"
         ],
-        guyUlt: ["assets/sfx/guy_ult.m4a?v=13"],
-        guyKo: ["assets/sfx/guy_ko.m4a?v=13"]
+        guyUlt: ["assets/sfx/guy_ult.m4a?v=14"],
+        guyKo: ["assets/sfx/guy_ko.m4a?v=14"]
       };
 
       const WAIL_LINES_HIT = [
@@ -2272,8 +2295,11 @@
       let activeGirlSource = null;
       let activeGuySource = null;
       let lastGirlAt = 0;
+      let girlBusyUntil = 0;
       let guyBusyUntil = 0;
       let silentKeeperActive = false;
+      let bossImpactTimeout = null;
+      const holeImpactTimers = Array(9).fill(null);
       const rawClipCache = {};
       const decodedClipCache = {};
       const decodingClips = {};
@@ -2587,6 +2613,14 @@
         warmDecodeAllClips();
       }
 
+      function getEffectiveClipDur(url, fallbackSec) {
+        const buf = url && decodedClipCache[url];
+        if (buf && buf.duration > 0) {
+          return Math.max(0.18, buf.duration - (clipTrimOffset[url] || 0));
+        }
+        return fallbackSec;
+      }
+
       // Synthesized Web Audio SFX + Haptics (zero external files)
       const SoundFX = {
         ensure() {
@@ -2651,76 +2685,77 @@
             return null;
           }
         },
-        noiseBurst(freq = 1400, dur = 0.08, vol = 0.14) {
+        noiseBurst(freq = 1400, dur = 0.08, vol = 0.14, delay = 0) {
           const ctx = this.ensure();
           if (!ctx) return;
           try {
             const buf = this.getNoiseBuffer(ctx);
             if (!buf) return;
+            const start = ctx.currentTime + delay;
             const src = ctx.createBufferSource();
             src.buffer = buf;
             const filter = ctx.createBiquadFilter();
             filter.type = "bandpass";
-            filter.frequency.setValueAtTime(freq, ctx.currentTime);
-            filter.Q.setValueAtTime(1.4, ctx.currentTime);
+            filter.frequency.setValueAtTime(freq, start);
+            filter.Q.setValueAtTime(1.4, start);
             const gain = ctx.createGain();
-            gain.gain.setValueAtTime(vol, ctx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+            gain.gain.setValueAtTime(vol, start);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
             src.connect(filter);
             filter.connect(gain);
             gain.connect(ctx.destination);
-            src.start(ctx.currentTime);
-            src.stop(ctx.currentTime + dur + 0.02);
+            src.start(start);
+            src.stop(start + dur + 0.02);
           } catch (_) {}
         },
         tap() {
           this.tone(520, 0.07, "triangle", 0.07, 0, 620);
           this.vibrate(10);
         },
-        hitWeapon(weaponId, combo = 1) {
+        hitWeapon(weaponId, combo = 1, delay = 0) {
           const boost = Math.min(240, Math.max(0, combo - 1) * 16);
           if (weaponId === "slipper") {
-            this.noiseBurst(1400 + boost * 0.8, 0.075, 0.18);
-            this.tone(480 + boost * 0.4, 0.05, "triangle", 0.11, 0, 170);
-            this.vibrate(16);
+            this.noiseBurst(1400 + boost * 0.8, 0.075, 0.18, delay);
+            this.tone(480 + boost * 0.4, 0.05, "triangle", 0.11, delay, 170);
+            if (delay === 0) this.vibrate(16);
           } else if (weaponId === "pan") {
-            this.tone(620 + boost * 0.25, 0.24, "square", 0.05, 0, 595);
-            this.tone(945 + boost * 0.3, 0.28, "triangle", 0.09, 0.005, 910);
-            this.tone(1420 + boost * 0.4, 0.22, "sine", 0.07, 0.01, 1380);
-            this.noiseBurst(2400, 0.04, 0.07);
-            this.vibrate([18, 12, 16]);
+            this.tone(620 + boost * 0.25, 0.24, "square", 0.05, delay, 595);
+            this.tone(945 + boost * 0.3, 0.28, "triangle", 0.09, delay + 0.005, 910);
+            this.tone(1420 + boost * 0.4, 0.22, "sine", 0.07, delay + 0.01, 1380);
+            this.noiseBurst(2400, 0.04, 0.07, delay);
+            if (delay === 0) this.vibrate([18, 12, 16]);
           } else if (weaponId === "wand") {
-            this.tone(620 + boost, 0.06, "triangle", 0.1, 0, 860 + boost);
-            this.tone(980 + boost, 0.085, "sine", 0.09, 0.04, 1260 + boost);
-            this.vibrate([12, 14, 12]);
+            this.tone(620 + boost, 0.06, "triangle", 0.1, delay, 860 + boost);
+            this.tone(980 + boost, 0.085, "sine", 0.09, delay + 0.04, 1260 + boost);
+            if (delay === 0) this.vibrate([12, 14, 12]);
           } else {
-            this.tone(190 + boost * 0.25, 0.11, "triangle", 0.14, 0, 68);
-            this.tone(420 + boost * 0.5, 0.09, "sine", 0.075, 0.025, 760 + boost * 0.4);
-            this.noiseBurst(600, 0.05, 0.08);
-            this.vibrate(20);
+            this.tone(190 + boost * 0.25, 0.11, "triangle", 0.14, delay, 68);
+            this.tone(420 + boost * 0.5, 0.09, "sine", 0.075, delay + 0.025, 760 + boost * 0.4);
+            this.noiseBurst(600, 0.05, 0.08, delay);
+            if (delay === 0) this.vibrate(20);
           }
         },
-        bonkBoss() {
-          this.tone(440, 0.08, "triangle", 0.09, 0);
-          this.tone(660, 0.09, "triangle", 0.09, 0.05);
-          this.tone(880, 0.14, "triangle", 0.1, 0.1);
-          this.vibrate([20, 20, 30]);
+        bonkBoss(delay = 0) {
+          this.tone(440, 0.08, "triangle", 0.09, delay);
+          this.tone(660, 0.09, "triangle", 0.09, delay + 0.05);
+          this.tone(880, 0.14, "triangle", 0.1, delay + 0.1);
+          if (delay === 0) this.vibrate([20, 20, 30]);
         },
-        ult() {
-          this.noiseBurst(900, 0.12, 0.18);
-          this.tone(180, 0.28, "sawtooth", 0.09, 0, 55);
-          this.tone(523, 0.14, "triangle", 0.11, 0.05);
-          this.tone(784, 0.16, "triangle", 0.11, 0.11);
-          this.tone(1046, 0.26, "triangle", 0.12, 0.17);
-          this.vibrate([40, 25, 50]);
+        ult(delay = 0) {
+          this.noiseBurst(900, 0.12, 0.18, delay);
+          this.tone(180, 0.28, "sawtooth", 0.09, delay, 55);
+          this.tone(523, 0.14, "triangle", 0.11, delay + 0.05);
+          this.tone(784, 0.16, "triangle", 0.11, delay + 0.11);
+          this.tone(1046, 0.26, "triangle", 0.12, delay + 0.17);
+          if (delay === 0) this.vibrate([40, 25, 50]);
         },
-        launchKo() {
-          this.tone(380, 0.42, "sine", 0.11, 0, 1900);
-          this.tone(2093, 0.26, "triangle", 0.1, 0.42, 2093);
-          this.tone(523, 0.16, "triangle", 0.1, 0.48);
-          this.tone(659, 0.18, "triangle", 0.1, 0.55);
-          this.tone(1046, 0.34, "triangle", 0.11, 0.62);
-          this.vibrate([35, 25, 35, 25, 100]);
+        launchKo(delay = 0) {
+          this.tone(380, 0.42, "sine", 0.11, delay, 1900);
+          this.tone(2093, 0.26, "triangle", 0.1, delay + 0.42, 2093);
+          this.tone(523, 0.16, "triangle", 0.1, delay + 0.48);
+          this.tone(659, 0.18, "triangle", 0.1, delay + 0.55);
+          this.tone(1046, 0.34, "triangle", 0.11, delay + 0.62);
+          if (delay === 0) this.vibrate([35, 25, 35, 25, 100]);
         },
         beatTick(step, intense = false) {
           if (step % 2 === 0) {
@@ -2919,13 +2954,13 @@
           }
         },
         playPackWail(pack = "c8", intensity = "hit", isPreview = false) {
-          if (state.muted || !state.wailEnabled) return false;
+          if (state.muted || !state.wailEnabled) return { impactSec: 0 };
           ensurePlaybackAudioSession();
           startSilentAudioKeeper();
           const nowMs = Date.now();
 
           if (pack === "cry") {
-            if (!isPreview && intensity === "hit" && nowMs - lastPackWailAt < 180) return true;
+            if (!isPreview && intensity === "hit" && nowMs - lastPackWailAt < 180) return { impactSec: 0 };
             lastPackWailAt = nowMs;
             const guyPool = intensity === "ko"
               ? SFX_CLIPS.guyKo
@@ -2938,12 +2973,14 @@
             const rate = (intensity === "ko" || isPreview) ? 1.0 : 0.97 + Math.random() * 0.06;
             if (!this.playBufferChannel(guyUrl, "guy", 0, rate, 1.0)) {
               warmDecodeClip(guyUrl);
-              return this.playFallbackHtmlAudio(guyUrl);
+              this.playFallbackHtmlAudio(guyUrl);
             }
-            return true;
+            return { impactSec: 0 };
           }
 
-          // Dual-channel 2-beat Korean C8 choreography (Girl 0ms -> Guy +160ms/+240ms)
+          // Real-life 2-beat non-overlapping choreography:
+          // Beat 1 (0ms): Girl raises weapon & shouts C8!
+          // Beat 2 (impactSec): Weapon smashes + jerk flinches/squishes + Korean male begs (ZERO overlap!)
           const girlPool = intensity === "hit" ? SFX_CLIPS.girlC8 : SFX_CLIPS.girlHeavy;
           const guyPool = intensity === "ko"
             ? SFX_CLIPS.guyKo
@@ -2955,36 +2992,40 @@
 
           const girlUrl = this.pickNextClip(girlPool, `girl:${intensity}`);
           const guyUrl = this.pickNextClip(guyPool, `guy:${intensity}`);
-          let playedAny = false;
-
-          // Channel 1: Girl C8 right at 0.000s impact
-          if (isPreview || intensity !== "hit" || nowMs - lastGirlAt >= 110) {
-            lastGirlAt = nowMs;
-            const gRate = isPreview ? 1.0 : 0.98 + Math.random() * 0.06;
-            if (this.playBufferChannel(girlUrl, "girl", 0, gRate, 1.0)) {
-              playedAny = true;
-            } else {
-              warmDecodeClip(girlUrl);
-              playedAny = this.playFallbackHtmlAudio(girlUrl) || playedAny;
-            }
-          }
-
-          // Channel 2: Young Korean male begging hardware-scheduled after impact
           const isBig = isPreview || intensity === "heavy" || intensity === "ult" || intensity === "ko";
-          if (isBig || nowMs >= guyBusyUntil) {
-            const delaySec = intensity === "hit" ? 0.16 : 0.24;
-            guyBusyUntil = nowMs + (intensity === "hit" ? 520 : 1200);
+          const shouldShoutGirl = isBig || nowMs >= girlBusyUntil;
+
+          if (shouldShoutGirl) {
+            const rawDur = getEffectiveClipDur(girlUrl, intensity === "hit" ? 0.34 : 0.48);
+            const impactSec = intensity === "hit"
+              ? Math.max(0.24, Math.min(0.40, rawDur - 0.02))
+              : Math.max(0.36, Math.min(0.56, rawDur - 0.02));
+            lastGirlAt = nowMs;
+            girlBusyUntil = nowMs + Math.round(impactSec * 1000) + 40;
+            guyBusyUntil = nowMs + Math.round((impactSec + 0.55) * 1000);
+
+            const gRate = isPreview ? 1.0 : 0.98 + Math.random() * 0.06;
+            if (!this.playBufferChannel(girlUrl, "girl", 0, gRate, 1.0)) {
+              warmDecodeClip(girlUrl);
+              this.playFallbackHtmlAudio(girlUrl);
+            }
+
             const mRate = (intensity === "ko" || isPreview) ? 1.0 : 0.97 + Math.random() * 0.06;
-            if (this.playBufferChannel(guyUrl, "guy", delaySec, mRate, 0.96)) {
-              playedAny = true;
-            } else {
+            if (!this.playBufferChannel(guyUrl, "guy", impactSec + 0.02, mRate, 0.98)) {
               warmDecodeClip(guyUrl);
-              if (isBig && !playedAny) {
-                playedAny = this.playFallbackHtmlAudio(guyUrl) || playedAny;
-              }
+            }
+            return { impactSec };
+          }
+
+          // Super-fast rapid mash while girl is mid-shout: instant visual hit, no voice overlap
+          if (nowMs >= guyBusyUntil) {
+            guyBusyUntil = nowMs + 520;
+            const mRate = 0.97 + Math.random() * 0.06;
+            if (!this.playBufferChannel(guyUrl, "guy", 0.06, mRate, 0.96)) {
+              warmDecodeClip(guyUrl);
             }
           }
-          return playedAny;
+          return { impactSec: 0 };
         },
         playSpeechWail(intensity = "hit", combo = 1, isPreview = false) {
           if (state.muted || !state.wailEnabled) return;
@@ -3122,15 +3163,17 @@
           }
         },
         wail(intensity = "hit", combo = 1, isPreview = false) {
-          if (state.muted || !state.wailEnabled) return;
+          if (state.muted || !state.wailEnabled) return { impactSec: 0 };
           if (state.wailMode === "speech") {
             this.playSpeechWail(intensity, combo, isPreview);
+            return { impactSec: 0 };
           } else if (state.wailMode === "record") {
             this.playRecordedWail(intensity, combo, isPreview);
+            return { impactSec: 0 };
           } else if (state.wailMode === "cry") {
-            this.playPackWail("cry", intensity, isPreview);
+            return this.playPackWail("cry", intensity, isPreview);
           } else {
-            this.playPackWail("c8", intensity, isPreview);
+            return this.playPackWail("c8", intensity, isPreview);
           }
         },
         stopWail() {
@@ -3150,6 +3193,7 @@
             try { activeWailSource.stop(); } catch (_) {}
           }
           activeWailSource = null;
+          girlBusyUntil = 0;
           guyBusyUntil = 0;
           if (activeHtmlAudio && activeHtmlAudio !== els.sfxPlayer) {
             try {
@@ -3846,6 +3890,10 @@
       }
 
       function hideHole(idx) {
+        if (holeImpactTimers[idx]) {
+          clearTimeout(holeImpactTimers[idx]);
+          holeImpactTimers[idx] = null;
+        }
         if (holeTimers[idx]) {
           clearTimeout(holeTimers[idx]);
           holeTimers[idx] = null;
@@ -3859,7 +3907,7 @@
 
         const dom = getHoleEls(idx);
         if (!dom) return;
-        dom.btn.classList.remove("hit", "hit-sun", "hit-boss", "hit-ally", "is-ally", "is-fast");
+        dom.btn.classList.remove("windup", "hit", "hit-sun", "hit-boss", "hit-ally", "is-ally", "is-fast");
         if (dom.target) dom.target.classList.remove("up");
         if (dom.hp) {
           dom.hp.textContent = "";
@@ -3989,12 +4037,18 @@
           clearTimeout(bossResumeTimeout);
           bossResumeTimeout = null;
         }
+        if (bossImpactTimeout) {
+          clearTimeout(bossImpactTimeout);
+          bossImpactTimeout = null;
+        }
         for (let i = 0; i < 9; i++) {
           hideHole(i);
         }
         state.fever = false;
+        girlBusyUntil = 0;
         els.gameCard.classList.remove("bonk-fever", "bonk-shake");
         els.playFeverBadge.classList.remove("active");
+        els.bossBtn.classList.remove("windup", "hit");
         els.bossArt.classList.remove("launched");
         els.bossStage.classList.remove("active");
         els.playGrid.style.display = "";
@@ -4080,47 +4134,73 @@
         state.runCounts.finalBoss += 1;
         state.score += 10;
 
-        els.bossArt.innerHTML = renderFinalBossSvg(0, state.bossMaxHp);
-        els.bossArt.classList.add("launched");
-        els.bossHpLabel.textContent = `HP 0 / ${state.bossMaxHp}`;
-        els.bossHpFill.style.width = "0%";
-        els.bossQuote.textContent = "好討厭的感覺啊——！（化作星星）✨";
-        els.playShout.textContent = `🚀 K.O.!! 總司令「${getBossDisplayName()}」被轟飛外太空！+10 額外加分！`;
-        const koWord = state.wailEnabled && state.wailMode === "c8" ? "C8飛走啦!!" : "K.O.!!";
-        const pos = getElementCenter(els.bossBtn);
-        spawnHitBurst(pos.x, pos.y, { word: koWord, color: "#FFD86B", big: true, shards: 22 });
-        triggerScreenFlash();
-        triggerCardShake();
-        SoundFX.launchKo();
-        SoundFX.wail("ko", state.combo);
-        launchConfetti();
-        updatePlayHud();
+        if (state.mode !== "endless" && countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        if (bossImpactTimeout) {
+          clearTimeout(bossImpactTimeout);
+          bossImpactTimeout = null;
+        }
 
-        if (state.mode === "endless") {
-          state.nextEndlessBossScore = Math.max(state.nextEndlessBossScore + 35, state.score + 35);
-          if (bossResumeTimeout) clearTimeout(bossResumeTimeout);
-          bossResumeTimeout = setTimeout(() => {
-            bossResumeTimeout = null;
-            if (!state.running) return;
-            state.bossPhase = false;
-            els.bossArt.classList.remove("launched");
-            els.bossStage.classList.remove("active");
-            els.playGrid.style.display = "";
-            els.playShout.textContent = "✨ 總司令飛去火星啦！繼續無限狂敲發洩吧！";
-            startBeat(false);
-            scheduleNextSpawn(360);
-            updateUltBar();
-          }, 820);
-        } else {
-          if (countdownInterval) {
-            clearInterval(countdownInterval);
-            countdownInterval = null;
+        const { impactSec } = SoundFX.wail("ko", state.combo);
+        SoundFX.launchKo(impactSec);
+        const pos = getElementCenter(els.bossBtn);
+
+        const applyBossKoVisuals = () => {
+          if (!state.running) return;
+          els.bossBtn.classList.remove("windup");
+          els.bossArt.innerHTML = renderFinalBossSvg(0, state.bossMaxHp);
+          els.bossArt.classList.add("launched");
+          els.bossHpLabel.textContent = `HP 0 / ${state.bossMaxHp}`;
+          els.bossHpFill.style.width = "0%";
+          els.bossQuote.textContent = "好討厭的感覺啊——！（化作星星）✨";
+          els.playShout.textContent = `🚀 K.O.!! 總司令「${getBossDisplayName()}」被轟飛外太空！+10 額外加分！`;
+          const koWord = state.wailEnabled && state.wailMode === "c8" ? "C8飛走啦!!" : "K.O.!!";
+          spawnHitBurst(pos.x, pos.y, { word: koWord, color: "#FFD86B", big: true, shards: 22 });
+          triggerScreenFlash();
+          triggerCardShake();
+          SoundFX.vibrate([35, 25, 35, 25, 100]);
+          launchConfetti();
+          updatePlayHud();
+
+          if (state.mode === "endless") {
+            state.nextEndlessBossScore = Math.max(state.nextEndlessBossScore + 35, state.score + 35);
+            if (bossResumeTimeout) clearTimeout(bossResumeTimeout);
+            bossResumeTimeout = setTimeout(() => {
+              bossResumeTimeout = null;
+              if (!state.running) return;
+              state.bossPhase = false;
+              els.bossArt.classList.remove("launched");
+              els.bossStage.classList.remove("active");
+              els.playGrid.style.display = "";
+              els.playShout.textContent = "✨ 總司令飛去火星啦！繼續無限狂敲發洩吧！";
+              startBeat(false);
+              scheduleNextSpawn(360);
+              updateUltBar();
+            }, 820);
+          } else {
+            if (finishTimeout) clearTimeout(finishTimeout);
+            finishTimeout = setTimeout(() => {
+              finishTimeout = null;
+              finishGame();
+            }, 760);
           }
-          if (finishTimeout) clearTimeout(finishTimeout);
-          finishTimeout = setTimeout(() => {
-            finishTimeout = null;
-            finishGame();
-          }, 760);
+        };
+
+        if (impactSec > 0) {
+          els.bossFx.textContent = getWeapon().emoji;
+          els.bossBtn.classList.remove("hit");
+          els.bossBtn.classList.add("windup");
+          spawnHitBurst(pos.x, pos.y, { word: "꺼져! 씨발!", color: "#FF85A1", big: true, shards: 4 });
+          els.playShout.textContent = `🤬 韓女蓄力：「꺼져! 씨발!」準備把「${getBossDisplayName()}」踢飛外太空！`;
+          updatePlayHud();
+          bossImpactTimeout = setTimeout(() => {
+            bossImpactTimeout = null;
+            applyBossKoVisuals();
+          }, Math.round(impactSec * 1000));
+        } else {
+          applyBossKoVisuals();
         }
       }
 
@@ -4134,18 +4214,6 @@
         if (state.combo > state.maxCombo) state.maxCombo = state.combo;
 
         const pos = getElementCenter(els.bossBtn, evt);
-        spawnHitBurst(pos.x, pos.y, {
-          word: state.bossHp === 0 ? "K.O.!!" : w.word,
-          color: state.fever ? "#FFD86B" : "#FF85A1",
-          big: state.bossHp % 5 === 0,
-          shards: 10
-        });
-
-        els.bossFx.textContent = w.emoji;
-        els.bossBtn.classList.remove("hit");
-        void els.bossBtn.offsetWidth;
-        els.bossBtn.classList.add("hit");
-        triggerCardShake();
         addRage(7);
 
         if (state.bossHp === 0) {
@@ -4153,11 +4221,46 @@
           return;
         }
 
-        SoundFX.hitWeapon(state.weapon, state.combo);
-        SoundFX.wail(state.bossHp % 5 === 0 ? "heavy" : "hit", state.combo);
-        els.playShout.textContent = `${w.emoji} ${w.word} 連打爆擊 +${pts}！（還差 ${state.bossHp} 下發射外太空！）`;
-        updateFinalBossUI();
-        updatePlayHud();
+        if (bossImpactTimeout) {
+          clearTimeout(bossImpactTimeout);
+          bossImpactTimeout = null;
+        }
+
+        const isHeavy = state.bossHp % 5 === 0;
+        const { impactSec } = SoundFX.wail(isHeavy ? "heavy" : "hit", state.combo);
+        SoundFX.hitWeapon(state.weapon, state.combo, impactSec);
+        els.bossFx.textContent = w.emoji;
+
+        const applyBossImpact = () => {
+          if (!state.running || state.bossKo) return;
+          els.bossBtn.classList.remove("windup", "hit");
+          void els.bossBtn.offsetWidth;
+          els.bossBtn.classList.add("hit");
+          triggerCardShake();
+          SoundFX.vibrate(18);
+          spawnHitBurst(pos.x, pos.y, {
+            word: w.word,
+            color: state.fever ? "#FFD86B" : "#FF85A1",
+            big: isHeavy,
+            shards: 10
+          });
+          els.playShout.textContent = `${w.emoji} ${w.word} 連打爆擊 +${pts}！（還差 ${state.bossHp} 下發射外太空！）`;
+          updateFinalBossUI();
+          updatePlayHud();
+        };
+
+        if (impactSec > 0) {
+          els.bossBtn.classList.remove("hit");
+          els.bossBtn.classList.add("windup");
+          spawnHitBurst(pos.x, pos.y, { word: "씨발!", color: "#FF85A1", big: false, shards: 3 });
+          updatePlayHud();
+          bossImpactTimeout = setTimeout(() => {
+            bossImpactTimeout = null;
+            applyBossImpact();
+          }, Math.round(impactSec * 1000));
+        } else {
+          applyBossImpact();
+        }
       }
 
       // Ultimate Nuke
@@ -4405,25 +4508,54 @@
           const dmg = w.id === "hammer" ? 2 : 1;
           hole.hp = Math.max(0, hole.hp - dmg);
           if (hole.hp > 0) {
-            SoundFX.hitWeapon(w.id, state.combo + 1);
-            SoundFX.wail("hit", state.combo + 1);
-            triggerCardShake();
-            addRage(8);
-            const pos = getElementCenter(dom && dom.btn, evt);
-            spawnHitBurst(pos.x, pos.y, { word: dmg > 1 ? "破甲 -2!" : w.word, color: "#FFD86B", big: dmg > 1, shards: 10 });
-            if (dom) {
-              dom.btn.classList.remove("hit");
-              void dom.btn.offsetWidth;
-              dom.btn.classList.add("hit");
-              if (dom.hp) dom.hp.textContent = "❤️".repeat(hole.hp);
-              if (dom.pop) dom.pop.textContent = `-${dmg} HP`;
-              if (dom.wfx) dom.wfx.textContent = w.emoji;
+            if (holeTimers[idx]) {
+              clearTimeout(holeTimers[idx]);
+              holeTimers[idx] = null;
             }
-            els.playShout.textContent = dmg > 1
-              ? `🔨 大錘重擊破甲！海王直扣 2 HP，只剩 ${hole.hp} 血！`
-              : `💥 敲碎墨鏡一層！還差 ${hole.hp} 下 KO「${hole.data.tag}」！`;
-            if (holeTimers[idx]) clearTimeout(holeTimers[idx]);
-            holeTimers[idx] = setTimeout(() => hideHole(idx), 980);
+            if (holeImpactTimers[idx]) {
+              clearTimeout(holeImpactTimers[idx]);
+              holeImpactTimers[idx] = null;
+            }
+            const curHp = hole.hp;
+            const pos = getElementCenter(dom && dom.btn, evt);
+            addRage(8);
+            const { impactSec } = SoundFX.wail("hit", state.combo + 1);
+            SoundFX.hitWeapon(w.id, state.combo + 1, impactSec);
+
+            const applyPartialImpact = () => {
+              if (!state.running || !hole.active) return;
+              triggerCardShake();
+              SoundFX.vibrate(20);
+              spawnHitBurst(pos.x, pos.y, { word: dmg > 1 ? "破甲 -2!" : w.word, color: "#FFD86B", big: dmg > 1, shards: 10 });
+              if (dom) {
+                dom.btn.classList.remove("windup", "hit");
+                void dom.btn.offsetWidth;
+                dom.btn.classList.add("hit");
+                if (dom.hp) dom.hp.textContent = "❤️".repeat(curHp);
+                if (dom.pop) dom.pop.textContent = `-${dmg} HP`;
+                if (dom.wfx) dom.wfx.textContent = w.emoji;
+              }
+              els.playShout.textContent = dmg > 1
+                ? `🔨 大錘重擊破甲！海王直扣 2 HP，只剩 ${curHp} 血！`
+                : `💥 敲碎墨鏡一層！還差 ${curHp} 下 KO「${hole.data ? hole.data.tag : ""}」！`;
+              if (holeTimers[idx]) clearTimeout(holeTimers[idx]);
+              holeTimers[idx] = setTimeout(() => hideHole(idx), 980);
+            };
+
+            if (impactSec > 0) {
+              if (dom) {
+                dom.btn.classList.remove("hit");
+                dom.btn.classList.add("windup");
+                if (dom.wfx) dom.wfx.textContent = w.emoji;
+              }
+              spawnHitBurst(pos.x, pos.y, { word: "씨발!", color: "#FF85A1", big: false, shards: 3 });
+              holeImpactTimers[idx] = setTimeout(() => {
+                holeImpactTimers[idx] = null;
+                applyPartialImpact();
+              }, Math.round(impactSec * 1000));
+            } else {
+              applyPartialImpact();
+            }
             return;
           }
         }
@@ -4432,6 +4564,10 @@
         if (holeTimers[idx]) {
           clearTimeout(holeTimers[idx]);
           holeTimers[idx] = null;
+        }
+        if (holeImpactTimers[idx]) {
+          clearTimeout(holeImpactTimers[idx]);
+          holeImpactTimers[idx] = null;
         }
         hole.hit = true;
         hole.hp = 0;
@@ -4446,8 +4582,11 @@
         state.combo += 1;
         if (state.combo > state.maxCombo) state.maxCombo = state.combo;
 
+        const targetType = hole.type;
+        const targetData = hole.data;
         const pos = getElementCenter(dom && dom.btn, evt);
-        if (hole.type === "sun") {
+
+        if (targetType === "sun") {
           state.runCounts.sun += 1;
           const mode = getMode();
           if (mode.id !== "endless") {
@@ -4456,79 +4595,119 @@
           } else {
             addRage(22);
           }
-          SoundFX.bonkBoss();
+          SoundFX.bonkBoss(0);
           spawnHitBurst(pos.x, pos.y, { word: mode.id === "endless" ? "呀哈!" : "+2s!", color: "#FFD86B", big: false, shards: 12 });
-        } else if (hole.type === "boss") {
-          state.runBonked += 1;
-          state.runCounts.boss += 1;
-          addRage(18);
-          SoundFX.bonkBoss();
-          SoundFX.wail("heavy", state.combo);
-          triggerCardShake();
-          triggerScreenFlash();
-          const bossWord = state.wailEnabled && state.wailMode === "c8" ? "C8 KO!!" : "KO!";
-          spawnHitBurst(pos.x, pos.y, { word: bossWord, color: "#62CFA0", big: true, shards: 16 });
-        } else if (hole.type === "fast") {
-          state.runBonked += 1;
-          state.runCounts.fast += 1;
-          addRage(15);
-          SoundFX.hitWeapon(w.id, state.combo + 2);
-          SoundFX.wail("hit", state.combo + 2);
-          triggerCardShake();
-          const fastWords = ["C8!", "씨발!", w.id === "slipper" ? "雙倍啪!" : "攔截!"];
-          const fastWord = state.wailEnabled && state.wailMode === "c8"
-            ? fastWords[state.combo % fastWords.length]
-            : (w.id === "slipper" ? "雙倍啪!" : "攔截!");
-          spawnHitBurst(pos.x, pos.y, { word: fastWord, color: "#FFB830", big: true, shards: 14 });
-        } else {
-          state.runBonked += 1;
-          state.runCounts.jerk += 1;
-          addRage(12);
-          SoundFX.hitWeapon(w.id, state.combo);
-          SoundFX.wail("hit", state.combo);
-          if (state.combo >= 4) triggerCardShake();
-          const hitWords = ["C8!", "씨발!", w.word];
-          const hitWord = state.wailEnabled && state.wailMode === "c8"
-            ? hitWords[state.combo % hitWords.length]
-            : w.word;
-          spawnHitBurst(pos.x, pos.y, { word: hitWord, color: "#FF85A1", big: false, shards: 10 });
-        }
-
-        if (dom) {
-          dom.btn.classList.remove("hit");
-          void dom.btn.offsetWidth;
-          dom.btn.classList.add("hit");
-          dom.btn.classList.toggle("hit-sun", hole.type === "sun");
-          dom.btn.classList.toggle("hit-boss", hole.type === "boss");
-          if (dom.art) dom.art.innerHTML = renderBonkTargetArt(hole.type, true);
-          if (dom.hp) {
-            dom.hp.textContent = "";
-            dom.hp.classList.remove("visible");
+          if (dom) {
+            dom.btn.classList.remove("windup", "hit");
+            void dom.btn.offsetWidth;
+            dom.btn.classList.add("hit", "hit-sun");
+            if (dom.art) dom.art.innerHTML = renderBonkTargetArt("sun", true);
+            if (dom.hp) {
+              dom.hp.textContent = "";
+              dom.hp.classList.remove("visible");
+            }
+            if (dom.pop) {
+              dom.pop.textContent = state.mode !== "endless" ? `+${pts} / +2s` : `+${pts}`;
+            }
+            if (dom.wfx) dom.wfx.textContent = "☀️";
           }
-          if (dom.pop) {
-            dom.pop.textContent = hole.type === "sun" && state.mode !== "endless"
-              ? `+${pts} / +2s`
-              : `+${pts}`;
-          }
-          if (dom.wfx) dom.wfx.textContent = hole.type === "sun" ? "☀️" : w.emoji;
-        }
-
-        if (hole.type === "sun") {
           els.playShout.textContent = state.mode === "endless"
             ? "☀️ 烏薩奇空投維他命 D！+3 分＋怒氣大幅充能！"
             : SUN_MSG.roast;
+          if (state.combo >= 6 && !state.fever && !state.bossPhase) activateFever();
+          updatePlayHud();
+          checkEndlessBossTrigger();
+          holeTimers[idx] = setTimeout(() => hideHole(idx), 250);
+          return;
+        }
+
+        state.runBonked += 1;
+        if (targetType === "boss") {
+          state.runCounts.boss += 1;
+          addRage(18);
+        } else if (targetType === "fast") {
+          state.runCounts.fast += 1;
+          addRage(15);
         } else {
-          const roast = hole.data && hole.data.roast ? hole.data.roast : `${w.emoji} 敲飛紅旗怪！`;
+          state.runCounts.jerk += 1;
+          addRage(12);
+        }
+
+        const wailIntensity = targetType === "boss" ? "heavy" : "hit";
+        const wailCombo = targetType === "fast" ? state.combo + 2 : state.combo;
+        const { impactSec } = SoundFX.wail(wailIntensity, wailCombo);
+        if (targetType === "boss") {
+          SoundFX.bonkBoss(impactSec);
+        } else {
+          SoundFX.hitWeapon(w.id, wailCombo, impactSec);
+        }
+
+        const applyKoImpact = () => {
+          if (!state.running) return;
+          if (targetType === "boss") {
+            triggerCardShake();
+            triggerScreenFlash();
+            SoundFX.vibrate([20, 20, 30]);
+            const bossWord = state.wailEnabled && state.wailMode === "c8" ? "C8 KO!!" : "KO!";
+            spawnHitBurst(pos.x, pos.y, { word: bossWord, color: "#62CFA0", big: true, shards: 16 });
+          } else if (targetType === "fast") {
+            triggerCardShake();
+            SoundFX.vibrate(18);
+            const fastWords = ["C8!", "씨발!", w.id === "slipper" ? "雙倍啪!" : "攔截!"];
+            const fastWord = state.wailEnabled && state.wailMode === "c8"
+              ? fastWords[state.combo % fastWords.length]
+              : (w.id === "slipper" ? "雙倍啪!" : "攔截!");
+            spawnHitBurst(pos.x, pos.y, { word: fastWord, color: "#FFB830", big: true, shards: 14 });
+          } else {
+            if (state.combo >= 4) triggerCardShake();
+            SoundFX.vibrate(16);
+            spawnHitBurst(pos.x, pos.y, { word: w.word, color: "#FF85A1", big: false, shards: 10 });
+          }
+
+          if (dom) {
+            dom.btn.classList.remove("windup", "hit");
+            void dom.btn.offsetWidth;
+            dom.btn.classList.add("hit");
+            dom.btn.classList.toggle("hit-boss", targetType === "boss");
+            if (dom.art) dom.art.innerHTML = renderBonkTargetArt(targetType, true);
+            if (dom.hp) {
+              dom.hp.textContent = "";
+              dom.hp.classList.remove("visible");
+            }
+            if (dom.pop) dom.pop.textContent = `+${pts}`;
+            if (dom.wfx) dom.wfx.textContent = w.emoji;
+          }
+
+          const roast = targetData && targetData.roast ? targetData.roast : `${w.emoji} 敲飛紅旗怪！`;
           els.playShout.textContent = state.fever ? `🔥 FEVER ×2 (+${pts})｜${roast}` : roast;
-        }
+          if (state.combo >= 6 && !state.fever && !state.bossPhase) activateFever();
+          updatePlayHud();
+          checkEndlessBossTrigger();
+          holeTimers[idx] = setTimeout(() => hideHole(idx), 250);
+        };
 
-        if (state.combo >= 6 && !state.fever && !state.bossPhase) {
-          activateFever();
+        if (impactSec > 0) {
+          if (dom) {
+            dom.btn.classList.remove("hit");
+            dom.btn.classList.add("windup");
+            if (dom.wfx) dom.wfx.textContent = w.emoji;
+          }
+          spawnHitBurst(pos.x, pos.y, {
+            word: targetType === "boss" ? "야 씨발!" : "씨발!",
+            color: "#FF85A1",
+            big: targetType === "boss",
+            shards: 3
+          });
+          els.playShout.textContent = `🤬 韓女先喊「씨발!」，神器舉高準備爆敲！`;
+          if (state.combo >= 6 && !state.fever && !state.bossPhase) activateFever();
+          updatePlayHud();
+          holeImpactTimers[idx] = setTimeout(() => {
+            holeImpactTimers[idx] = null;
+            applyKoImpact();
+          }, Math.round(impactSec * 1000));
+        } else {
+          applyKoImpact();
         }
-        updatePlayHud();
-        checkEndlessBossTrigger();
-
-        holeTimers[idx] = setTimeout(() => hideHole(idx), 250);
       }
 
       // Game Lifecycle
