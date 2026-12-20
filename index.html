@@ -1339,6 +1339,269 @@
       padding: 4px 10px;
       align-self: center;
     }
+
+    /* Upgraded Arcade Bonk Styles: Weapons, Shake, Fever, Ally, Multi-HP, Final Boss */
+    .weapon-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .weapon-chip {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 6px 2px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .weapon-chip:active {
+      transform: scale(0.94);
+    }
+
+    .weapon-chip.active {
+      background: #FFD86B;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-4px, 2px) rotate(-0.8deg); }
+      40% { transform: translate(4px, -2px) rotate(0.8deg); }
+      60% { transform: translate(-3px, -1px) rotate(-0.5deg); }
+      80% { transform: translate(3px, 2px) rotate(0.5deg); }
+    }
+
+    .game-card.bonk-shake {
+      animation: cardShake 0.18s ease-in-out;
+    }
+
+    .game-card.bonk-fever {
+      box-shadow: 0 0 0 4px #FFD86B, 0 8px 0 #FF85A1, 0 18px 34px rgba(255, 133, 161, 0.35);
+    }
+
+    .bonk-fever-badge {
+      display: none;
+      width: 100%;
+      padding: 5px 10px;
+      margin-bottom: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FFD86B, #FF85A1, #FFD86B);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .bonk-fever-badge.active {
+      display: block;
+      animation: slotBump 0.32s ease;
+    }
+
+    @keyframes weaponSwing {
+      0% { transform: translate(-18%, -18%) rotate(-45deg) scale(1.2); opacity: 1; }
+      55% { transform: translate(6%, 8%) rotate(18deg) scale(1.05); opacity: 1; }
+      100% { transform: translate(12%, 12%) rotate(28deg) scale(0.8); opacity: 0; }
+    }
+
+    .bonk-weapon-fx {
+      position: absolute;
+      top: 12%;
+      right: 12%;
+      font-size: 28px;
+      line-height: 1;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 4;
+    }
+
+    .bonk-hole.hit .bonk-weapon-fx {
+      animation: weaponSwing 0.28s ease-out both;
+    }
+
+    .bonk-hp {
+      position: absolute;
+      top: 4px;
+      left: 5px;
+      padding: 1px 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid var(--ink);
+      font-size: 9px;
+      line-height: 1.2;
+      z-index: 3;
+      pointer-events: none;
+      display: none;
+    }
+
+    .bonk-hp.visible {
+      display: inline-block;
+    }
+
+    .bonk-hole.is-ally {
+      border-color: #FF85A1;
+      background: linear-gradient(180deg, #FFF5F8 0%, #FFE4EC 100%);
+    }
+
+    .bonk-hole.hit-ally .bonk-pop {
+      background: #826A62;
+      color: #FFFFFF;
+    }
+
+    .bonk-tag.ally {
+      background: #FFF0F5;
+      color: #C23B61;
+      border-color: #FF85A1;
+    }
+
+    .bonk-ally-img {
+      width: 74%;
+      height: 64%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Final Boss Mash Stage */
+    .bonk-boss-stage {
+      display: none;
+    }
+
+    .bonk-boss-stage.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      background: linear-gradient(180deg, #FFF0F5 0%, #FFE2EA 100%);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 14px 12px;
+      margin-bottom: 12px;
+      animation: popIn 0.28s ease both;
+    }
+
+    .boss-banner {
+      font-size: 13px;
+      font-weight: 900;
+      color: #B4234F;
+      line-height: 1.35;
+    }
+
+    .boss-hp-wrap {
+      width: 100%;
+    }
+
+    .boss-hp-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .boss-hp-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      overflow: hidden;
+    }
+
+    .boss-hp-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #FF4D6D, #FF85A1);
+      transition: width 0.12s ease;
+    }
+
+    .bonk-boss-btn {
+      width: 100%;
+      min-height: 168px;
+      padding: 12px 10px 10px;
+      border-radius: 20px;
+      border: 2.5px solid var(--ink);
+      border-bottom: 6px solid var(--ink);
+      background: #FFFFFF;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: inherit;
+    }
+
+    .bonk-boss-btn:active {
+      transform: translateY(2px) scale(0.97);
+      border-bottom-width: 3px;
+    }
+
+    .bonk-boss-btn.hit {
+      animation: bonkSquish 0.18s ease;
+    }
+
+    .boss-art {
+      width: 138px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .boss-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .boss-fx {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      font-size: 40px;
+      line-height: 1;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .bonk-boss-btn.hit .boss-fx {
+      animation: weaponSwing 0.22s ease-out both;
+    }
+
+    .boss-quote {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--ink);
+      background: #FFF7D6;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      max-width: 100%;
+      line-height: 1.3;
+    }
   </style>
 </head>
 <body>
@@ -1353,7 +1616,7 @@
       <button type="button" class="sound-btn" id="btn-sound" aria-label="切換音效">🔊</button>
     </header>
 
-    <section class="game-card" aria-live="polite">
+    <section class="game-card" id="game-card" aria-live="polite">
       <!-- Screen 1: Entry -->
       <div id="screen-entry" class="screen active">
         <span class="eyebrow boss-alert">🎀 緊急討伐委託：七日大宅砲出現！</span>
@@ -1533,9 +1796,16 @@
         <span class="eyebrow boss-alert">🔨 舒壓討伐・驅散德國濕冷陰鬱</span>
         <h2>討伐紅旗渣男怪！</h2>
 
+        <div class="weapon-bar" id="weapon-bar" role="group" aria-label="選擇討伐神器">
+          <button type="button" class="weapon-chip active" data-weapon="hammer">🔨 大錘</button>
+          <button type="button" class="weapon-chip" data-weapon="slipper">🩴 粉紅拖鞋</button>
+          <button type="button" class="weapon-chip" data-weapon="pan">🍳 平底鍋</button>
+          <button type="button" class="weapon-chip" data-weapon="wand">🦯 討伐棒</button>
+        </div>
+
         <div class="bonk-hud">
           <div class="bonk-stat">
-            <div class="bonk-stat-val" id="bonk-time">20s</div>
+            <div class="bonk-stat-val" id="bonk-time">30s</div>
             <div class="bonk-stat-lbl">剩餘時間</div>
           </div>
           <div class="bonk-stat">
@@ -1558,9 +1828,29 @@
           </div>
         </div>
 
-        <div class="bonk-shout" id="bonk-shout">按下開始，把「歐巴很忙」「只是妹妹」通通敲飛！</div>
+        <div class="bonk-fever-badge" id="bonk-fever-badge">🔥 呀哈暴走 FEVER ×2！全場無誤擊狂敲！</div>
+
+        <div class="bonk-shout" id="bonk-shout">選一把順手的神器！記住別誤擊小吉伊 🥺</div>
 
         <div class="bonk-grid" id="bonk-grid" role="group" aria-label="討伐紅旗渣男怪遊戲盤"></div>
+
+        <div class="bonk-boss-stage" id="bonk-boss-stage">
+          <div class="boss-banner" id="bonk-boss-banner">🚨 最終 6 秒！終極大渣男總司令現身！狂點連打 KO 他！</div>
+          <div class="boss-hp-wrap">
+            <div class="boss-hp-meta">
+              <span>👑 終極大渣男 HP</span>
+              <span id="bonk-boss-hp-label">HP 15 / 15</span>
+            </div>
+            <div class="boss-hp-track">
+              <div class="boss-hp-fill" id="bonk-boss-hp-fill"></div>
+            </div>
+          </div>
+          <button type="button" class="bonk-boss-btn" id="bonk-boss-btn" aria-label="狂點討伐終極大渣男">
+            <span class="boss-fx" id="bonk-boss-fx" aria-hidden="true">🔨</span>
+            <span class="boss-art" id="bonk-boss-art" aria-hidden="true"></span>
+            <span class="boss-quote" id="bonk-boss-quote">哼！就這點力氣？😏</span>
+          </button>
+        </div>
 
         <div class="bonk-result" id="bonk-result">
           <div class="bonk-result-title" id="bonk-result-title">討伐完成！</div>
@@ -1580,7 +1870,7 @@
         </div>
 
         <button type="button" class="btn btn-primary btn-full btn-row-text" id="btn-bonk-start">
-          <span>🔨 拿起討伐棒！開始 20 秒舒壓</span>
+          <span>🔨 選好神器！開始 30 秒超解氣討伐</span>
         </button>
         <button type="button" class="btn-link" id="btn-bonk-home">回到首頁</button>
       </div>
@@ -1596,25 +1886,40 @@
       const STORAGE_KEY = "go_out_to_eat_stats_v1";
       const BONK_BEST_KEY = "go_out_to_eat_bonk_best_v1";
 
+      const BONK_WEAPONS = {
+        hammer: { emoji: "🔨", name: "討伐大錘", word: "咚！" },
+        slipper: { emoji: "🩴", name: "粉紅拖鞋", word: "啪！" },
+        pan: { emoji: "🍳", name: "鑄鐵平底鍋", word: "咣當！" },
+        wand: { emoji: "🦯", name: "烏薩奇討伐棒", word: "呀哈！" }
+      };
+
       const BONK_EXCUSES = [
-        { tag: "歐巴很忙", roast: "💥 咚！忙到三天沒回，限動倒是一直發！" },
-        { tag: "只是學妹", roast: "💥 咚！純友誼純到半夜單獨喝酒？敲飛！" },
-        { tag: "把妳當妹妹", roast: "💥 咚！誰要當你妹妹啊，退散！" },
-        { tag: "不想被綁住", roast: "💥 咚！只想要好處不想負責，再見！" },
-        { tag: "順其自然吧", roast: "💥 咚！翻譯：就是不想確認關係，敲爆！" },
-        { tag: "前任還在哭", roast: "💥 咚！那你回去當她的面紙，別來沾邊！" },
-        { tag: "別想太多啦", roast: "💥 咚！情緒價值給零分還怪人多想？咚！" },
-        { tag: "改天再約喔", roast: "💥 咚！改天＝永遠不會約，討伐成功！" }
+        { tag: "歐巴最近好忙", roast: "💥 忙到三天沒回，IG 愛心倒是一直按！" },
+        { tag: "她只是親近學妹", roast: "💥 半夜三點陪學妹喝酒叫純友誼？滾！" },
+        { tag: "把妳當妹妹看", roast: "💥 誰要當你乾妹妹！直接送你上太空！" },
+        { tag: "我還沒準備好", roast: "💥 沒準備好交往倒是很準備好曖昧？敲爆！" },
+        { tag: "妳想太多了吧", roast: "💥 Gaslighting 煤氣燈退散！別想洗腦我！" },
+        { tag: "我們順其自然", roast: "💥 翻譯：我想繼續養魚不負責！再見！" },
+        { tag: "剛睡醒忘記回", roast: "💥 一覺睡 48 小時你是冬眠熊嗎？醒醒！" },
+        { tag: "前任狀態不好", roast: "💥 那你回去當她專屬面紙，慢走不送！" },
+        { tag: "對妳最特別了", roast: "💥 群發名單裡每個人都收到同一句吧！" },
+        { tag: "歐巴真的累了", roast: "💥 演深情戲演累了吧？神器伺候！" }
       ];
 
       const BONK_BOSS_EXCUSES = [
-        { tag: "同時釣五條魚", roast: "⚡ 暴擊 +3！海王歐巴濾鏡徹底粉碎！" },
-        { tag: "已讀三天說睡著", roast: "⚡ 暴擊 +3！睡 72 小時是冬眠嗎？敲醒你！" }
+        { tag: "同時釣五條魚", roast: "⚡ 暴擊 KO +5！海王歐巴濾鏡徹底粉碎！" },
+        { tag: "已讀三天說睡著", roast: "⚡ 暴擊 KO +5！睡 72 小時是冬眠嗎？敲醒！" },
+        { tag: "消失一週說手機壞", roast: "⚡ 暴擊 KO +5！手機壞了但限動照樣發？抓包！" }
       ];
 
+      const BONK_ALLY_MSG = {
+        tag: "別打我🥺",
+        roast: "哇⋯⋯打到小吉伊了啦 🥺 專心打紅旗渣男怪！"
+      };
+
       const BONK_SUN_MSG = {
-        tag: "呀哈補陽光!",
-        roast: "☀️ 烏薩奇空投維他命 D +2！德國陰天退散！"
+        tag: "點我補陽光!",
+        roast: "☀️ 烏薩奇空投維他命 D！+3 分＋時間 +2 秒！"
       };
 
       const NO_STAGES = [
@@ -1918,17 +2223,27 @@
         timerRunning: false,
         stats: { total: 0, streak: 0, lastDate: "" },
         bonkRunning: false,
-        bonkTime: 20,
+        bonkTime: 30,
         bonkScore: 0,
         bonkCombo: 0,
+        bonkMaxCombo: 0,
         bonkBest: 0,
-        bonkHoles: Array.from({ length: 9 }, () => ({ active: false, hit: false, type: "jerk", data: null }))
+        bonkWeapon: "hammer",
+        bonkFever: false,
+        bonkBossPhase: false,
+        bonkBossHp: 15,
+        bonkBossMaxHp: 15,
+        bonkBossKo: false,
+        bonkHoles: Array.from({ length: 9 }, () => ({ active: false, hit: false, type: "jerk", hp: 1, maxHp: 1, data: null }))
       };
 
       let spinInterval = null;
       let countdownInterval = null;
       let bonkCountdownInterval = null;
       let bonkSpawnTimeout = null;
+      let bonkFeverTimeout = null;
+      let bonkShakeTimeout = null;
+      let bonkFinishTimeout = null;
       const bonkHoleTimers = Array(9).fill(null);
       let toastTimeout = null;
       let confettiRaf = null;
@@ -2003,15 +2318,26 @@
         btnOpenBonk: document.getElementById("btn-open-bonk"),
         btnRestBonk: document.getElementById("btn-rest-bonk"),
         btnVictoryBonk: document.getElementById("btn-victory-bonk"),
+        gameCard: document.getElementById("game-card"),
         screenBonk: document.getElementById("screen-bonk"),
+        weaponBar: document.getElementById("weapon-bar"),
         bonkTime: document.getElementById("bonk-time"),
         bonkScore: document.getElementById("bonk-score"),
         bonkCombo: document.getElementById("bonk-combo"),
         bonkSkyLabel: document.getElementById("bonk-sky-label"),
         bonkSkyPct: document.getElementById("bonk-sky-pct"),
         bonkSkyFill: document.getElementById("bonk-sky-fill"),
+        bonkFeverBadge: document.getElementById("bonk-fever-badge"),
         bonkShout: document.getElementById("bonk-shout"),
         bonkGrid: document.getElementById("bonk-grid"),
+        bonkBossStage: document.getElementById("bonk-boss-stage"),
+        bonkBossBanner: document.getElementById("bonk-boss-banner"),
+        bonkBossHpLabel: document.getElementById("bonk-boss-hp-label"),
+        bonkBossHpFill: document.getElementById("bonk-boss-hp-fill"),
+        bonkBossBtn: document.getElementById("bonk-boss-btn"),
+        bonkBossArt: document.getElementById("bonk-boss-art"),
+        bonkBossFx: document.getElementById("bonk-boss-fx"),
+        bonkBossQuote: document.getElementById("bonk-boss-quote"),
         bonkResult: document.getElementById("bonk-result"),
         bonkResultTitle: document.getElementById("bonk-result-title"),
         bonkResultMsg: document.getElementById("bonk-result-msg"),
@@ -2137,6 +2463,38 @@
           this.tone(660, 0.09, "triangle", 0.09, 0.05);
           this.tone(880, 0.14, "triangle", 0.1, 0.1);
           this.vibrate([20, 20, 30]);
+        },
+        hitWeapon(weaponId, combo = 1) {
+          const boost = Math.min(200, Math.max(0, combo - 1) * 14);
+          if (weaponId === "slipper") {
+            this.tone(640 + boost * 0.6, 0.045, "triangle", 0.1, 0, 260);
+            this.tone(920 + boost * 0.5, 0.035, "sawtooth", 0.04, 0.01, 480);
+            this.vibrate(14);
+          } else if (weaponId === "pan") {
+            this.tone(820 + boost * 0.4, 0.16, "square", 0.06, 0, 560);
+            this.tone(1180 + boost * 0.5, 0.19, "triangle", 0.08, 0.01, 920);
+            this.vibrate([18, 12, 16]);
+          } else if (weaponId === "wand") {
+            this.tone(580 + boost, 0.06, "triangle", 0.09, 0, 760 + boost);
+            this.tone(860 + boost, 0.08, "sine", 0.08, 0.045, 1120 + boost);
+            this.vibrate([12, 16, 12]);
+          } else {
+            this.tone(240 + boost * 0.35, 0.09, "square", 0.075, 0, 105);
+            this.tone(520 + boost * 0.5, 0.06, "triangle", 0.065, 0.02, 700 + boost * 0.4);
+            this.vibrate(18);
+          }
+        },
+        oops() {
+          this.tone(360, 0.12, "sine", 0.08, 0, 180);
+          this.tone(230, 0.16, "sine", 0.08, 0.08, 140);
+          this.vibrate([25, 25, 25]);
+        },
+        ko() {
+          const notes = [523, 659, 784, 1046, 1318];
+          notes.forEach((n, idx) => {
+            this.tone(n, idx === 4 ? 0.4 : 0.11, "triangle", 0.11, idx * 0.075);
+          });
+          this.vibrate([35, 30, 35, 30, 90]);
         }
       };
 
@@ -2803,6 +3161,10 @@
           return `<img class="bonk-usagi-img" src="assets/usagi.png" alt="烏薩奇空投陽光" decoding="async">`;
         }
 
+        if (type === "ally") {
+          return `<img class="bonk-ally-img" src="assets/chiikawa-entry.png" alt="別誤擊小吉伊" decoding="async">`;
+        }
+
         const isBoss = type === "boss";
         const bodyFill = isBoss ? "#C4B5DC" : "#B8C4D4";
         const flagLeft = `<path d="M18 32v40" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M18 32l14 6-14 6z" fill="#FF4D6D" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
@@ -2835,6 +3197,124 @@
         `;
       }
 
+      function renderFinalBossSvg(hp, maxHp = 15) {
+        const INK = "#4A342C";
+        const ratio = hp / maxHp;
+        const isKo = hp <= 0;
+        const isPanic = !isKo && ratio <= 0.35;
+        const isCracked = !isKo && ratio <= 0.7;
+
+        const flags = `
+          <path d="M18 22v68" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M18 22l22 9-22 9z" fill="#FF4D6D" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M122 22v68" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M122 22l-22 9 22 9z" fill="#FF4D6D" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+        `;
+        const crown = `<path d="M46 28l9-14 15 11 15-11 9 14z" fill="#FFD86B" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>`;
+        let face = "";
+        let extras = "";
+
+        if (isKo) {
+          face = `
+            <text x="45" y="64" font-size="18" font-weight="900" fill="${INK}">×</text>
+            <text x="79" y="64" font-size="18" font-weight="900" fill="${INK}">×</text>
+            <ellipse cx="70" cy="80" rx="10" ry="7" fill="#FF85A1" stroke="${INK}" stroke-width="2.6"/>
+          `;
+          extras = `
+            <path d="M28 16l4 8 8 3-8 3-4 8-4-8-8-3 8-3z" fill="#FFD86B"/>
+            <path d="M112 12l4 8 8 3-8 3-4 8-4-8-8-3 8-3z" fill="#62CFA0"/>
+            <text x="50" y="102" font-size="14" font-weight="900" fill="#B4234F">K.O.!</text>
+          `;
+        } else if (isPanic) {
+          face = `
+            <circle cx="54" cy="59" r="7" fill="#FFFFFF" stroke="${INK}" stroke-width="2.6"/>
+            <circle cx="54" cy="60" r="3.2" fill="${INK}"/>
+            <circle cx="86" cy="59" r="7" fill="#FFFFFF" stroke="${INK}" stroke-width="2.6"/>
+            <circle cx="86" cy="60" r="3.2" fill="${INK}"/>
+            <ellipse cx="70" cy="80" rx="9" ry="8" fill="#FF85A1" stroke="${INK}" stroke-width="2.4"/>
+          `;
+          extras = `
+            <path d="M40 50q-5 12 0 18M100 50q5 12 0 18" stroke="#7CC6FE" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M98 36l8 8" stroke="#5FA8D3" stroke-width="3" stroke-linecap="round"/>
+          `;
+        } else {
+          const crack = isCracked
+            ? `<path d="M48 52l4 6-3 5M88 53l-3 5 4 4" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>`
+            : "";
+          face = `
+            <rect x="40" y="49" width="24" height="16" rx="4" fill="#2B2430" stroke="${INK}" stroke-width="2.6"/>
+            <rect x="76" y="49" width="24" height="16" rx="4" fill="#2B2430" stroke="${INK}" stroke-width="2.6"/>
+            <path d="M64 55h12" stroke="${INK}" stroke-width="3"/>
+            <path d="M46 53h8M82 53h8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+            ${crack}
+            <path d="M56 78q14 10 28-4" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 140 112" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            ${flags}
+            ${crown}
+            <path d="M32 78 C32 28 108 28 108 78 C108 100 92 104 70 104 C48 104 32 100 32 78 Z" fill="${isKo ? "#D9CEE8" : "#B8A6D9"}" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+            ${face}
+            ${extras}
+          </svg>
+        `;
+      }
+
+      function getBonkWeapon() {
+        return BONK_WEAPONS[state.bonkWeapon] || BONK_WEAPONS.hammer;
+      }
+
+      function syncWeaponChips() {
+        const chips = els.weaponBar.querySelectorAll(".weapon-chip");
+        chips.forEach((c) => {
+          c.classList.toggle("active", (c.dataset.weapon || "hammer") === state.bonkWeapon);
+        });
+      }
+
+      function triggerCardShake() {
+        if (!els.gameCard) return;
+        els.gameCard.classList.remove("bonk-shake");
+        void els.gameCard.offsetWidth;
+        els.gameCard.classList.add("bonk-shake");
+        if (bonkShakeTimeout) clearTimeout(bonkShakeTimeout);
+        bonkShakeTimeout = setTimeout(() => {
+          els.gameCard.classList.remove("bonk-shake");
+          bonkShakeTimeout = null;
+        }, 200);
+      }
+
+      function endBonkFever() {
+        if (bonkFeverTimeout) {
+          clearTimeout(bonkFeverTimeout);
+          bonkFeverTimeout = null;
+        }
+        state.bonkFever = false;
+        els.bonkFeverBadge.classList.remove("active");
+        if (els.gameCard) els.gameCard.classList.remove("bonk-fever");
+      }
+
+      function triggerBonkFever() {
+        if (state.bonkFever) return;
+        state.bonkFever = true;
+        els.bonkFeverBadge.classList.add("active");
+        if (els.gameCard) els.gameCard.classList.add("bonk-fever");
+        els.bonkShout.textContent = "🔥 呀哈暴走 FEVER ×2 開啟！全場紅旗雙倍痛擊、小吉伊暫時退場！";
+        triggerCardShake();
+        SoundFX.bonkBoss();
+        // Clear any active allies during fever so player can safely rage-mash
+        for (let i = 0; i < 9; i++) {
+          if (state.bonkHoles[i].active && state.bonkHoles[i].type === "ally") {
+            hideBonkHole(i);
+          }
+        }
+        if (bonkFeverTimeout) clearTimeout(bonkFeverTimeout);
+        bonkFeverTimeout = setTimeout(() => {
+          endBonkFever();
+        }, 5000);
+      }
+
       function getBonkHoleEls(idx) {
         const list = els.bonkGrid.children || [];
         return list[idx] || null;
@@ -2855,9 +3335,15 @@
           target.className = "bonk-target";
           const pop = document.createElement("span");
           pop.className = "bonk-pop";
+          const hp = document.createElement("span");
+          hp.className = "bonk-hp";
+          const fx = document.createElement("span");
+          fx.className = "bonk-weapon-fx";
           btn.appendChild(pit);
           btn.appendChild(target);
           btn.appendChild(pop);
+          btn.appendChild(hp);
+          btn.appendChild(fx);
           btn.addEventListener("click", () => handleBonkHit(i));
           els.bonkGrid.appendChild(btn);
         }
@@ -2871,13 +3357,18 @@
         const hole = state.bonkHoles[idx];
         hole.active = false;
         hole.hit = false;
+        hole.hp = 1;
+        hole.maxHp = 1;
         hole.data = null;
         const btn = getBonkHoleEls(idx);
         if (btn) {
-          btn.classList.remove("hit", "hit-sun", "hit-boss");
-          const target = btn._target || (btn.children && btn.children[1]);
-          if (target) {
-            target.classList.remove("up");
+          btn.classList.remove("hit", "hit-sun", "hit-boss", "is-ally", "hit-ally");
+          const target = btn.children && btn.children[1];
+          const hpEl = btn.children && btn.children[3];
+          if (target) target.classList.remove("up");
+          if (hpEl) {
+            hpEl.classList.remove("visible");
+            hpEl.textContent = "";
           }
         }
       }
@@ -2886,18 +3377,34 @@
         els.bonkTime.textContent = `${state.bonkTime}s`;
         els.bonkScore.textContent = String(state.bonkScore);
         els.bonkCombo.textContent = `x${state.bonkCombo}`;
-        const pct = Math.min(100, Math.round((state.bonkScore / 18) * 100));
+        const pct = Math.min(100, Math.round((state.bonkScore / 35) * 100));
         els.bonkSkyPct.textContent = `${pct}%`;
         els.bonkSkyFill.style.width = `${pct}%`;
         if (pct >= 100) {
           els.bonkSkyFill.style.background = "linear-gradient(90deg, #FFD86B, #FF85A1)";
-          els.bonkSkyLabel.textContent = "☀️ 德國大放晴！烏雲全被敲散啦！";
+          els.bonkSkyLabel.textContent = "☀️ 德國大放晴！烏雲全被敲爆啦！";
         } else if (pct >= 55) {
           els.bonkSkyFill.style.background = "linear-gradient(90deg, #7CC6FE, #FFD86B)";
-          els.bonkSkyLabel.textContent = "🌤️ 雲層裂開囉！再多敲幾下！";
+          els.bonkSkyLabel.textContent = "🌤️ 雲層裂開囉！繼續連擊痛擊！";
         } else {
           els.bonkSkyFill.style.background = "linear-gradient(90deg, #9FB6C8, #FFD86B)";
           els.bonkSkyLabel.textContent = "🌧️ 德國濕冷陰天・準備驅散烏雲";
+        }
+      }
+
+      function updateFinalBossUI() {
+        const pct = Math.max(0, Math.round((state.bonkBossHp / state.bonkBossMaxHp) * 100));
+        els.bonkBossHpFill.style.width = `${pct}%`;
+        els.bonkBossHpLabel.textContent = `HP ${state.bonkBossHp} / ${state.bonkBossMaxHp}`;
+        els.bonkBossArt.innerHTML = renderFinalBossSvg(state.bonkBossHp, state.bonkBossMaxHp);
+        if (state.bonkBossHp <= 0) {
+          els.bonkBossQuote.textContent = "💥 KO！！終極大渣男已踢飛出德國外太空！！🚀";
+        } else if (state.bonkBossHp <= 5) {
+          els.bonkBossQuote.textContent = "歐巴錯了！我立刻刪掉所有魚塘求放過😭";
+        } else if (state.bonkBossHp <= 10) {
+          els.bonkBossQuote.textContent = "等等別打了！我再也不已讀不回了！💦";
+        } else {
+          els.bonkBossQuote.textContent = "哼！就這點力氣？😏";
         }
       }
 
@@ -2910,138 +3417,322 @@
           clearTimeout(bonkSpawnTimeout);
           bonkSpawnTimeout = null;
         }
+        if (bonkFinishTimeout) {
+          clearTimeout(bonkFinishTimeout);
+          bonkFinishTimeout = null;
+        }
+        if (bonkShakeTimeout) {
+          clearTimeout(bonkShakeTimeout);
+          bonkShakeTimeout = null;
+        }
+        endBonkFever();
+        if (els.gameCard) els.gameCard.classList.remove("bonk-shake");
         state.bonkRunning = false;
+        state.bonkBossPhase = false;
+        els.bonkBossStage.classList.remove("active");
+        els.bonkGrid.style.display = "";
         for (let i = 0; i < 9; i++) {
           hideBonkHole(i);
         }
       }
 
+      function enterFinalBossPhase() {
+        if (!state.bonkRunning || state.bonkBossPhase) return;
+        if (bonkSpawnTimeout) {
+          clearTimeout(bonkSpawnTimeout);
+          bonkSpawnTimeout = null;
+        }
+        for (let i = 0; i < 9; i++) {
+          hideBonkHole(i);
+        }
+        state.bonkBossPhase = true;
+        state.bonkBossHp = 15;
+        state.bonkBossMaxHp = 15;
+        state.bonkBossKo = false;
+        els.bonkGrid.style.display = "none";
+        els.bonkBossStage.classList.add("active");
+        els.bonkBossBtn.classList.remove("hit");
+        els.bonkShout.textContent = "🚨 終極大渣男總司令現身！狂點連打 15 下把他踢飛！";
+        updateFinalBossUI();
+        triggerCardShake();
+        SoundFX.bonkBoss();
+      }
+
+      function handleFinalBossHit() {
+        if (!state.bonkRunning || !state.bonkBossPhase || state.bonkBossKo) return;
+        const w = getBonkWeapon();
+        state.bonkBossHp = Math.max(0, state.bonkBossHp - 1);
+        const pts = state.bonkFever ? 2 : 1;
+        state.bonkScore += pts;
+        state.bonkCombo += 1;
+        if (state.bonkCombo > state.bonkMaxCombo) {
+          state.bonkMaxCombo = state.bonkCombo;
+        }
+
+        els.bonkBossFx.textContent = w.emoji;
+        els.bonkBossBtn.classList.remove("hit");
+        void els.bonkBossBtn.offsetWidth;
+        els.bonkBossBtn.classList.add("hit");
+        triggerCardShake();
+
+        if (state.bonkBossHp === 0) {
+          state.bonkBossKo = true;
+          state.bonkScore += 10;
+          els.bonkShout.textContent = `💥 ${w.word} 終極大渣男 K.O.！暴走獎勵 +10 分！🚀`;
+          updateFinalBossUI();
+          updateBonkHud();
+          SoundFX.ko();
+          launchConfetti();
+          if (bonkCountdownInterval) {
+            clearInterval(bonkCountdownInterval);
+            bonkCountdownInterval = null;
+          }
+          bonkFinishTimeout = setTimeout(() => {
+            finishBonkGame();
+          }, 650);
+          return;
+        }
+
+        SoundFX.hitWeapon(state.bonkWeapon, state.bonkCombo);
+        els.bonkShout.textContent = `${w.emoji} ${w.word} 連打爆擊 +${pts}！（還差 ${state.bonkBossHp} 下 KO！）`;
+        updateFinalBossUI();
+        updateBonkHud();
+      }
+
       function spawnBonkTarget(forcedIndex = null, forcedType = null) {
-        if (!state.bonkRunning) return;
+        if (!state.bonkRunning || state.bonkBossPhase) return;
         renderBonkGrid();
-        let idx = forcedIndex;
-        if (idx === null || idx === undefined) {
-          const inactive = [];
-          for (let i = 0; i < 9; i++) {
-            if (!state.bonkHoles[i].active) inactive.push(i);
+
+        const isWave2 = state.bonkTime <= 20;
+        const count = (forcedIndex === null || forcedIndex === undefined)
+          ? (isWave2 && Math.random() < 0.45 ? 2 : 1)
+          : 1;
+
+        for (let k = 0; k < count; k++) {
+          let idx = forcedIndex;
+          if (idx === null || idx === undefined) {
+            const inactive = [];
+            for (let i = 0; i < 9; i++) {
+              if (!state.bonkHoles[i].active) inactive.push(i);
+            }
+            if (inactive.length === 0) break;
+            idx = inactive[Math.floor(Math.random() * inactive.length)];
           }
-          if (inactive.length === 0) {
-            bonkSpawnTimeout = setTimeout(() => spawnBonkTarget(), 260);
-            return;
+
+          let type = forcedType;
+          if (!type) {
+            const r = Math.random();
+            if (!state.bonkFever && isWave2 && r < 0.14) type = "ally";
+            else if (r < 0.26) type = "sun";
+            else if (r < 0.42) type = "boss";
+            else type = "jerk";
           }
-          idx = inactive[Math.floor(Math.random() * inactive.length)];
+
+          const data = type === "sun"
+            ? BONK_SUN_MSG
+            : type === "ally"
+            ? BONK_ALLY_MSG
+            : type === "boss"
+            ? BONK_BOSS_EXCUSES[Math.floor(Math.random() * BONK_BOSS_EXCUSES.length)]
+            : BONK_EXCUSES[Math.floor(Math.random() * BONK_EXCUSES.length)];
+
+          const maxHp = type === "boss" ? 3 : 1;
+          const hole = state.bonkHoles[idx];
+          hole.active = true;
+          hole.hit = false;
+          hole.type = type;
+          hole.hp = maxHp;
+          hole.maxHp = maxHp;
+          hole.data = data;
+
+          const btn = getBonkHoleEls(idx);
+          if (btn) {
+            btn.classList.remove("hit", "hit-sun", "hit-boss", "hit-ally");
+            btn.classList.toggle("is-ally", type === "ally");
+            const target = btn.children && btn.children[1];
+            const hpEl = btn.children && btn.children[3];
+            if (target) {
+              const tagCls = type === "boss"
+                ? "bonk-tag boss"
+                : type === "sun"
+                ? "bonk-tag sun"
+                : type === "ally"
+                ? "bonk-tag ally"
+                : "bonk-tag";
+              target.innerHTML = `${renderBonkTargetSvg(type, false)}<span class="${tagCls}">${data.tag}</span>`;
+              target.classList.add("up");
+            }
+            if (hpEl) {
+              if (type === "boss") {
+                hpEl.textContent = "❤️❤️❤️";
+                hpEl.classList.add("visible");
+              } else {
+                hpEl.textContent = "";
+                hpEl.classList.remove("visible");
+              }
+            }
+          }
+
+          const stayMs = type === "boss"
+            ? (isWave2 ? 1250 : 1450)
+            : isWave2
+            ? 580 + Math.floor(Math.random() * 200)
+            : 780 + Math.floor(Math.random() * 200);
+
+          if (bonkHoleTimers[idx]) clearTimeout(bonkHoleTimers[idx]);
+          bonkHoleTimers[idx] = setTimeout(() => {
+            if (state.bonkHoles[idx].active && !state.bonkHoles[idx].hit) {
+              if (state.bonkHoles[idx].type !== "ally" && state.bonkHoles[idx].type !== "sun") {
+                state.bonkCombo = 0;
+                updateBonkHud();
+              }
+            }
+            hideBonkHole(idx);
+          }, stayMs);
         }
-
-        let type = forcedType;
-        if (!type) {
-          const r = Math.random();
-          if (r < 0.15) type = "sun";
-          else if (r < 0.28) type = "boss";
-          else type = "jerk";
-        }
-
-        const data = type === "sun"
-          ? BONK_SUN_MSG
-          : type === "boss"
-          ? BONK_BOSS_EXCUSES[Math.floor(Math.random() * BONK_BOSS_EXCUSES.length)]
-          : BONK_EXCUSES[Math.floor(Math.random() * BONK_EXCUSES.length)];
-
-        const hole = state.bonkHoles[idx];
-        hole.active = true;
-        hole.hit = false;
-        hole.type = type;
-        hole.data = data;
-
-        const btn = getBonkHoleEls(idx);
-        if (btn) {
-          btn.classList.remove("hit", "hit-sun", "hit-boss");
-          const target = btn.children && btn.children[1];
-          if (target) {
-            const tagCls = type === "boss" ? "bonk-tag boss" : type === "sun" ? "bonk-tag sun" : "bonk-tag";
-            target.innerHTML = `${renderBonkTargetSvg(type, false)}<span class="${tagCls}">${data.tag}</span>`;
-            target.classList.add("up");
-          }
-        }
-
-        const stayMs = state.bonkTime <= 8
-          ? 850 + Math.floor(Math.random() * 280)
-          : 1050 + Math.floor(Math.random() * 400);
-
-        if (bonkHoleTimers[idx]) clearTimeout(bonkHoleTimers[idx]);
-        bonkHoleTimers[idx] = setTimeout(() => {
-          if (state.bonkHoles[idx].active && !state.bonkHoles[idx].hit) {
-            state.bonkCombo = 0;
-            updateBonkHud();
-          }
-          hideBonkHole(idx);
-        }, stayMs);
 
         if (forcedIndex === null || forcedIndex === undefined) {
-          const nextDelay = state.bonkTime <= 8
-            ? 340 + Math.floor(Math.random() * 190)
-            : 420 + Math.floor(Math.random() * 230);
+          const nextDelay = isWave2
+            ? 250 + Math.floor(Math.random() * 130)
+            : 320 + Math.floor(Math.random() * 130);
           bonkSpawnTimeout = setTimeout(() => spawnBonkTarget(), nextDelay);
         }
       }
 
       function handleBonkHit(idx) {
         const hole = state.bonkHoles[idx];
-        if (!state.bonkRunning || !hole || !hole.active || hole.hit) return;
+        if (!state.bonkRunning || state.bonkBossPhase || !hole || !hole.active || hole.hit) return;
+
+        const w = getBonkWeapon();
+        const btn = getBonkHoleEls(idx);
+        const target = btn && btn.children && btn.children[1];
+        const pop = btn && btn.children && btn.children[2];
+        const hpEl = btn && btn.children && btn.children[3];
+        const fx = btn && btn.children && btn.children[4];
+
+        // Friendly ally dodge penalty!
+        if (hole.type === "ally") {
+          hole.hit = true;
+          if (bonkHoleTimers[idx]) {
+            clearTimeout(bonkHoleTimers[idx]);
+            bonkHoleTimers[idx] = null;
+          }
+          state.bonkScore = Math.max(0, state.bonkScore - 2);
+          state.bonkCombo = 0;
+          SoundFX.oops();
+          triggerCardShake();
+          if (btn) {
+            btn.classList.add("hit", "hit-ally");
+            if (pop) pop.textContent = "-2 嗚哇!";
+            if (fx) fx.textContent = "💦";
+          }
+          els.bonkShout.textContent = BONK_ALLY_MSG.roast;
+          updateBonkHud();
+          bonkHoleTimers[idx] = setTimeout(() => hideBonkHole(idx), 280);
+          return;
+        }
+
+        // Multi-HP 3-hit Mini-Boss handling
+        if (hole.type === "boss" && hole.hp > 1) {
+          hole.hp -= 1;
+          SoundFX.hitWeapon(state.bonkWeapon, state.bonkCombo + 1);
+          triggerCardShake();
+          if (btn) {
+            btn.classList.remove("hit");
+            void btn.offsetWidth;
+            btn.classList.add("hit", "hit-boss");
+            if (hpEl) {
+              hpEl.textContent = "❤️".repeat(hole.hp);
+            }
+            if (pop) pop.textContent = `${w.word} 破防!`;
+            if (fx) fx.textContent = w.emoji;
+          }
+          els.bonkShout.textContent = `💥 敲碎墨鏡一層！還差 ${hole.hp} 下 KO「${hole.data.tag}」！`;
+          return;
+        }
+
+        // Final hit / KO
         hole.hit = true;
         if (bonkHoleTimers[idx]) {
           clearTimeout(bonkHoleTimers[idx]);
           bonkHoleTimers[idx] = null;
         }
 
-        const pts = hole.type === "boss" ? 3 : hole.type === "sun" ? 2 : 1;
+        const basePts = hole.type === "boss" ? 5 : hole.type === "sun" ? 3 : 1;
+        const pts = hole.type === "sun" ? basePts : (state.bonkFever ? basePts * 2 : basePts);
         state.bonkScore += pts;
         state.bonkCombo += 1;
-
-        if (hole.type === "boss" || hole.type === "sun") {
-          SoundFX.bonkBoss();
-        } else {
-          SoundFX.bonk();
+        if (state.bonkCombo > state.bonkMaxCombo) {
+          state.bonkMaxCombo = state.bonkCombo;
         }
 
-        const btn = getBonkHoleEls(idx);
+        if (hole.type === "sun") {
+          state.bonkTime = Math.min(30, state.bonkTime + 2);
+          SoundFX.bonkBoss();
+        } else if (hole.type === "boss") {
+          SoundFX.bonkBoss();
+          triggerCardShake();
+        } else {
+          SoundFX.hitWeapon(state.bonkWeapon, state.bonkCombo);
+        }
+
         if (btn) {
+          btn.classList.remove("hit");
+          void btn.offsetWidth;
           btn.classList.add("hit");
           if (hole.type === "sun") btn.classList.add("hit-sun");
           if (hole.type === "boss") btn.classList.add("hit-boss");
-          const target = btn.children && btn.children[1];
-          const pop = btn.children && btn.children[2];
           if (target && hole.data) {
             const tagCls = hole.type === "boss" ? "bonk-tag boss" : hole.type === "sun" ? "bonk-tag sun" : "bonk-tag";
             target.innerHTML = `${renderBonkTargetSvg(hole.type, true)}<span class="${tagCls}">${hole.data.tag}</span>`;
           }
-          if (pop) {
-            pop.textContent = hole.type === "boss" ? "+3 爆擊!" : hole.type === "sun" ? "☀️ +2" : "+1 咚!";
+          if (hpEl) {
+            hpEl.textContent = "";
+            hpEl.classList.remove("visible");
           }
+          if (pop) {
+            pop.textContent = hole.type === "boss"
+              ? `+${pts} KO!`
+              : hole.type === "sun"
+              ? `☀️ +${pts} +2s`
+              : `+${pts} ${w.word}`;
+          }
+          if (fx) fx.textContent = w.emoji;
         }
 
         if (hole.data) {
-          els.bonkShout.textContent = hole.data.roast;
+          els.bonkShout.textContent = state.bonkFever && hole.type !== "sun"
+            ? `🔥 FEVER ×2！${hole.data.roast}`
+            : hole.data.roast;
         }
+
         updateBonkHud();
+
+        if (state.bonkCombo >= 6 && !state.bonkFever && !state.bonkBossPhase) {
+          triggerBonkFever();
+        }
 
         bonkHoleTimers[idx] = setTimeout(() => {
           hideBonkHole(idx);
-        }, 260);
+        }, 240);
       }
 
       function finishBonkGame() {
+        const wasKo = state.bonkBossKo;
         stopBonkGame();
         saveBonkBest(state.bonkScore);
-        let title = "✨ 小可愛舒壓完成！";
-        if (state.bonkScore >= 24) {
-          title = "🏆 傳說級除渣大將軍！呀哈！";
-        } else if (state.bonkScore >= 14) {
-          title = "🌟 超猛！烏雲跟紅旗全被清空啦！";
-        } else if (state.bonkScore >= 6) {
-          title = "🎀 心情暖起來了！討伐成功！";
+        const w = getBonkWeapon();
+        let title = "✨ 解氣完成！小可愛幫妳拍拍！";
+        if (wasKo && state.bonkScore >= 40) {
+          title = "👑 傳說級除渣大將軍！呀哈 KO！";
+        } else if (wasKo) {
+          title = "💥 終極大渣男成功 KO！超解氣！";
+        } else if (state.bonkScore >= 20) {
+          title = "🌟 超猛！紅旗跟烏雲全被敲散啦！";
         }
         els.bonkResultTitle.textContent = title;
-        els.bonkResultMsg.textContent = `這回合一共敲飛 ${state.bonkScore} 分！記住喔：渣男不值得流淚、德國濕冷的天氣也打不倒你，發洩完出門買口熱騰騰的犒賞自己吧 🍜💛`;
+        const koLine = wasKo ? "終極大渣男已被踢飛外太空！" : "差一點就 KO 總司令，再來一局更狠的！";
+        els.bonkResultMsg.textContent = `神器：${w.emoji} ${w.name}｜總分 ${state.bonkScore}（最高連擊 x${state.bonkMaxCombo}）！${koLine} 記住：妳值得全心全意被珍惜，不確定的關係跟只會畫大餅的渣男，通通不配浪費妳一秒眼淚！德國濕冷陰天也被妳敲成大晴天了，快去吃口熱騰騰的好料犒賞自己吧 🍜☀️💛`;
         els.bonkBestLabel.textContent = `最高紀錄：${state.bonkBest} 分`;
         els.bonkResult.classList.add("visible");
         els.btnBonkStart.style.display = "none";
@@ -3052,19 +3743,31 @@
       function startBonkGame() {
         stopBonkGame();
         renderBonkGrid();
+        syncWeaponChips();
         state.bonkRunning = true;
-        state.bonkTime = 20;
+        state.bonkTime = 30;
         state.bonkScore = 0;
         state.bonkCombo = 0;
+        state.bonkMaxCombo = 0;
+        state.bonkBossPhase = false;
+        state.bonkBossHp = 15;
+        state.bonkBossMaxHp = 15;
+        state.bonkBossKo = false;
+        els.bonkGrid.style.display = "";
+        els.bonkBossStage.classList.remove("active");
         els.bonkResult.classList.remove("visible");
         els.btnBonkStart.style.display = "none";
-        els.bonkShout.textContent = "開始！看到紅旗藉口就狠狠敲下去，烏薩奇會空投陽光！";
+        const w = getBonkWeapon();
+        els.bonkShout.textContent = `手持「${w.emoji} ${w.name}」開戰！3 血海王連敲碎墨鏡，別誤擊小吉伊！`;
         updateBonkHud();
         SoundFX.tap();
 
         spawnBonkTarget();
         bonkCountdownInterval = setInterval(() => {
           state.bonkTime--;
+          if (state.bonkTime <= 6 && !state.bonkBossPhase && state.bonkTime > 0) {
+            enterFinalBossPhase();
+          }
           if (state.bonkTime <= 0) {
             state.bonkTime = 0;
             updateBonkHud();
@@ -3078,26 +3781,31 @@
       function openBonkScreen() {
         SoundFX.tap();
         renderBonkGrid();
+        syncWeaponChips();
         stopBonkGame();
         state.bonkBest = loadBonkBest();
-        state.bonkTime = 20;
+        state.bonkTime = 30;
         state.bonkScore = 0;
         state.bonkCombo = 0;
+        state.bonkMaxCombo = 0;
+        state.bonkBossKo = false;
         els.bonkResult.classList.remove("visible");
         els.btnBonkStart.style.display = "";
-        els.bonkShout.textContent = "按下開始，把「歐巴很忙」「只是妹妹」通通敲飛！";
+        els.bonkShout.textContent = "選一把順手的神器！記住別誤擊小吉伊 🥺";
         updateBonkHud();
         showScreen(els.screenBonk);
       }
 
       async function shareBonkResult() {
-        const text = `🎀 吉伊卡哇舒壓討伐報告｜20秒敲飛 ${state.bonkScore} 個紅旗渣男藉口！德國陰天退散度 100% ☀️\n渣男退散、壞心情退散，快來一起敲兩下笑一笑：\nhttps://d9z8.github.io/go-out-to-eat/`;
+        const w = getBonkWeapon();
+        const koTxt = state.bonkBossKo ? "終極大渣男已 K.O. 🚀" : "下次再補他最後一鍋！";
+        const text = `🎀 吉伊卡哇討伐報告｜神器：${w.emoji} ${w.name}\n30秒狂轟 ${state.bonkScore} 分（最高連擊 x${state.bonkMaxCombo}）｜${koTxt}\n德國陰天退散、渣男退散！快來敲兩下超解氣：\nhttps://d9z8.github.io/go-out-to-eat/?v=6`;
         SoundFX.tap();
 
         try {
           if (navigator.share) {
             await navigator.share({
-              title: "討伐紅旗渣男怪｜舒壓戰績",
+              title: "討伐紅旗渣男怪｜超解氣戰績",
               text
             });
             showToast("分享成功！一起把壞心情敲飛 ☀️");
@@ -3110,7 +3818,7 @@
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(text);
-            showToast("舒壓戰績已複製！快傳給朋友一起笑 ✨");
+            showToast("超解氣戰績已複製！快傳給朋友一起笑 ✨");
             return;
           }
         } catch (_) {}
@@ -3125,12 +3833,22 @@
           ta.select();
           document.execCommand("copy");
           document.body.removeChild(ta);
-          showToast("舒壓戰績已複製！快傳給朋友一起笑 ✨");
+          showToast("超解氣戰績已複製！快傳給朋友一起笑 ✨");
         } catch (_) {
           showToast("目前裝置不支援自動複製，可以直接截圖喔 📸");
         }
       }
 
+      els.weaponBar.addEventListener("click", (e) => {
+        const chip = e.target.closest(".weapon-chip");
+        if (!chip) return;
+        state.bonkWeapon = chip.dataset.weapon || "hammer";
+        syncWeaponChips();
+        const w = getBonkWeapon();
+        SoundFX.hitWeapon(state.bonkWeapon, 2);
+        showToast(`已裝備「${w.emoji} ${w.name}」！`);
+      });
+      els.bonkBossBtn.addEventListener("click", handleFinalBossHit);
       els.btnOpenBonk.addEventListener("click", openBonkScreen);
       els.btnRestBonk.addEventListener("click", openBonkScreen);
       els.btnVictoryBonk.addEventListener("click", openBonkScreen);
