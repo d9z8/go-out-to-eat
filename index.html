@@ -498,6 +498,111 @@
       line-height: 1.35;
     }
 
+    /* Jerk Wailing Sound System */
+    .picker-mini-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: #FFF7D6;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 2px 0 rgba(74, 52, 44, 0.12);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .picker-mini-btn:active {
+      transform: scale(0.94);
+    }
+
+    .wail-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .wail-chip {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 7px 2px;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 2px 0 rgba(74, 52, 44, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .wail-chip .w-emoji {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+
+    .wail-chip:active {
+      transform: scale(0.94);
+    }
+
+    .wail-chip.active {
+      background: #FFE4EC;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
+    .record-strip {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      gap: 7px;
+      background: #FFF5F8;
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+
+    .record-strip.visible {
+      display: flex;
+      animation: popIn 0.2s ease both;
+    }
+
+    .record-status {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .record-actions {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto;
+      gap: 6px;
+    }
+
+    .record-actions .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-rec-live {
+      background: #FF4D6D;
+      color: #FFFFFF;
+      animation: yesPulse 1s ease-in-out infinite;
+    }
+
     /* Customizer */
     .custom-toggle {
       width: 100%;
@@ -1558,8 +1663,39 @@
         </div>
         <div class="weapon-perk" id="weapon-perk">重擊破甲 — 對 3 血海王每擊直扣 2 HP！</div>
 
+        <div class="picker-label">
+          <span>😱 渣男哀嚎聲設定</span>
+          <button type="button" class="picker-mini-btn" id="btn-wail-test">▶ 試聽哀嚎</button>
+        </div>
+        <div class="wail-bar" id="wail-bar" role="group" aria-label="選擇渣男哀嚎聲模式">
+          <button type="button" class="wail-chip active" data-wail="cartoon">
+            <span class="w-emoji">😱</span>
+            <span>卡通慘叫</span>
+          </button>
+          <button type="button" class="wail-chip" data-wail="speech">
+            <span class="w-emoji">🗣️</span>
+            <span>語音求饒</span>
+          </button>
+          <button type="button" class="wail-chip" data-wail="record">
+            <span class="w-emoji">🎙️</span>
+            <span>自錄哀嚎</span>
+          </button>
+          <button type="button" class="wail-chip" data-wail="off">
+            <span class="w-emoji">🔇</span>
+            <span>關閉</span>
+          </button>
+        </div>
+        <div class="record-strip" id="record-strip">
+          <div class="record-status" id="record-status">🎙️ 錄一段 2.5 秒搞笑哀嚎（僅存手機本機，未錄音時自動用卡通慘叫）</div>
+          <div class="record-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-record-toggle">🎙️ 開始錄音</button>
+            <button type="button" class="btn btn-sunny btn-sm" id="btn-record-play" disabled>▶ 試聽</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-record-clear" disabled>🗑️</button>
+          </div>
+        </div>
+
         <button type="button" class="custom-toggle" id="btn-toggle-custom" aria-expanded="false">
-          <span>✍️ 自訂大魔王綽號／專屬爛藉口</span>
+          <span>✍️ 自訂大魔王綽號／爛藉口／哀嚎台詞</span>
           <span id="custom-toggle-arrow">▾</span>
         </button>
         <div class="custom-panel" id="custom-panel">
@@ -1570,6 +1706,10 @@
           <div class="custom-field">
             <label for="input-custom-excuse">加入他的經典爛藉口（最多 14 字）</label>
             <input id="input-custom-excuse" class="custom-input" type="text" maxlength="14" placeholder="例如：我只是太慢熟" autocomplete="off">
+          </div>
+          <div class="custom-field">
+            <label for="input-custom-wail">專屬哀嚎求饒台詞（語音模式用，最多 12 字）</label>
+            <input id="input-custom-wail" class="custom-input" type="text" maxlength="12" placeholder="例如：歐巴錯了別打臉" autocomplete="off">
           </div>
           <div class="custom-actions">
             <button type="button" class="btn btn-mint btn-sm" id="btn-save-custom">💾 儲存設定</button>
@@ -1730,10 +1870,33 @@
     (() => {
       "use strict";
 
-      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=8";
+      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=9";
       const PROFILE_KEY = "bonk_standalone_profile_v1";
       const CUSTOM_KEY = "bonk_standalone_custom_v1";
       const PREFS_KEY = "bonk_standalone_prefs_v1";
+      const WAIL_CLIP_KEY = "bonk_standalone_wail_clip_v1";
+
+      const WAIL_MODES = {
+        cartoon: "😱 卡通慘叫",
+        speech: "🗣️ 語音求饒",
+        record: "🎙️ 自錄哀嚎",
+        off: "🔇 關閉"
+      };
+
+      const WAIL_LINES_HIT = [
+        "歐巴錯了！",
+        "不要打臉！",
+        "哎唷好痛！",
+        "嗚嗚別敲了！",
+        "救命啊！",
+        "別打中分頭！"
+      ];
+
+      const WAIL_LINES_KO = [
+        "好討厭的感覺啊！",
+        "歐巴飛走啦！",
+        "我再也不敢養魚了！"
+      ];
 
       const MODES = {
         easy: {
@@ -1888,7 +2051,8 @@
 
       const DEFAULT_CUSTOM = {
         bossName: "紅旗歐巴",
-        customExcuse: ""
+        customExcuse: "",
+        customWail: ""
       };
 
       const DEFAULT_PROFILE = () => ({
@@ -1937,11 +2101,19 @@
         modeBar: document.getElementById("mode-bar"),
         weaponBar: document.getElementById("weapon-bar"),
         weaponPerk: document.getElementById("weapon-perk"),
+        btnWailTest: document.getElementById("btn-wail-test"),
+        wailBar: document.getElementById("wail-bar"),
+        recordStrip: document.getElementById("record-strip"),
+        recordStatus: document.getElementById("record-status"),
+        btnRecordToggle: document.getElementById("btn-record-toggle"),
+        btnRecordPlay: document.getElementById("btn-record-play"),
+        btnRecordClear: document.getElementById("btn-record-clear"),
         btnToggleCustom: document.getElementById("btn-toggle-custom"),
         customToggleArrow: document.getElementById("custom-toggle-arrow"),
         customPanel: document.getElementById("custom-panel"),
         inputBossName: document.getElementById("input-boss-name"),
         inputCustomExcuse: document.getElementById("input-custom-excuse"),
+        inputCustomWail: document.getElementById("input-custom-wail"),
         btnSaveCustom: document.getElementById("btn-save-custom"),
         btnResetCustom: document.getElementById("btn-reset-custom"),
         btnPlay: document.getElementById("btn-play"),
@@ -1999,6 +2171,9 @@
       const state = {
         mode: "normal",
         weapon: "hammer",
+        wailMode: "cartoon",
+        hasRecordedClip: false,
+        isRecording: false,
         muted: false,
         vibeEnabled: true,
         custom: { ...DEFAULT_CUSTOM },
@@ -2036,6 +2211,16 @@
       // Timers & FX
       let audioCtx = null;
       let noiseBuffer = null;
+      let recordedDataUrl = null;
+      let recordedBuffer = null;
+      let activeWailSource = null;
+      let mediaRecorder = null;
+      let mediaStream = null;
+      let recordChunks = [];
+      let recordMaxTimeout = null;
+      let lastCartoonWailAt = 0;
+      let lastSpeechWailAt = 0;
+      let lastRecordWailAt = 0;
       let toastTimeout = null;
       let fxRaf = null;
       let fxParticles = [];
@@ -2106,7 +2291,8 @@
           const c = JSON.parse(raw);
           const bossName = sanitizeText(c && c.bossName, 12) || DEFAULT_CUSTOM.bossName;
           const customExcuse = sanitizeText(c && c.customExcuse, 14);
-          return { bossName, customExcuse };
+          const customWail = sanitizeText(c && c.customWail, 12);
+          return { bossName, customExcuse, customWail };
         } catch (_) {
           return { ...DEFAULT_CUSTOM };
         }
@@ -2127,6 +2313,7 @@
           if (typeof p.vibeEnabled === "boolean") state.vibeEnabled = p.vibeEnabled;
           if (p.mode && MODES[p.mode]) state.mode = p.mode;
           if (p.weapon && WEAPONS[p.weapon]) state.weapon = p.weapon;
+          if (p.wailMode && WAIL_MODES[p.wailMode]) state.wailMode = p.wailMode;
         } catch (_) {}
       }
 
@@ -2136,9 +2323,71 @@
             muted: state.muted,
             vibeEnabled: state.vibeEnabled,
             mode: state.mode,
-            weapon: state.weapon
+            weapon: state.weapon,
+            wailMode: state.wailMode
           }));
         } catch (_) {}
+      }
+
+      function loadRecordedClipMeta() {
+        try {
+          const raw = localStorage.getItem(WAIL_CLIP_KEY);
+          if (typeof raw === "string" && raw.startsWith("data:audio/")) {
+            recordedDataUrl = raw;
+            state.hasRecordedClip = true;
+          }
+        } catch (_) {}
+      }
+
+      function saveRecordedClip(dataUrl) {
+        if (typeof dataUrl !== "string" || !dataUrl.startsWith("data:audio/")) return;
+        recordedDataUrl = dataUrl;
+        state.hasRecordedClip = true;
+        if (dataUrl.length < 250000) {
+          try {
+            localStorage.setItem(WAIL_CLIP_KEY, dataUrl);
+          } catch (_) {}
+        }
+      }
+
+      function clearRecordedClip() {
+        recordedDataUrl = null;
+        recordedBuffer = null;
+        state.hasRecordedClip = false;
+        try {
+          localStorage.removeItem(WAIL_CLIP_KEY);
+        } catch (_) {}
+      }
+
+      function decodeDataUrlToBuffer(dataUrl) {
+        return new Promise((resolve) => {
+          try {
+            if (!dataUrl || typeof dataUrl !== "string") return resolve(null);
+            const commaIdx = dataUrl.indexOf(",");
+            if (commaIdx === -1) return resolve(null);
+            const ctx = SoundFX.ensure();
+            if (!ctx || typeof ctx.decodeAudioData !== "function" || typeof atob !== "function") {
+              return resolve(null);
+            }
+            const b64 = dataUrl.slice(commaIdx + 1);
+            const bin = atob(b64);
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) {
+              bytes[i] = bin.charCodeAt(i);
+            }
+            const ab = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+            const res = ctx.decodeAudioData(
+              ab,
+              (decoded) => resolve(decoded || null),
+              () => resolve(null)
+            );
+            if (res && typeof res.then === "function") {
+              res.then((decoded) => resolve(decoded || null)).catch(() => resolve(null));
+            }
+          } catch (_) {
+            resolve(null);
+          }
+        });
       }
 
       // Synthesized Web Audio SFX + Haptics (zero external files)
@@ -2300,8 +2549,345 @@
             this.tone(n, idx === 3 ? 0.36 : 0.13, "triangle", 0.1, idx * 0.1);
           });
           this.vibrate([30, 40, 60]);
+        },
+        pickWailLine(intensity = "hit", isPreview = false) {
+          const custom = state.custom.customWail;
+          if (isPreview && custom) return custom;
+          if (intensity === "ko") {
+            if (custom && Math.random() < 0.45) return `${custom}！`;
+            return WAIL_LINES_KO[Math.floor(Math.random() * WAIL_LINES_KO.length)];
+          }
+          if (custom && Math.random() < 0.55) return custom;
+          return WAIL_LINES_HIT[Math.floor(Math.random() * WAIL_LINES_HIT.length)];
+        },
+        playCartoonWail(intensity = "hit", combo = 1, isPreview = false) {
+          if (state.muted) return;
+          const nowMs = Date.now();
+          if (!isPreview && intensity === "hit" && nowMs - lastCartoonWailAt < 85) return;
+          lastCartoonWailAt = nowMs;
+
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const start = ctx.currentTime + 0.015;
+            const comboBoost = Math.min(110, Math.max(0, combo - 1) * 8);
+            const osc = ctx.createOscillator();
+            const lfo = ctx.createOscillator();
+            const lfoGain = ctx.createGain();
+            const f1 = ctx.createBiquadFilter();
+            const f2 = ctx.createBiquadFilter();
+            const mix = ctx.createGain();
+            const master = ctx.createGain();
+
+            osc.type = "sawtooth";
+            lfo.type = "sine";
+            f1.type = "bandpass";
+            f2.type = "bandpass";
+            f1.Q.setValueAtTime(4.2, start);
+            f2.Q.setValueAtTime(4.8, start);
+
+            let dur = 0.2;
+            let vol = 0.11;
+            const variant = Math.floor(Math.random() * 3);
+
+            if (intensity === "ko") {
+              dur = 0.72;
+              vol = 0.13;
+              osc.frequency.setValueAtTime(340, start);
+              osc.frequency.exponentialRampToValueAtTime(620, start + 0.16);
+              osc.frequency.exponentialRampToValueAtTime(980, start + 0.42);
+              osc.frequency.exponentialRampToValueAtTime(260, start + dur);
+              lfo.frequency.setValueAtTime(22, start);
+              lfoGain.gain.setValueAtTime(32, start);
+              f1.frequency.setValueAtTime(460, start);
+              f1.frequency.exponentialRampToValueAtTime(860, start + 0.25);
+              f2.frequency.setValueAtTime(1950, start);
+              f2.frequency.exponentialRampToValueAtTime(1180, start + 0.35);
+            } else if (intensity === "heavy") {
+              dur = 0.34;
+              vol = 0.13;
+              osc.frequency.setValueAtTime(380 + comboBoost * 0.4, start);
+              osc.frequency.exponentialRampToValueAtTime(540 + comboBoost * 0.5, start + 0.1);
+              osc.frequency.exponentialRampToValueAtTime(170, start + dur);
+              lfo.frequency.setValueAtTime(20, start);
+              lfoGain.gain.setValueAtTime(26, start);
+              f1.frequency.setValueAtTime(760, start);
+              f2.frequency.setValueAtTime(1280, start);
+            } else {
+              dur = 0.17 + Math.random() * 0.06;
+              vol = 0.11;
+              const startF = 330 + Math.random() * 130 + comboBoost * 0.5;
+              const endF = 175 + Math.random() * 55;
+              osc.frequency.setValueAtTime(startF, start);
+              osc.frequency.exponentialRampToValueAtTime(Math.max(80, endF), start + dur);
+              lfo.frequency.setValueAtTime(16 + Math.random() * 8, start);
+              lfoGain.gain.setValueAtTime(18 + Math.random() * 10, start);
+              if (variant === 0) {
+                f1.frequency.setValueAtTime(760, start);
+                f2.frequency.setValueAtTime(1280, start);
+              } else if (variant === 1) {
+                f1.frequency.setValueAtTime(560, start);
+                f2.frequency.setValueAtTime(960, start);
+              } else {
+                f1.frequency.setValueAtTime(420, start);
+                f1.frequency.exponentialRampToValueAtTime(820, start + dur);
+                f2.frequency.setValueAtTime(2100, start);
+                f2.frequency.exponentialRampToValueAtTime(1250, start + dur);
+              }
+            }
+
+            mix.gain.setValueAtTime(0.65, start);
+            master.gain.setValueAtTime(0.0001, start);
+            master.gain.exponentialRampToValueAtTime(vol, start + 0.02);
+            master.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+            lfo.connect(lfoGain);
+            lfoGain.connect(osc.frequency);
+            osc.connect(f1);
+            osc.connect(f2);
+            f1.connect(mix);
+            f2.connect(mix);
+            mix.connect(master);
+            master.connect(ctx.destination);
+
+            lfo.start(start);
+            osc.start(start);
+            lfo.stop(start + dur + 0.03);
+            osc.stop(start + dur + 0.03);
+          } catch (_) {}
+        },
+        playSpeechWail(intensity = "hit", combo = 1, isPreview = false) {
+          if (state.muted) return;
+          const hasSpeech = typeof window !== "undefined"
+            && typeof window.speechSynthesis !== "undefined"
+            && window.speechSynthesis
+            && typeof window.speechSynthesis.speak === "function"
+            && typeof SpeechSynthesisUtterance === "function";
+          if (!hasSpeech) {
+            this.playCartoonWail(intensity, combo, isPreview);
+            return;
+          }
+          const nowMs = Date.now();
+          const cooldown = isPreview || intensity === "ko" ? 0 : intensity === "heavy" ? 320 : 850;
+          if (nowMs - lastSpeechWailAt < cooldown) {
+            this.playCartoonWail("hit", combo, false);
+            return;
+          }
+          lastSpeechWailAt = nowMs;
+
+          try {
+            const line = this.pickWailLine(intensity, isPreview);
+            const u = new SpeechSynthesisUtterance(line);
+            u.lang = "zh-TW";
+            if (typeof window.speechSynthesis.getVoices === "function") {
+              const voices = window.speechSynthesis.getVoices() || [];
+              const preferred = voices.find((v) => v && /^zh[-_]TW/i.test(v.lang))
+                || voices.find((v) => v && /^zh[-_]HK/i.test(v.lang))
+                || voices.find((v) => v && /^zh/i.test(v.lang));
+              if (preferred) u.voice = preferred;
+            }
+            u.pitch = intensity === "ko" ? 1.55 : 1.25 + Math.random() * 0.25;
+            u.rate = intensity === "ko" ? 1.15 : 1.32;
+            u.volume = 0.95;
+
+            if ((isPreview || intensity === "ko" || intensity === "heavy") && typeof window.speechSynthesis.cancel === "function") {
+              window.speechSynthesis.cancel();
+            }
+            window.speechSynthesis.speak(u);
+          } catch (_) {
+            this.playCartoonWail(intensity, combo, isPreview);
+          }
+        },
+        playRecordedWail(intensity = "hit", combo = 1, isPreview = false) {
+          if (state.muted) return;
+          if (!recordedBuffer) {
+            if (recordedDataUrl) {
+              decodeDataUrlToBuffer(recordedDataUrl).then((buf) => {
+                if (buf) recordedBuffer = buf;
+              });
+            }
+            this.playCartoonWail(intensity, combo, isPreview);
+            return;
+          }
+          const nowMs = Date.now();
+          if (!isPreview && intensity === "hit" && nowMs - lastRecordWailAt < 130) return;
+          lastRecordWailAt = nowMs;
+
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            if (activeWailSource && typeof activeWailSource.stop === "function") {
+              try { activeWailSource.stop(); } catch (_) {}
+              activeWailSource = null;
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = recordedBuffer;
+            const rate = isPreview
+              ? 1.0
+              : intensity === "ko"
+              ? 1.35
+              : intensity === "heavy"
+              ? 0.94
+              : 1.05 + Math.random() * 0.22;
+            if (src.playbackRate) {
+              src.playbackRate.value = rate;
+            }
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.9, ctx.currentTime);
+            src.connect(gain);
+            gain.connect(ctx.destination);
+            src.onended = () => {
+              if (activeWailSource === src) activeWailSource = null;
+            };
+            src.start(0);
+            activeWailSource = src;
+          } catch (_) {
+            this.playCartoonWail(intensity, combo, isPreview);
+          }
+        },
+        wail(intensity = "hit", combo = 1, isPreview = false) {
+          if (state.muted || state.wailMode === "off") return;
+          if (state.wailMode === "speech") {
+            this.playSpeechWail(intensity, combo, isPreview);
+          } else if (state.wailMode === "record") {
+            this.playRecordedWail(intensity, combo, isPreview);
+          } else {
+            this.playCartoonWail(intensity, combo, isPreview);
+          }
+        },
+        stopWail() {
+          if (activeWailSource && typeof activeWailSource.stop === "function") {
+            try { activeWailSource.stop(); } catch (_) {}
+          }
+          activeWailSource = null;
+          try {
+            if (typeof window !== "undefined"
+              && typeof window.speechSynthesis !== "undefined"
+              && window.speechSynthesis
+              && typeof window.speechSynthesis.cancel === "function") {
+              window.speechSynthesis.cancel();
+            }
+          } catch (_) {}
         }
       };
+
+      // Microphone Recorder Lifecycle (local-only, max 2.5s)
+      function syncRecordUI() {
+        const showStrip = state.wailMode === "record";
+        els.recordStrip.classList.toggle("visible", showStrip);
+        els.btnRecordToggle.classList.toggle("btn-rec-live", state.isRecording);
+        if (state.isRecording) {
+          els.btnRecordToggle.textContent = "⏹ 停止錄音";
+          els.recordStatus.textContent = "🔴 錄音中⋯⋯快對著麥克風哀嚎（最多 2.5 秒自動停止）";
+        } else if (state.hasRecordedClip) {
+          els.btnRecordToggle.textContent = "🎙️ 重新錄音";
+          els.recordStatus.textContent = "✅ 已錄好專屬哀嚎！敲怪會隨機變速搞笑播放（僅存本機）";
+        } else {
+          els.btnRecordToggle.textContent = "🎙️ 開始錄音";
+          els.recordStatus.textContent = "🎙️ 錄一段 2.5 秒搞笑哀嚎（僅存手機本機，未錄音時自動用卡通慘叫）";
+        }
+        els.btnRecordPlay.disabled = !state.hasRecordedClip || state.isRecording;
+        els.btnRecordClear.disabled = !state.hasRecordedClip || state.isRecording;
+      }
+
+      function stopRecording() {
+        if (recordMaxTimeout) {
+          clearTimeout(recordMaxTimeout);
+          recordMaxTimeout = null;
+        }
+        if (mediaRecorder && mediaRecorder.state !== "inactive") {
+          try { mediaRecorder.stop(); } catch (_) {}
+        }
+        if (mediaStream && typeof mediaStream.getTracks === "function") {
+          try {
+            mediaStream.getTracks().forEach((t) => t && typeof t.stop === "function" && t.stop());
+          } catch (_) {}
+        }
+        mediaStream = null;
+        state.isRecording = false;
+        syncRecordUI();
+      }
+
+      async function startRecording() {
+        if (state.isRecording) {
+          stopRecording();
+          return;
+        }
+        const canRecord = typeof navigator !== "undefined"
+          && navigator.mediaDevices
+          && typeof navigator.mediaDevices.getUserMedia === "function"
+          && typeof MediaRecorder === "function";
+        if (!canRecord) {
+          showToast("此瀏覽器不支援錄音，已保留卡通慘叫模式");
+          return;
+        }
+        try {
+          SoundFX.stopWail();
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaStream = stream;
+          recordChunks = [];
+
+          const candidates = ["audio/mp4", "audio/webm;codecs=opus", "audio/webm", ""];
+          let mimeType = "";
+          if (typeof MediaRecorder.isTypeSupported === "function") {
+            mimeType = candidates.find((m) => !m || MediaRecorder.isTypeSupported(m)) || "";
+          }
+          const rec = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+          mediaRecorder = rec;
+
+          rec.ondataavailable = (evt) => {
+            if (evt && evt.data && evt.data.size > 0) {
+              recordChunks.push(evt.data);
+            }
+          };
+
+          rec.onstop = () => {
+            if (recordMaxTimeout) {
+              clearTimeout(recordMaxTimeout);
+              recordMaxTimeout = null;
+            }
+            if (mediaStream && typeof mediaStream.getTracks === "function") {
+              try {
+                mediaStream.getTracks().forEach((t) => t && typeof t.stop === "function" && t.stop());
+              } catch (_) {}
+            }
+            mediaStream = null;
+            state.isRecording = false;
+            mediaRecorder = null;
+
+            if (recordChunks.length === 0) {
+              syncRecordUI();
+              return;
+            }
+            const blob = new Blob(recordChunks, { type: rec.mimeType || mimeType || "audio/webm" });
+            recordChunks = [];
+            if (typeof FileReader !== "function") {
+              syncRecordUI();
+              return;
+            }
+            const reader = new FileReader();
+            reader.onloadend = async () => {
+              const dataUrl = typeof reader.result === "string" ? reader.result : "";
+              if (dataUrl.startsWith("data:audio/")) {
+                saveRecordedClip(dataUrl);
+                const decoded = await decodeDataUrlToBuffer(dataUrl);
+                if (decoded) recordedBuffer = decoded;
+                showToast("✅ 專屬哀嚎已錄好！點試聽聽看！");
+              }
+              syncRecordUI();
+            };
+            reader.readAsDataURL(blob);
+          };
+
+          state.isRecording = true;
+          syncRecordUI();
+          rec.start();
+          recordMaxTimeout = setTimeout(() => stopRecording(), 2500);
+        } catch (_) {
+          stopRecording();
+          showToast("沒有麥克風權限，可改用卡通慘叫或語音求饒");
+        }
+      }
 
       // FX Canvas Engine
       function stopFx() {
@@ -2777,8 +3363,15 @@
         });
         els.weaponPerk.textContent = getWeapon().perk;
 
+        const wailChips = els.wailBar.querySelectorAll(".wail-chip");
+        wailChips.forEach((chip) => {
+          chip.classList.toggle("active", chip.dataset.wail === state.wailMode);
+        });
+        syncRecordUI();
+
         els.inputBossName.value = state.custom.bossName === DEFAULT_CUSTOM.bossName ? "" : state.custom.bossName;
         els.inputCustomExcuse.value = state.custom.customExcuse || "";
+        els.inputCustomWail.value = state.custom.customWail || "";
       }
 
       function renderPlayGrid() {
@@ -2995,11 +3588,19 @@
         els.hitFlash.classList.remove("flash");
         els.btnUlt.disabled = true;
         els.btnUlt.classList.remove("ready");
+        SoundFX.stopWail();
+        stopRecording();
       }
 
       function showScreen(targetEl) {
+        if (targetEl !== els.screenHome && state.isRecording) {
+          stopRecording();
+        }
         if (targetEl !== els.screenPlay && state.running) {
           stopGame();
+        }
+        if (targetEl !== els.screenPlay) {
+          SoundFX.stopWail();
         }
         if (targetEl !== els.screenPlay && targetEl !== els.screenResult) {
           stopFx();
@@ -3077,6 +3678,7 @@
         triggerScreenFlash();
         triggerCardShake();
         SoundFX.launchKo();
+        SoundFX.wail("ko", state.combo);
         launchConfetti();
         updatePlayHud();
 
@@ -3138,6 +3740,7 @@
         }
 
         SoundFX.hitWeapon(state.weapon, state.combo);
+        SoundFX.wail(state.bossHp % 5 === 0 ? "heavy" : "hit", state.combo);
         els.playShout.textContent = `${w.emoji} ${w.word} 連打爆擊 +${pts}！（還差 ${state.bossHp} 下發射外太空！）`;
         updateFinalBossUI();
         updatePlayHud();
@@ -3166,6 +3769,7 @@
           if (state.bossHp === 0) {
             completeFinalBossKo();
           } else {
+            SoundFX.wail("heavy", state.combo);
             els.playShout.textContent = `💣 怒氣核彈轟炸總司令 -${dmg} HP！FEVER ×2 啟動！`;
           }
           return;
@@ -3206,6 +3810,8 @@
         }
         if (cleared === 0) {
           bonusPts += 6;
+        } else {
+          SoundFX.wail("heavy", state.combo);
         }
         state.score += bonusPts;
         els.playShout.textContent = cleared > 0
@@ -3386,6 +3992,7 @@
           hole.hp = Math.max(0, hole.hp - dmg);
           if (hole.hp > 0) {
             SoundFX.hitWeapon(w.id, state.combo + 1);
+            SoundFX.wail("hit", state.combo + 1);
             triggerCardShake();
             addRage(8);
             const pos = getElementCenter(dom && dom.btn, evt);
@@ -3442,6 +4049,7 @@
           state.runCounts.boss += 1;
           addRage(18);
           SoundFX.bonkBoss();
+          SoundFX.wail("heavy", state.combo);
           triggerCardShake();
           triggerScreenFlash();
           spawnHitBurst(pos.x, pos.y, { word: "KO!", color: "#62CFA0", big: true, shards: 16 });
@@ -3450,6 +4058,7 @@
           state.runCounts.fast += 1;
           addRage(15);
           SoundFX.hitWeapon(w.id, state.combo + 2);
+          SoundFX.wail("hit", state.combo + 2);
           triggerCardShake();
           spawnHitBurst(pos.x, pos.y, { word: w.id === "slipper" ? "雙倍啪!" : "攔截!", color: "#FFB830", big: true, shards: 14 });
         } else {
@@ -3457,6 +4066,7 @@
           state.runCounts.jerk += 1;
           addRage(12);
           SoundFX.hitWeapon(w.id, state.combo);
+          SoundFX.wail("hit", state.combo);
           if (state.combo >= 4) triggerCardShake();
           spawnHitBurst(pos.x, pos.y, { word: w.word, color: "#FF85A1", big: false, shards: 10 });
         }
@@ -3778,7 +4388,8 @@
         state.muted = !state.muted;
         savePrefs();
         syncTopBar();
-        if (!state.muted) SoundFX.tap();
+        if (state.muted) SoundFX.stopWail();
+        else SoundFX.tap();
       });
 
       els.btnVibe.addEventListener("click", () => {
@@ -3825,6 +4436,53 @@
         });
       });
 
+      els.wailBar.querySelectorAll(".wail-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const wm = chip.dataset.wail;
+          if (!wm || !WAIL_MODES[wm]) return;
+          if (wm !== "record" && state.isRecording) stopRecording();
+          state.wailMode = wm;
+          savePrefs();
+          syncHomeSelectors();
+          if (wm === "off") {
+            SoundFX.stopWail();
+            SoundFX.tap();
+          } else {
+            SoundFX.wail("hit", 2, true);
+          }
+        });
+      });
+
+      els.btnWailTest.addEventListener("click", () => {
+        if (state.wailMode === "off") {
+          showToast("目前哀嚎聲已關閉，先選一個模式試聽吧！");
+          return;
+        }
+        if (state.muted) {
+          showToast("目前為靜音狀態，先開啟右上角 🔊 吧！");
+          return;
+        }
+        SoundFX.ensure();
+        SoundFX.wail("heavy", 3, true);
+      });
+
+      els.btnRecordToggle.addEventListener("click", () => {
+        startRecording();
+      });
+
+      els.btnRecordPlay.addEventListener("click", () => {
+        if (!state.hasRecordedClip) return;
+        SoundFX.ensure();
+        SoundFX.playRecordedWail("hit", 1, true);
+      });
+
+      els.btnRecordClear.addEventListener("click", () => {
+        clearRecordedClip();
+        syncRecordUI();
+        SoundFX.tap();
+        showToast("🗑️ 已清除錄音，暫時改回卡通慘叫");
+      });
+
       els.btnToggleCustom.addEventListener("click", () => {
         const isOpen = els.customPanel.classList.toggle("open");
         els.btnToggleCustom.setAttribute("aria-expanded", String(isOpen));
@@ -3835,7 +4493,8 @@
       els.btnSaveCustom.addEventListener("click", () => {
         const nextName = sanitizeText(els.inputBossName.value, 12) || DEFAULT_CUSTOM.bossName;
         const nextExcuse = sanitizeText(els.inputCustomExcuse.value, 14);
-        state.custom = { bossName: nextName, customExcuse: nextExcuse };
+        const nextWail = sanitizeText(els.inputCustomWail.value, 12);
+        state.custom = { bossName: nextName, customExcuse: nextExcuse, customWail: nextWail };
         saveCustom();
         syncHomeSelectors();
         SoundFX.bonkBoss();
@@ -3879,6 +4538,7 @@
       loadPrefs();
       state.custom = loadCustom();
       state.profile = loadProfile();
+      loadRecordedClipMeta();
       renderPlayGrid();
       syncHomeSelectors();
       syncTopBar();
