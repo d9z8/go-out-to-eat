@@ -1685,7 +1685,7 @@
         <div class="wail-bar" id="wail-bar" role="group" aria-label="選擇渣男哀嚎聲模式">
           <button type="button" class="wail-chip active" data-wail="c8">
             <span class="w-emoji">🤬</span>
-            <span>韓文C8</span>
+            <span>韓女C8</span>
           </button>
           <button type="button" class="wail-chip" data-wail="cry">
             <span class="w-emoji">😭</span>
@@ -1885,7 +1885,7 @@
     (() => {
       "use strict";
 
-      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=11";
+      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=12";
       const SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
       const PROFILE_KEY = "bonk_standalone_profile_v1";
       const CUSTOM_KEY = "bonk_standalone_custom_v1";
@@ -1893,17 +1893,31 @@
       const WAIL_CLIP_KEY = "bonk_standalone_wail_clip_v1";
 
       const WAIL_MODES = {
-        c8: "🤬 韓文C8",
+        c8: "🤬 韓女C8",
         cry: "😭 悲慘求饒",
         speech: "🗣️ 自訂語音",
         record: "🎙️ 自錄哀嚎"
       };
 
       const SFX_CLIPS = {
-        c8Hit: ["assets/sfx/c8_1.m4a", "assets/sfx/c8_2.m4a", "assets/sfx/c8_3.m4a", "assets/sfx/c8_4.m4a"],
-        cryHit: ["assets/sfx/cry_1.m4a", "assets/sfx/cry_2.m4a", "assets/sfx/cry_3.m4a", "assets/sfx/cry_4.m4a"],
-        ult: ["assets/sfx/ult_c8.m4a"],
-        ko: ["assets/sfx/ko_fly.m4a"]
+        c8Hit: [
+          "assets/sfx/c8_1.m4a?v=12",
+          "assets/sfx/c8_2.m4a?v=12",
+          "assets/sfx/c8_3.m4a?v=12",
+          "assets/sfx/c8_4.m4a?v=12"
+        ],
+        c8Heavy: [
+          "assets/sfx/c8_heavy_1.m4a?v=12",
+          "assets/sfx/c8_heavy_2.m4a?v=12"
+        ],
+        cryHit: [
+          "assets/sfx/cry_1.m4a?v=12",
+          "assets/sfx/cry_2.m4a?v=12",
+          "assets/sfx/cry_3.m4a?v=12",
+          "assets/sfx/cry_4.m4a?v=12"
+        ],
+        ult: ["assets/sfx/ult_c8.m4a?v=12"],
+        ko: ["assets/sfx/ko_fly.m4a?v=12"]
       };
 
       const WAIL_LINES_HIT = [
@@ -2879,9 +2893,7 @@
           } else if (intensity === "ult") {
             pool = SFX_CLIPS.ult;
           } else if (intensity === "heavy") {
-            pool = pack === "cry"
-              ? SFX_CLIPS.cryHit
-              : (Math.random() < 0.55 ? SFX_CLIPS.cryHit : SFX_CLIPS.c8Hit);
+            pool = pack === "cry" ? SFX_CLIPS.cryHit : SFX_CLIPS.c8Heavy;
           } else if (pack === "cry") {
             pool = SFX_CLIPS.cryHit;
           }
