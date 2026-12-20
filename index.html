@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="出門吃飯嗎">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFF0DC'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%23FF6B4A'/%3E%3Cpath d='M16 32c0-9 7-16 16-16s16 7 16 16' fill='%23FFF9F0'/%3E%3Ccircle cx='25' cy='33' r='2.5' fill='%233A2A22'/%3E%3Ccircle cx='39' cy='33' r='2.5' fill='%233A2A22'/%3E%3Cpath d='M27 40q5 5 10 0' stroke='%233A2A22' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-  <meta name="description" content="給不想換衣服的你，一場只要 30 秒的小冒險。今天要出門吃飯嗎？">
+  <meta name="description" content="⚠️ 偵測到「可以不出門一個禮拜」的大宅砲！進來挑戰 30 秒尊嚴保衛戰。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="出門吃飯嗎？｜宅宅出門大作戰">
-  <meta property="og:description" content="給宅男宅女的 30 秒出門互動小遊戲，快來測測你的宅家結界耐久度 🍜">
-  <title>出門吃飯嗎？｜宅宅出門大作戰</title>
+  <meta property="og:title" content="出門吃飯嗎？｜大宅砲專殺 Boss 版">
+  <meta property="og:description" content="聽說有人放話「說什麼我都不會出門啊」？進來看看你能按掉幾個否 😈">
+  <title>出門吃飯嗎？｜大宅砲專殺 Boss 版</title>
   <style>
     :root {
       --bg-top: #FFF9F0;
@@ -213,6 +213,19 @@
       80% { transform: rotate(3deg) scale(var(--no-scale, 1)) translate(var(--no-x, 0px), var(--no-y, 0px)); }
     }
 
+    @keyframes trembleNo {
+      0%, 100% { transform: scale(var(--no-scale, 1)) translate(var(--no-x, 0px), var(--no-y, 0px)) rotate(var(--no-rot, 0deg)); }
+      25% { transform: scale(var(--no-scale, 1)) translate(calc(var(--no-x, 0px) - 2px), calc(var(--no-y, 0px) + 1px)) rotate(calc(var(--no-rot, 0deg) - 2deg)); }
+      50% { transform: scale(var(--no-scale, 1)) translate(calc(var(--no-x, 0px) + 2px), calc(var(--no-y, 0px) - 1px)) rotate(calc(var(--no-rot, 0deg) + 2deg)); }
+      75% { transform: scale(var(--no-scale, 1)) translate(calc(var(--no-x, 0px) - 1px), calc(var(--no-y, 0px) - 1px)) rotate(calc(var(--no-rot, 0deg) - 1deg)); }
+    }
+
+    @keyframes convertPop {
+      0% { transform: scale(0.65) rotate(-8deg); }
+      55% { transform: scale(1.08) rotate(3deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
     @keyframes yesPulse {
       0%, 100% { box-shadow: 0 8px 20px var(--yes-glow); }
       50% { box-shadow: 0 10px 28px rgba(255, 107, 74, 0.62), 0 0 0 6px rgba(255, 107, 74, 0.16); }
@@ -236,6 +249,13 @@
       font-weight: 700;
       letter-spacing: 0.02em;
       margin-bottom: 12px;
+    }
+
+    .eyebrow.boss-alert {
+      background: #FFE5DD;
+      color: #B93314;
+      border: 1.5px solid #FFB7A3;
+      font-weight: 800;
     }
 
     .mascot-box {
@@ -513,11 +533,16 @@
       animation: wiggleNo 0.42s ease-in-out;
     }
 
+    .btn-no.tremble {
+      animation: trembleNo 0.28s ease-in-out infinite;
+    }
+
     .btn-no.converted {
       background: var(--yes-bg);
       color: #FFFFFF;
       border-bottom-color: var(--yes-dark);
       box-shadow: 0 8px 20px var(--yes-glow);
+      animation: convertPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     /* Barrier Durability Meter */
@@ -640,6 +665,19 @@
       border-color: #3A2A22;
       color: #FFFFFF;
       box-shadow: 0 4px 10px rgba(58, 42, 34, 0.2);
+    }
+
+    .filter-chip.stealth-chip {
+      border-color: #FFAD8F;
+      background: #FFF2EC;
+      color: #C2411D;
+    }
+
+    .filter-chip.stealth-chip.active {
+      background: #FF6B4A;
+      border-color: #FF6B4A;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(255, 107, 74, 0.34);
     }
 
     .slot-card {
@@ -1015,12 +1053,12 @@
     <section class="game-card" aria-live="polite">
       <!-- Screen 1: Entry -->
       <div id="screen-entry" class="screen active">
-        <span class="eyebrow">🇩🇪 宅家防線檢測中</span>
+        <span class="eyebrow boss-alert">⚠️ 偵測到傳說級【大宅砲】上線</span>
         <div class="mascot-box" id="mascot-entry" aria-hidden="true"></div>
         <h1>出門吃飯嗎</h1>
-        <p class="subtitle">給不想換衣服的你，一場只要 30 秒的小冒險。</p>
+        <p class="subtitle">聽說有人嗆「我可以不出門一個禮拜」？給大宅砲一場 30 秒尊嚴保衛戰。</p>
         <button type="button" class="btn btn-primary btn-full btn-row-text" id="btn-start">
-          <span>點擊開始 →</span>
+          <span>接受挑戰 →</span>
         </button>
         <p class="footer-note" id="entry-note">放心，不會強迫你社交 ✨</p>
       </div>
@@ -1028,27 +1066,27 @@
       <!-- Screen 2: Choice (Left = 是, Right = 否) -->
       <div id="screen-choice" class="screen">
         <div class="mascot-box compact" id="mascot-choice" aria-hidden="true"></div>
-        <div class="speech-bubble" id="choice-bubble">外面空氣不錯，穿個外套出門吃點熱呼呼的吧～</div>
+        <div class="speech-bubble" id="choice-bubble">聽說有位大宅砲放話「說什麼我都不會出門啊」⋯⋯先按按看再說嘛 😏</div>
         <h2 class="choice-heading">今天要出門吃飯嗎？</h2>
 
         <div class="choice-row">
           <div class="choice-slot">
             <button type="button" class="btn choice-btn btn-yes" id="btn-yes">
               <span class="choice-main">是</span>
-              <span class="choice-sub" id="yes-sub">踏出家門！</span>
+              <span class="choice-sub" id="yes-sub">大宅砲出征！</span>
             </button>
           </div>
           <div class="choice-slot">
             <button type="button" class="btn choice-btn btn-no" id="btn-no">
               <span class="choice-main" id="no-main">否</span>
-              <span class="choice-sub" id="no-sub">想當馬鈴薯</span>
+              <span class="choice-sub" id="no-sub">說什麼都不出門</span>
             </button>
           </div>
         </div>
 
         <div class="barrier-box" id="no-counter-hint">
           <div class="barrier-top">
-            <span>🛡️ 宅家結界耐久度</span>
+            <span>🛡️ 大宅砲結界耐久度</span>
             <span id="barrier-pct">100%</span>
           </div>
           <div class="barrier-track">
@@ -1094,6 +1132,7 @@
         <h2>出門去吃什麼好？</h2>
         <div class="filter-scroll" id="filter-bar" role="group" aria-label="餐點分類">
           <button type="button" class="filter-chip active" data-cat="all">全部</button>
+          <button type="button" class="filter-chip stealth-chip" data-cat="stealth">⚡ 3分鐘補給</button>
           <button type="button" class="filter-chip" data-cat="budget">平價飽足</button>
           <button type="button" class="filter-chip" data-cat="warm">熱騰騰</button>
           <button type="button" class="filter-chip" data-cat="light">散步輕食</button>
@@ -1169,7 +1208,7 @@
             <span>📍 用 Google 地圖找附近</span>
           </a>
           <button type="button" class="btn btn-mint btn-full btn-row-text" id="btn-share">
-            <span>📣 炫耀今日勇者戰績</span>
+            <span>📸 複製戰果回傳給朋友認證</span>
           </button>
           <button type="button" class="btn btn-ghost btn-full btn-row-text" id="btn-replay">
             <span>↺ 再玩一次</span>
@@ -1190,65 +1229,69 @@
       const NO_STAGES = [
         {
           mood: "no1",
-          bubble: "Lieferando 外送費加服務費動輒 €5 起跳欸，省下來去吃個熱騰騰 Döner 不香嗎？🥙",
-          yesSub: "省外送費！",
-          noSub: "床還在抱我",
+          bubble: "「我可以不出門一個禮拜」？你家冰箱裡那包孤獨的吐司都快演生態紀錄片了啦！🍞",
+          yesSub: "救救你的胃！",
+          noSub: "我就是大宅砲",
           yesScale: 1.03,
-          noScale: 0.93,
-          noX: 0,
+          noScale: 0.90,
+          noX: 3,
           noY: 2,
-          noRot: -2,
+          noRot: -4,
           barrierPct: 80,
           pulse: false,
+          tremble: false,
           convert: false
         },
         {
           mood: "no2",
-          bubble: "再不出門透透氣，你體內的維他命 D 都要抗議了⋯⋯散步五分鐘也好啦！☀️",
-          yesSub: "補點陽光！",
-          noSub: "我再躺一下",
-          yesScale: 1.05,
-          noScale: 0.87,
-          noX: 2,
-          noY: 4,
-          noRot: 3,
+          bubble: "Lieferando 外送費加服務費動輒 €5 起跳欸，大宅砲的錢也是錢，省下來吃 Döner 不香嗎？🥙",
+          yesSub: "省 €5 吃肉！",
+          noSub: "還撐得住…",
+          yesScale: 1.06,
+          noScale: 0.80,
+          noX: 6,
+          noY: -5,
+          noRot: 6,
           barrierPct: 60,
           pulse: false,
+          tremble: false,
           convert: false
         },
         {
           mood: "no3",
-          bubble: "剛出爐的 Brezel、熱 Pho 跟炸薯條，外送悶在紙袋裡根本會變悲劇啊！🍜",
-          yesSub: "選我啦！",
-          noSub: "外面有風耶",
-          yesScale: 1.06,
-          noScale: 0.81,
-          noX: -2,
-          noY: 5,
-          noRot: -4,
+          bubble: "再宅滿七天，你體內的維他命 D 跟家門把上的灰塵都要結拜成兄弟了！☀️",
+          yesSub: "選我拜託 🥺",
+          noSub: "別想騙我出門",
+          yesScale: 1.10,
+          noScale: 0.70,
+          noX: -6,
+          noY: 6,
+          noRot: -7,
           barrierPct: 40,
-          pulse: false,
+          pulse: true,
+          tremble: false,
           convert: false
         },
         {
           mood: "no4",
-          bubble: "在德國只要套上外套踏出門 5 分鐘就算今日英雄！只去附近超市或麵包店晃一圈也算數！🧥",
-          yesSub: "走吧英雄！",
-          noSub: "結界快裂了",
-          yesScale: 1.07,
-          noScale: 0.75,
-          noX: 3,
-          noY: 6,
-          noRot: 4,
+          bubble: "等等！誰說要你吃大餐了？下樓 3 分鐘「戰術補給」買杯熱飲就逃回家，不破大宅砲金身！⚡",
+          yesSub: "3分鐘偷跑！",
+          noSub: "按鈕快消失了",
+          yesScale: 1.13,
+          noScale: 0.58,
+          noX: 6,
+          noY: -7,
+          noRot: 5,
           barrierPct: 20,
           pulse: true,
+          tremble: true,
           convert: false
         },
         {
           mood: "no5",
-          bubble: "好吧⋯⋯那如果只是「走出去吸一口德國新鮮空氣，順便看想吃什麼」呢？",
-          yesSub: "一起出發！",
-          noSub: "好啦…被你說服",
+          bubble: "系統判定：大宅砲防線已徹底蒸發 💥 現在左右兩邊都是「是」，逃不掉囉～😂",
+          yesSub: "走啦戰術補給！",
+          noSub: "大宅砲認輸了😂",
           yesScale: 1.06,
           noScale: 1.0,
           noX: 0,
@@ -1256,11 +1299,53 @@
           noRot: 0,
           barrierPct: 0,
           pulse: true,
+          tremble: false,
           convert: true
         }
       ];
 
       const FOOD_LIST = [
+        // ⚡ 3 分鐘戰術補給 (stealth)
+        {
+          name: "下樓買顆熱 Brezel 立刻逃回家",
+          emoji: "🥨",
+          cat: "stealth",
+          reason: "最低難度潛行任務！走去街角 Bäckerei 抓一顆就閃人，全程不用 5 分鐘，不破大宅砲金身。",
+          social: "零壓力（指一下櫥窗結帳撤退）",
+          mapQuery: "Bäckerei"
+        },
+        {
+          name: "外帶熱飲＋拍張德國天空認證",
+          emoji: "☕",
+          cat: "stealth",
+          reason: "只要買杯熱咖啡或熱可可，順便拍一張今天德國的天空傳給朋友交差，立刻回床上！",
+          social: "零壓力（拿了就逃回堡壘）",
+          mapQuery: "Cafe"
+        },
+        {
+          name: "衝超市／Späti 抓零食 3 分鐘撤退",
+          emoji: "🛒",
+          cat: "stealth",
+          reason: "走去 REWE／dm／Späti 補貨順便呼吸一口新鮮空氣，拿完最愛零食就光速退場。",
+          social: "零壓力（戴耳機＋自助結帳）",
+          mapQuery: "Supermarkt"
+        },
+        {
+          name: "下樓外帶熱騰騰 Döner 回床上啃",
+          emoji: "🥙",
+          cat: "stealth",
+          reason: "不需要內用裝社會化！拎一顆熱呼呼的 Döner 回家邊追劇邊吃，完美兼顧宅魂與胃。",
+          social: "極低（Mitnehmen 外帶 3 分鐘）",
+          mapQuery: "Döner Kebab"
+        },
+        {
+          name: "買杯珍奶／飲料 5 分鐘速戰速決",
+          emoji: "🧋",
+          cat: "stealth",
+          reason: "給大宅砲一個站起來的可愛理由！點完飲料拍張照炫耀一下，任務立刻宣告成功。",
+          social: "極低（快閃買完立刻撤退）",
+          mapQuery: "Bubble Tea"
+        },
         // 平價飽足 (budget)
         {
           name: "熱騰騰 Döner Kebab",
@@ -1417,6 +1502,19 @@
         { text: "帶上手機、鑰匙、銀行卡＋一點現金 Bargeld（以防只收現金！）", pts: 20 },
         { text: "穿上鞋子，把手放到門把上！", pts: 40 }
       ];
+
+      const STEALTH_QUEST_STEPS = [
+        { text: "離開床鋪／椅子，心裡默念「這只是戰術補給，不算破戒」", pts: 20 },
+        { text: "隨便套一件保暖外套（裡面穿睡衣也沒人發現！）", pts: 20 },
+        { text: "帶上手機、鑰匙、銀行卡＋一點現金 Bargeld", pts: 20 },
+        { text: "穿鞋出門 5 分鐘買完＋拍張街景／食物照傳給朋友認證！", pts: 40 }
+      ];
+
+      function getActiveQuestSteps() {
+        return state.selectedFood && state.selectedFood.cat === "stealth"
+          ? STEALTH_QUEST_STEPS
+          : QUEST_STEPS;
+      }
 
       // State
       const state = {
@@ -1916,17 +2014,17 @@
       function applyChoiceStage() {
         if (state.noCount === 0) {
           els.mascotChoice.innerHTML = renderMascot("neutral");
-          els.choiceBubble.textContent = "外面空氣不錯，穿個外套出門吃點熱呼呼的吧～";
-          els.yesSub.textContent = "踏出家門！";
+          els.choiceBubble.textContent = "聽說有位大宅砲放話「說什麼我都不會出門啊」⋯⋯先按按看再說嘛 😏";
+          els.yesSub.textContent = "大宅砲出征！";
           els.noMain.textContent = "否";
-          els.noSub.textContent = "想當馬鈴薯";
+          els.noSub.textContent = "說什麼都不出門";
           els.btnYes.style.setProperty("--yes-scale", "1");
           els.btnYes.classList.remove("pulsing");
           els.btnNo.style.setProperty("--no-scale", "1");
           els.btnNo.style.setProperty("--no-x", "0px");
           els.btnNo.style.setProperty("--no-y", "0px");
           els.btnNo.style.setProperty("--no-rot", "0deg");
-          els.btnNo.classList.remove("converted", "wiggle");
+          els.btnNo.classList.remove("converted", "wiggle", "tremble");
           els.noCounterHint.classList.remove("visible");
           els.btnRestMode.classList.remove("visible");
           return;
@@ -1945,17 +2043,18 @@
         els.btnNo.style.setProperty("--no-y", `${stage.noY}px`);
         els.btnNo.style.setProperty("--no-rot", `${stage.noRot}deg`);
         els.btnNo.classList.toggle("converted", stage.convert);
+        els.btnNo.classList.toggle("tremble", Boolean(stage.tremble));
 
         // Retrigger wiggle cleanly
         els.btnNo.classList.remove("wiggle");
         void els.btnNo.offsetWidth;
-        if (!stage.convert) {
+        if (!stage.convert && !stage.tremble) {
           els.btnNo.classList.add("wiggle");
         }
 
         // Update barrier durability UI
         els.noCounterHint.classList.add("visible");
-        els.barrierPct.textContent = `${stage.barrierPct}%`;
+        els.barrierPct.textContent = stage.barrierPct === 0 ? "0% 💥" : `${stage.barrierPct}%`;
         els.barrierFill.style.width = `${stage.barrierPct}%`;
         if (stage.barrierPct === 0) {
           els.barrierFill.style.background = "linear-gradient(90deg, #2EB686, #5BD8AC)";
@@ -2028,9 +2127,11 @@
 
       // Prep micro-quests
       function renderQuests() {
-        els.prepFoodBadge.textContent = `🎯 目標：${state.selectedFood.emoji} ${state.selectedFood.name}`;
+        const steps = getActiveQuestSteps();
+        const isStealth = state.selectedFood && state.selectedFood.cat === "stealth";
+        els.prepFoodBadge.textContent = `${isStealth ? "⚡ 戰術補給" : "🎯 目標"}：${state.selectedFood.emoji} ${state.selectedFood.name}`;
         els.questList.innerHTML = "";
-        QUEST_STEPS.forEach((step, idx) => {
+        steps.forEach((step, idx) => {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = state.checked[idx] ? "quest-item done" : "quest-item";
@@ -2050,7 +2151,7 @@
 
         let score = 0;
         let doneCount = 0;
-        QUEST_STEPS.forEach((step, idx) => {
+        steps.forEach((step, idx) => {
           if (state.checked[idx]) {
             score += step.pts;
             doneCount++;
@@ -2059,12 +2160,12 @@
         els.prepProgressFill.style.width = `${score}%`;
         els.prepProgressLabel.textContent = `${score} / 100 勇氣值`;
 
-        if (doneCount === QUEST_STEPS.length) {
+        if (doneCount === steps.length) {
           els.btnDepart.classList.add("ready");
           els.btnDepart.innerHTML = "<span>🚀 封印解除！踏出家門！</span>";
         } else {
           els.btnDepart.classList.remove("ready");
-          els.btnDepart.innerHTML = `<span>我已準備好，直接出發！ (${doneCount}/${QUEST_STEPS.length})</span>`;
+          els.btnDepart.innerHTML = `<span>我已準備好，直接出發！ (${doneCount}/${steps.length})</span>`;
         }
       }
 
@@ -2125,14 +2226,18 @@
         saveStats(nextStats);
         updateStatsDisplay();
 
-        let title = "太強了吧！一秒就答應出門！";
-        let summary = `你幾乎沒被床跟沙發困住，現在就往「${state.selectedFood.emoji} ${state.selectedFood.name}」出發吧！`;
+        const isStealth = state.selectedFood && state.selectedFood.cat === "stealth";
+        let title = "⚡ 假的吧？大宅砲竟然一秒答應出門！";
+        let summary = `太不可思議了！連一聲否都沒按，現在就往「${state.selectedFood.emoji} ${state.selectedFood.name}」出發吧！`;
         if (state.noCount >= 5) {
-          title = "逆轉勝！你戰勝了滿級宅力場！";
-          summary = `雖然點了 5 次「否」，你還是踏出了最關鍵的一步！用「${state.selectedFood.emoji} ${state.selectedFood.name}」好好犒賞自己。`;
+          title = "🏆 奇蹟發生！七日大宅砲正式破戒！";
+          summary = `嘴上喊著「說什麼都不會出門」，結果被系統攻破 5 道防線～快用「${state.selectedFood.emoji} ${state.selectedFood.name}」犒賞自己，記得拍張照回傳認證！`;
+        } else if (isStealth) {
+          title = "⚡ 戰術補給發動！大宅砲 3 分鐘偷跑成功！";
+          summary = `任務「${state.selectedFood.emoji} ${state.selectedFood.name}」確認出發～買完立刻逃回溫暖的床，大宅砲尊嚴依然滿點！`;
         } else if (state.noCount >= 1) {
-          title = "耶！成功突破宅家防線！";
-          summary = `掙扎了 ${state.noCount} 次還是選擇走出家門，現在去享用「${state.selectedFood.emoji} ${state.selectedFood.name}」剛剛好。`;
+          title = "🎉 耶！成功攻破大宅砲防線！";
+          summary = `掙扎了 ${state.noCount} 次還是踏出了第一步，現在去享用「${state.selectedFood.emoji} ${state.selectedFood.name}」剛剛好。`;
         }
 
         els.mascotVictory.innerHTML = renderMascot("victory");
@@ -2151,7 +2256,12 @@
 
       // Share with graceful clipboard fallback
       async function shareVictory() {
-        const text = `我剛剛在「出門吃飯嗎」成功解除宅家封印！\n今日目標：${state.selectedFood.emoji} ${state.selectedFood.name}\n累積出門：${state.stats.total} 次（連續 ${state.stats.streak} 天）🏆\n宅宅們，今天也要出門吃口熱飯！`;
+        const resistanceNote = state.noCount >= 5
+          ? "連按 5 次否還是被反殺認輸 😂"
+          : state.noCount > 0
+          ? `嘴硬掙扎了 ${state.noCount} 次才投降`
+          : "一秒破戒超乾脆";
+        const text = `🚨 大宅砲出門認證報告\n狀態：${resistanceNote}\n今日任務：${state.selectedFood.emoji} ${state.selectedFood.name}\n累積出門：${state.stats.total} 次（連續 ${state.stats.streak} 天）🏆\n（記得補一張街景或食物照給朋友驗貨📸）`;
         SoundFX.tap();
 
         try {
@@ -2191,14 +2301,26 @@
         }
       }
 
+      function syncFilterChips() {
+        els.filterBar.querySelectorAll(".filter-chip").forEach((c) => {
+          c.classList.toggle("active", (c.dataset.cat || "all") === state.activeCat);
+        });
+      }
+
       function proceedToFood(fromConvertedNo = false) {
         SoundFX.yes();
-        if (fromConvertedNo) {
-          showToast("我就知道你心軟了！出發找好吃的 🎉");
+        if (fromConvertedNo || state.noCount >= 3) {
+          state.activeCat = "stealth";
+          syncFilterChips();
+          showToast("大宅砲防線瓦解！已自動開啟「3分鐘戰術補給」超低門檻模式 ⚡");
         } else if (state.noCount === 0) {
-          showToast("行動力 100 分！立刻幫你挑吃的 ✨");
+          state.activeCat = "all";
+          syncFilterChips();
+          showToast("大宅砲居然一秒答應！行動力 100 分 ✨");
         } else {
-          showToast("太棒了！宅家結界正式瓦解 🥳");
+          state.activeCat = "all";
+          syncFilterChips();
+          showToast("太棒了！大宅砲結界正式瓦解 🥳");
         }
         showScreen(els.screenFood);
         spinFood();
@@ -2208,6 +2330,8 @@
         clearTimers();
         stopConfetti();
         state.noCount = 0;
+        state.activeCat = "all";
+        syncFilterChips();
         state.checked = QUEST_STEPS.map(() => false);
         resetTimerUI();
         applyChoiceStage();
@@ -2283,7 +2407,7 @@
           renderFoodCard(state.selectedFood);
         }
         SoundFX.yes();
-        state.checked = QUEST_STEPS.map(() => false);
+        state.checked = getActiveQuestSteps().map(() => false);
         resetTimerUI();
         renderQuests();
         showScreen(els.screenPrep);
