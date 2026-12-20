@@ -7,11 +7,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="出門吃飯嗎">
+  <link rel="apple-touch-icon" href="assets/og-cover.png">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFF2F6'/%3E%3Ccircle cx='18' cy='19' r='7.5' fill='%23FFFFFF' stroke='%234A342C' stroke-width='3'/%3E%3Ccircle cx='46' cy='19' r='7.5' fill='%23FFFFFF' stroke='%234A342C' stroke-width='3'/%3E%3Ccircle cx='32' cy='35' r='20' fill='%23FFFFFF' stroke='%234A342C' stroke-width='3'/%3E%3Cellipse cx='19' cy='39' rx='4.5' ry='2.8' fill='%23FFB3C6'/%3E%3Cellipse cx='45' cy='39' rx='4.5' ry='2.8' fill='%23FFB3C6'/%3E%3Ccircle cx='25' cy='33' r='2.8' fill='%234A342C'/%3E%3Ccircle cx='39' cy='33' r='2.8' fill='%234A342C'/%3E%3Cpath d='M26 40q3 4 6 0q3 4 6 0' stroke='%234A342C' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <meta name="description" content="嗚啦！呀哈！小可愛們出動討伐「可以不出門一個禮拜」的大宅砲啦！">
   <meta property="og:type" content="website">
   <meta property="og:title" content="出門吃飯嗎？｜吉伊卡哇 × 大宅砲討伐戰 🎀">
   <meta property="og:description" content="小可愛們聯手討伐「說什麼都不會出門」的大宅砲！進來看看你撐得過幾關 🐰✨">
+  <meta property="og:image" content="https://d9z8.github.io/go-out-to-eat/assets/og-cover.png">
   <title>出門吃飯嗎？｜吉伊卡哇 × 大宅砲討伐戰</title>
   <style>
     :root {
@@ -257,8 +259,8 @@
     }
 
     .mascot-box {
-      width: 156px;
-      height: 136px;
+      width: 176px;
+      height: 162px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -266,16 +268,33 @@
       animation: gentleFloat 3.4s ease-in-out infinite;
     }
 
-    .mascot-box svg {
+    .mascot-box svg,
+    .mascot-img {
       width: 100%;
       height: 100%;
+      object-fit: contain;
       display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
     }
 
     .mascot-box.compact {
-      width: 132px;
-      height: 114px;
+      width: 152px;
+      height: 140px;
       margin-bottom: 6px;
+    }
+
+    .bonk-usagi-img {
+      width: 76%;
+      height: 66%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
     }
 
     h1 {
@@ -2004,235 +2023,33 @@
         btnBonkHome: document.getElementById("btn-bonk-home")
       };
 
-      // Hand-drawn Inline SVG Chiikawa Trio Mascots (9 moods, zero external URLs)
+      // Hand-drawn Pastel Chiikawa Trio Sticker Illustrations (local optimized PNGs)
+      const MASCOT_ASSETS = {
+        entry: { src: "assets/chiikawa-entry.png", alt: "裹著粉紅小被被的小吉伊" },
+        neutral: { src: "assets/chiikawa-entry.png", alt: "期待出門的小吉伊" },
+        no1: { src: "assets/chiikawa-cry.png", alt: "淚眼汪汪哭哭的小吉伊" },
+        no2: { src: "assets/hachiware.png", alt: "溫柔勸說的小八貓" },
+        no3: { src: "assets/chiikawa-sob.png", alt: "瀑布爆哭的小吉伊" },
+        no4: { src: "assets/usagi.png", alt: "呀哈暴衝的烏薩奇" },
+        no5: { src: "assets/trio.png", alt: "吉伊卡哇三小隻全員聯手" },
+        rest: { src: "assets/chiikawa-rest.png", alt: "蓋天藍棉被喝熱可可的小可愛" },
+        victory: { src: "assets/trio.png", alt: "歡呼慶祝的三小隻" }
+      };
+
       function renderMascot(mood) {
-        const INK = "#4A342C";
+        const asset = MASCOT_ASSETS[mood] || MASCOT_ASSETS.entry;
+        return `<img class="mascot-img" src="${asset.src}" alt="${asset.alt}" decoding="async">`;
+      }
 
-        if (mood === "no2") {
-          // 小八貓（藍瀏海＋尖貓耳＋閃亮小叉子）
-          return `
-            <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="小八貓溫柔勸說">
-              <circle cx="90" cy="78" r="57" fill="#E6F4FF"/>
-              <path d="M36 44l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#FFD86B"/>
-              <circle cx="148" cy="48" r="4.5" fill="#FFB3C6"/>
-              <ellipse cx="90" cy="128" rx="46" ry="9" fill="rgba(74, 52, 44, 0.12)"/>
-              <!-- Cat Ears -->
-              <path d="M52 58 L46 28 Q58 32 68 46 Z" fill="#7CC6FE" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
-              <path d="M128 58 L134 28 Q122 32 112 46 Z" fill="#7CC6FE" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
-              <!-- Body -->
-              <path d="M50 86 C50 48 130 48 130 86 C130 116 113 126 90 126 C67 126 50 116 50 86 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
-              <!-- Blue Bangs (Hachiware) -->
-              <path d="M51 74 C52 52 70 43 90 43 C110 43 128 52 129 74 Q112 63 90 73 Q68 63 51 74 Z" fill="#7CC6FE" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
-              <!-- Blush -->
-              <ellipse cx="64" cy="89" rx="7.5" ry="4.5" fill="#FFB3C6" opacity="0.82"/>
-              <ellipse cx="116" cy="89" rx="7.5" ry="4.5" fill="#FFB3C6" opacity="0.82"/>
-              <!-- Eyes -->
-              <circle cx="75" cy="81" r="5" fill="${INK}"/>
-              <circle cx="77" cy="79" r="1.8" fill="#FFFFFF"/>
-              <circle cx="105" cy="81" r="5" fill="${INK}"/>
-              <circle cx="107" cy="79" r="1.8" fill="#FFFFFF"/>
-              <!-- Smile -->
-              <path d="M82 90 Q86 96 90 91 Q94 96 98 90" stroke="${INK}" stroke-width="2.9" fill="none" stroke-linecap="round"/>
-              <!-- Stubby arms + shiny little fork -->
-              <ellipse cx="52" cy="100" rx="8" ry="6" transform="rotate(-22 52 100)" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
-              <ellipse cx="127" cy="96" rx="8" ry="6" transform="rotate(24 127 96)" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
-              <path d="M137 68 L137 98 M132 68 L132 76 Q137 80 142 76 L142 68 M137 68 L137 76" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          `;
-        }
-
-        if (mood === "no4") {
-          // 烏薩奇（奶油黃長耳兔兔＋呀哈！）
-          return `
-            <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="烏薩奇呀哈暴衝">
-              <circle cx="90" cy="78" r="58" fill="#FFF7D6"/>
-              <path d="M24 62 L38 58 M26 74 L40 76 M142 58 L156 62 M140 76 L154 74" stroke="#FF85A1" stroke-width="3" stroke-linecap="round"/>
-              <text x="16" y="42" font-size="15" font-weight="900" fill="#C23B61">呀哈!</text>
-              <text x="132" y="40" font-size="14" font-weight="900" fill="#C28100">嗚啦!</text>
-              <ellipse cx="90" cy="128" rx="45" ry="9" fill="rgba(74, 52, 44, 0.12)"/>
-              <!-- Tall Rabbit Ears (Usagi) -->
-              <path d="M68 62 C64 26 68 12 76 14 C84 16 84 36 81 58" fill="#FFF1A8" stroke="${INK}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M72 52 C70 30 72 21 76 22 C79 23 80 35 78 52" fill="#FFD1DC"/>
-              <path d="M112 62 C116 26 112 12 104 14 C96 16 96 36 99 58" fill="#FFF1A8" stroke="${INK}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M108 52 C110 30 108 21 104 22 C101 23 100 35 102 52" fill="#FFD1DC"/>
-              <!-- Cream Yellow Body -->
-              <path d="M51 88 C51 52 129 52 129 88 C129 116 112 126 90 126 C68 126 51 116 51 88 Z" fill="#FFF1A8" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
-              <!-- Blush -->
-              <ellipse cx="64" cy="91" rx="7.5" ry="4.5" fill="#FFB3C6" opacity="0.88"/>
-              <ellipse cx="116" cy="91" rx="7.5" ry="4.5" fill="#FFB3C6" opacity="0.88"/>
-              <!-- Wild sparkling eyes -->
-              <circle cx="75" cy="82" r="4.6" fill="${INK}"/>
-              <circle cx="76.5" cy="80.5" r="1.6" fill="#FFFFFF"/>
-              <circle cx="105" cy="82" r="4.6" fill="${INK}"/>
-              <circle cx="106.5" cy="80.5" r="1.6" fill="#FFFFFF"/>
-              <!-- Happy ∀ grin -->
-              <path d="M81 91 Q90 106 99 91 Z" fill="#FF85A1" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
-              <!-- Energetic raised arms -->
-              <ellipse cx="46" cy="86" rx="8" ry="6" transform="rotate(-38 46 86)" fill="#FFF1A8" stroke="${INK}" stroke-width="3"/>
-              <ellipse cx="134" cy="86" rx="8" ry="6" transform="rotate(38 134 86)" fill="#FFF1A8" stroke="${INK}" stroke-width="3"/>
-            </svg>
-          `;
-        }
-
-        if (mood === "no5") {
-          // 三小隻全員出動（小八左＋吉伊中＋烏薩奇右）
-          return `
-            <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三小隻聯手討伐">
-              <circle cx="90" cy="80" r="60" fill="#FFF0F5"/>
-              <path d="M90 14 l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#FFD86B"/>
-              <path d="M26 42 c0-4 6-6 8 0 c2-6 8-4 8 0 c0 5-8 10-8 10 s-8-5-8-10z" fill="#FF85A1"/>
-              <path d="M142 36 c0-4 6-6 8 0 c2-6 8-4 8 0 c0 5-8 10-8 10 s-8-5-8-10z" fill="#FF85A1"/>
-              <ellipse cx="90" cy="128" rx="68" ry="9" fill="rgba(74, 52, 44, 0.12)"/>
-
-              <!-- Left: Mini Hachiware -->
-              <path d="M21 82 L18 65 Q26 68 31 76 Z" fill="#7CC6FE" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
-              <path d="M59 82 L62 65 Q54 68 49 76 Z" fill="#7CC6FE" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
-              <circle cx="40" cy="96" r="22" fill="#FFFFFF" stroke="${INK}" stroke-width="2.8"/>
-              <path d="M20 92 C21 78 30 74 40 74 C50 74 59 78 60 92 Q50 86 40 91 Q30 86 20 92 Z" fill="#7CC6FE" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
-              <ellipse cx="29" cy="100" rx="4" ry="2.5" fill="#FFB3C6"/>
-              <ellipse cx="51" cy="100" rx="4" ry="2.5" fill="#FFB3C6"/>
-              <circle cx="33" cy="96" r="2.7" fill="${INK}"/>
-              <circle cx="47" cy="96" r="2.7" fill="${INK}"/>
-              <path d="M35 102 Q40 107 45 102" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-
-              <!-- Right: Mini Usagi -->
-              <path d="M128 78 C126 52 129 44 134 45 C139 46 138 60 136 76" fill="#FFF1A8" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M152 78 C154 52 151 44 146 45 C141 46 142 60 144 76" fill="#FFF1A8" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="140" cy="96" r="22" fill="#FFF1A8" stroke="${INK}" stroke-width="2.8"/>
-              <ellipse cx="129" cy="100" rx="4" ry="2.5" fill="#FFB3C6"/>
-              <ellipse cx="151" cy="100" rx="4" ry="2.5" fill="#FFB3C6"/>
-              <circle cx="133" cy="96" r="2.7" fill="${INK}"/>
-              <circle cx="147" cy="96" r="2.7" fill="${INK}"/>
-              <path d="M135 101 Q140 109 145 101 Z" fill="#FF85A1" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
-
-              <!-- Center: Mini Chiikawa -->
-              <circle cx="72" cy="65" r="8" fill="#FFFFFF" stroke="${INK}" stroke-width="2.8"/>
-              <circle cx="108" cy="65" r="8" fill="#FFFFFF" stroke="${INK}" stroke-width="2.8"/>
-              <path d="M62 96 C62 62 118 62 118 96 C118 118 106 126 90 126 C74 126 62 118 62 96 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
-              <ellipse cx="75" cy="101" rx="5.5" ry="3.2" fill="#FFB3C6" opacity="0.88"/>
-              <ellipse cx="105" cy="101" rx="5.5" ry="3.2" fill="#FFB3C6" opacity="0.88"/>
-              <circle cx="81" cy="94" r="3.6" fill="${INK}"/>
-              <circle cx="82.2" cy="92.8" r="1.3" fill="#FFFFFF"/>
-              <circle cx="99" cy="94" r="3.6" fill="${INK}"/>
-              <circle cx="100.2" cy="92.8" r="1.3" fill="#FFFFFF"/>
-              <path d="M84 101 Q87 106 90 102 Q93 106 96 101" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            </svg>
-          `;
-        }
-
-        // Default base: 小吉伊 (entry, neutral, no1, no3, rest, victory)
-        const bgCircle = mood === "victory"
-          ? `<circle cx="90" cy="78" r="60" fill="#FFF2B8"/>
-             <path d="M28 42l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FF85A1"/>
-             <path d="M150 36l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#7CC6FE"/>
-             <circle cx="150" cy="108" r="5" fill="#62CFA0"/>
-             <circle cx="28" cy="102" r="4.5" fill="#C5A3FF"/>`
-          : mood === "rest"
-          ? `<circle cx="90" cy="78" r="57" fill="#E8F4FF"/>`
-          : mood === "no3"
-          ? `<circle cx="90" cy="78" r="57" fill="#EAF5FF"/>`
-          : `<circle cx="90" cy="78" r="57" fill="#FFF0F5"/>`;
-
-        let props = "";
-        let eyes = `
-          <circle cx="75" cy="79" r="5" fill="${INK}"/>
-          <circle cx="77" cy="77" r="1.7" fill="#FFFFFF"/>
-          <circle cx="105" cy="79" r="5" fill="${INK}"/>
-          <circle cx="107" cy="77" r="1.7" fill="#FFFFFF"/>
-        `;
-        let cheeks = `<ellipse cx="63" cy="87" rx="8" ry="4.6" fill="#FFB3C6" opacity="0.86"/><ellipse cx="117" cy="87" rx="8" ry="4.6" fill="#FFB3C6" opacity="0.86"/>`;
-        let mouth = `<path d="M82 88 Q86 93 90 89 Q94 93 98 88" stroke="${INK}" stroke-width="2.9" fill="none" stroke-linecap="round"/>`;
-        let bodyExtra = "";
-        let extras = "";
-
-        if (mood === "entry") {
-          props = `
-            <rect x="118" y="26" width="36" height="68" rx="8" fill="#FFD86B" stroke="${INK}" stroke-width="3"/>
-            <rect x="123" y="31" width="26" height="58" rx="5" fill="#FFFBE0"/>
-            <circle cx="129" cy="60" r="2.8" fill="${INK}"/>
-          `;
-          bodyExtra = `<path d="M46 98 Q90 82 134 98 L136 122 Q90 132 44 122 Z" fill="#FFB3C6" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>`;
-          extras = `<path d="M36 38 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFD86B"/>`;
-        } else if (mood === "neutral") {
-          bodyExtra = `
-            <ellipse cx="48" cy="98" rx="8.5" ry="6" transform="rotate(-24 48 98)" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
-            <ellipse cx="132" cy="92" rx="8.5" ry="6" transform="rotate(28 132 92)" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
-          `;
-          extras = `<text x="126" y="48" font-size="14" font-weight="900" fill="#826A62">ワ…?</text>`;
-        } else if (mood === "no1") {
-          eyes = `
-            <circle cx="75" cy="79" r="6.6" fill="${INK}"/>
-            <circle cx="73" cy="76.5" r="2.6" fill="#FFFFFF"/>
-            <circle cx="77.5" cy="82" r="1.4" fill="#A8E0FF"/>
-            <circle cx="105" cy="79" r="6.6" fill="${INK}"/>
-            <circle cx="103" cy="76.5" r="2.6" fill="#FFFFFF"/>
-            <circle cx="107.5" cy="82" r="1.4" fill="#A8E0FF"/>
-          `;
-          mouth = `<path d="M84 91 Q90 86 96 91" stroke="${INK}" stroke-width="2.9" fill="none" stroke-linecap="round"/>`;
-          extras = `
-            <path d="M62 84 Q59 94 64 95 Q69 94 66 84 Z" fill="#7CC6FE"/>
-            <path d="M118 84 Q115 94 120 95 Q125 94 122 84 Z" fill="#7CC6FE"/>
-            <path d="M38 66 Q33 78 38 90 M142 66 Q147 78 142 90" stroke="#826A62" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-          `;
-        } else if (mood === "no3") {
-          eyes = `
-            <path d="M67 76 L79 81 L67 84" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M113 76 L101 81 L113 84" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          `;
-          mouth = `<ellipse cx="90" cy="94" rx="8" ry="6.5" fill="#FF85A1" stroke="${INK}" stroke-width="2.6"/>`;
-          extras = `
-            <path d="M66 86 C60 98 62 114 66 122 L73 122 C71 112 72 98 73 86 Z" fill="#7CC6FE" opacity="0.88"/>
-            <path d="M114 86 C120 98 118 114 114 122 L107 122 C109 112 108 98 107 86 Z" fill="#7CC6FE" opacity="0.88"/>
-          `;
-        } else if (mood === "rest") {
-          eyes = `
-            <path d="M68 80 Q75 74 82 80" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M98 80 Q105 74 112 80" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
-          `;
-          mouth = `<path d="M84 90 Q87 94 90 90 Q93 94 96 90" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
-          bodyExtra = `<path d="M46 96 Q90 82 134 96 L136 122 Q90 132 44 122 Z" fill="#CBE8FF" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>`;
-          extras = `
-            <rect x="108" y="88" width="24" height="22" rx="6" fill="#FFFFFF" stroke="${INK}" stroke-width="2.6"/>
-            <path d="M132 93 Q139 93 139 99 Q139 105 132 105" fill="none" stroke="${INK}" stroke-width="2.6"/>
-            <path d="M115 82 Q112 76 116 71 M123 81 Q121 75 125 70" stroke="#826A62" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-          `;
-        } else if (mood === "victory") {
-          eyes = `
-            <path d="M68 80 Q75 70 82 80" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-            <path d="M98 80 Q105 70 112 80" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-          `;
-          mouth = `<path d="M80 86 Q90 100 100 86 Z" fill="#FF85A1" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`;
-          bodyExtra = `
-            <ellipse cx="47" cy="92" rx="8.5" ry="6" transform="rotate(-35 47 92)" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
-            <ellipse cx="133" cy="92" rx="8.5" ry="6" transform="rotate(35 133 92)" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
-            <path d="M64 114 Q90 104 116 114 L112 126 Q90 130 68 126 Z" fill="#62CFA0" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
-          `;
-          extras = `
-            <path d="M68 48 L76 30 L90 42 L104 30 L112 48 Z" fill="#FFD86B" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
-            <circle cx="90" cy="40" r="3.2" fill="#FF85A1"/>
-          `;
-        }
-
-        return `
-          <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="吉伊卡哇風格小可愛">
-            ${bgCircle}
-            ${props}
-            <ellipse cx="90" cy="128" rx="46" ry="9" fill="rgba(74, 52, 44, 0.12)"/>
-            <!-- Round Ears -->
-            <circle cx="62" cy="54" r="12" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2"/>
-            <circle cx="118" cy="54" r="12" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2"/>
-            <!-- Soft Round Body -->
-            <path d="M49 85 C49 48 131 48 131 85 C131 116 112 126 90 126 C68 126 49 116 49 85 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
-            <!-- Cover ear seams smoothly -->
-            <circle cx="62" cy="56" r="9.5" fill="#FFFFFF"/>
-            <circle cx="118" cy="56" r="9.5" fill="#FFFFFF"/>
-            ${cheeks}
-            ${eyes}
-            ${mouth}
-            ${bodyExtra}
-            ${extras}
-          </svg>
-        `;
+      function preloadMascots() {
+        try {
+          if (typeof Image !== "function") return;
+          const unique = new Set(Object.values(MASCOT_ASSETS).map((a) => a.src));
+          unique.forEach((src) => {
+            const img = new Image();
+            img.src = src;
+          });
+        } catch (_) {}
       }
 
       // Synthesized Web Audio SFX (zero external files)
@@ -2983,24 +2800,7 @@
         const INK = "#4A342C";
 
         if (type === "sun") {
-          // Mini golden Usagi holding smiling sun (+2 Vitamin D!)
-          return `
-            <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="50" cy="24" r="14" fill="#FFD86B" stroke="${INK}" stroke-width="2.6"/>
-              <path d="M50 4v5M34 10l3 3M66 10l-3 3M28 24h5M67 24h5" stroke="#E5A21A" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="45.5" cy="22" r="2" fill="${INK}"/>
-              <circle cx="54.5" cy="22" r="2" fill="${INK}"/>
-              <path d="M46 27q4 4 8 0" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>
-              <path d="M36 52 C34 32 37 28 41 30 C44 32 43 42 42 50" fill="#FFF1A8" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M64 52 C66 32 63 28 59 30 C56 32 57 42 58 50" fill="#FFF1A8" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="50" cy="64" r="20" fill="#FFF1A8" stroke="${INK}" stroke-width="2.8"/>
-              <ellipse cx="39" cy="68" rx="4.2" ry="2.6" fill="#FFB3C6"/>
-              <ellipse cx="61" cy="68" rx="4.2" ry="2.6" fill="#FFB3C6"/>
-              <circle cx="44" cy="62" r="2.6" fill="${INK}"/>
-              <circle cx="56" cy="62" r="2.6" fill="${INK}"/>
-              <path d="M45 68q5 6 10 0z" fill="#FF85A1" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>
-            </svg>
-          `;
+          return `<img class="bonk-usagi-img" src="assets/usagi.png" alt="烏薩奇空投陽光" decoding="async">`;
         }
 
         const isBoss = type === "boss";
@@ -3352,6 +3152,7 @@
       });
 
       // Initialize
+      preloadMascots();
       state.stats = loadStats();
       state.bonkBest = loadBonkBest();
       renderBonkGrid();
