@@ -3,36 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#FFF6EA">
+  <meta name="theme-color" content="#FFF2F6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="出門吃飯嗎">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFF0DC'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%23FF6B4A'/%3E%3Cpath d='M16 32c0-9 7-16 16-16s16 7 16 16' fill='%23FFF9F0'/%3E%3Ccircle cx='25' cy='33' r='2.5' fill='%233A2A22'/%3E%3Ccircle cx='39' cy='33' r='2.5' fill='%233A2A22'/%3E%3Cpath d='M27 40q5 5 10 0' stroke='%233A2A22' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-  <meta name="description" content="⚠️ 偵測到「可以不出門一個禮拜」的大宅砲！進來挑戰 30 秒尊嚴保衛戰。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFF2F6'/%3E%3Ccircle cx='18' cy='19' r='7.5' fill='%23FFFFFF' stroke='%234A342C' stroke-width='3'/%3E%3Ccircle cx='46' cy='19' r='7.5' fill='%23FFFFFF' stroke='%234A342C' stroke-width='3'/%3E%3Ccircle cx='32' cy='35' r='20' fill='%23FFFFFF' stroke='%234A342C' stroke-width='3'/%3E%3Cellipse cx='19' cy='39' rx='4.5' ry='2.8' fill='%23FFB3C6'/%3E%3Cellipse cx='45' cy='39' rx='4.5' ry='2.8' fill='%23FFB3C6'/%3E%3Ccircle cx='25' cy='33' r='2.8' fill='%234A342C'/%3E%3Ccircle cx='39' cy='33' r='2.8' fill='%234A342C'/%3E%3Cpath d='M26 40q3 4 6 0q3 4 6 0' stroke='%234A342C' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="description" content="嗚啦！呀哈！小可愛們出動討伐「可以不出門一個禮拜」的大宅砲啦！">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="出門吃飯嗎？｜大宅砲專殺 Boss 版">
-  <meta property="og:description" content="聽說有人放話「說什麼我都不會出門啊」？進來看看你能按掉幾個否 😈">
-  <title>出門吃飯嗎？｜大宅砲專殺 Boss 版</title>
+  <meta property="og:title" content="出門吃飯嗎？｜吉伊卡哇 × 大宅砲討伐戰 🎀">
+  <meta property="og:description" content="小可愛們聯手討伐「說什麼都不會出門」的大宅砲！進來看看你撐得過幾關 🐰✨">
+  <title>出門吃飯嗎？｜吉伊卡哇 × 大宅砲討伐戰</title>
   <style>
     :root {
-      --bg-top: #FFF9F0;
-      --bg-mid: #FFEFDC;
-      --bg-bottom: #FFE4CA;
-      --card-bg: rgba(255, 255, 255, 0.94);
-      --text-main: #3A2A22;
-      --text-sub: #7D675B;
-      --yes-bg: #FF6B4A;
-      --yes-dark: #D94B2B;
-      --yes-glow: rgba(255, 107, 74, 0.38);
-      --no-bg: #F1ECE6;
-      --no-dark: #D4CCC2;
-      --no-text: #6E6259;
-      --mint: #2EB686;
-      --mint-dark: #208F67;
-      --sunny: #FFB830;
-      --sunny-soft: #FFF4D6;
-      --border-soft: rgba(176, 98, 45, 0.14);
-      --shadow-card: 0 16px 40px rgba(176, 98, 45, 0.12), 0 4px 12px rgba(176, 98, 45, 0.06);
+      --bg-top: #FFFDF7;
+      --bg-mid: #FFF2F6;
+      --bg-bottom: #EAF6FF;
+      --card-bg: #FFFFFF;
+      --ink: #4A342C;
+      --text-main: #4A342C;
+      --text-sub: #826A62;
+      --yes-bg: #FF85A1;
+      --yes-dark: #E05C7C;
+      --yes-glow: rgba(255, 133, 161, 0.36);
+      --no-bg: #EDF7FF;
+      --no-dark: #B5D9F5;
+      --no-text: #566E82;
+      --mint: #62CFA0;
+      --mint-dark: #3DAE7E;
+      --sunny: #FFD86B;
+      --sunny-soft: #FFF7D6;
+      --border-soft: rgba(74, 52, 44, 0.16);
+      --shadow-card: 0 8px 0 #F2CFD8, 0 18px 34px rgba(74, 52, 44, 0.12);
       --font-stack: "PingFang TC", "Hiragino Sans TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
     }
 
@@ -75,19 +76,19 @@
     }
 
     body::before {
-      width: 240px;
-      height: 240px;
+      width: 260px;
+      height: 260px;
       top: -60px;
       right: -70px;
-      background: radial-gradient(circle, rgba(255, 184, 48, 0.28) 0%, rgba(255, 184, 48, 0) 72%);
+      background: radial-gradient(circle, rgba(255, 179, 198, 0.34) 0%, rgba(255, 179, 198, 0) 72%);
     }
 
     body::after {
-      width: 260px;
-      height: 260px;
+      width: 280px;
+      height: 280px;
       bottom: -80px;
       left: -80px;
-      background: radial-gradient(circle, rgba(255, 107, 74, 0.18) 0%, rgba(255, 107, 74, 0) 72%);
+      background: radial-gradient(circle, rgba(124, 198, 254, 0.30) 0%, rgba(124, 198, 254, 0) 72%);
     }
 
     .app-shell {
@@ -123,21 +124,19 @@
       gap: 5px;
       padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid var(--border-soft);
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
       font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      box-shadow: 0 3px 10px rgba(176, 98, 45, 0.06);
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 3px 0 rgba(74, 52, 44, 0.12);
       white-space: nowrap;
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
     }
 
     .pill-streak {
       background: var(--sunny-soft);
-      border-color: rgba(255, 184, 48, 0.4);
-      color: #825200;
+      border-color: var(--ink);
+      color: #7A5400;
     }
 
     .sound-btn {
@@ -145,9 +144,9 @@
       height: 38px;
       flex: 0 0 38px;
       border-radius: 50%;
-      border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--text-main);
+      border: 2px solid var(--ink);
+      background: #FFFFFF;
+      color: var(--ink);
       font-size: 17px;
       display: inline-flex;
       align-items: center;
@@ -155,7 +154,7 @@
       cursor: pointer;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 4px 10px rgba(176, 98, 45, 0.08);
+      box-shadow: 0 3px 0 rgba(74, 52, 44, 0.12);
       transition: transform 0.14s ease, background 0.14s ease;
     }
 
@@ -167,12 +166,10 @@
     .game-card {
       width: 100%;
       background: var(--card-bg);
-      border: 1.5px solid rgba(255, 255, 255, 0.9);
-      border-radius: 28px;
+      border: 3px solid var(--ink);
+      border-radius: 30px;
       padding: 26px 22px 24px;
       box-shadow: var(--shadow-card);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       overflow: hidden;
     }
 
@@ -243,18 +240,19 @@
       gap: 6px;
       padding: 5px 12px;
       border-radius: 999px;
-      background: #FFF1E4;
-      color: #B4532A;
+      background: #FFF7D6;
+      color: #7A5400;
+      border: 2px solid var(--ink);
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.02em;
       margin-bottom: 12px;
     }
 
     .eyebrow.boss-alert {
-      background: #FFE5DD;
-      color: #B93314;
-      border: 1.5px solid #FFB7A3;
+      background: #FFE4EC;
+      color: #C23B61;
+      border: 2px solid var(--ink);
       font-weight: 800;
     }
 
@@ -344,39 +342,42 @@
     .btn-primary {
       background: var(--yes-bg);
       color: #FFFFFF;
-      border-bottom: 5px solid var(--yes-dark);
-      box-shadow: 0 8px 20px var(--yes-glow);
+      border: 2.5px solid var(--ink);
+      border-bottom: 6px solid var(--ink);
+      box-shadow: 0 6px 18px var(--yes-glow);
       font-size: 18px;
     }
 
     .btn-primary:active {
       transform: translateY(3px);
-      border-bottom-width: 2px;
+      border-bottom-width: 2.5px;
     }
 
     .btn-mint {
       background: var(--mint);
       color: #FFFFFF;
-      border-bottom: 5px solid var(--mint-dark);
-      box-shadow: 0 8px 20px rgba(46, 182, 134, 0.28);
+      border: 2.5px solid var(--ink);
+      border-bottom: 6px solid var(--ink);
+      box-shadow: 0 6px 18px rgba(98, 207, 160, 0.30);
       font-size: 17px;
     }
 
     .btn-mint:active {
       transform: translateY(3px);
-      border-bottom-width: 2px;
+      border-bottom-width: 2.5px;
     }
 
     .btn-soft {
       background: var(--no-bg);
-      color: var(--text-main);
-      border-bottom: 5px solid var(--no-dark);
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      border-bottom: 6px solid var(--ink);
       font-size: 16px;
     }
 
     .btn-soft:active {
       transform: translateY(3px);
-      border-bottom-width: 2px;
+      border-bottom-width: 2.5px;
     }
 
     .btn-ghost {
@@ -422,14 +423,14 @@
     .speech-bubble {
       position: relative;
       width: 100%;
-      background: #FFF6E9;
-      border: 1.5px solid #FAD9B8;
-      border-radius: 18px;
+      background: #FFF9FB;
+      border: 2.5px solid var(--ink);
+      border-radius: 20px;
       padding: 12px 15px;
       font-size: 14.5px;
       font-weight: 700;
       line-height: 1.5;
-      color: #5A3A28;
+      color: var(--ink);
       margin-bottom: 16px;
       min-height: 54px;
       display: flex;
@@ -440,14 +441,14 @@
     .speech-bubble::before {
       content: "";
       position: absolute;
-      top: -8px;
+      top: -9px;
       left: 50%;
       transform: translateX(-50%) rotate(45deg);
       width: 14px;
       height: 14px;
-      background: #FFF6E9;
-      border-left: 1.5px solid #FAD9B8;
-      border-top: 1.5px solid #FAD9B8;
+      background: #FFF9FB;
+      border-left: 2.5px solid var(--ink);
+      border-top: 2.5px solid var(--ink);
     }
 
     .choice-heading {
@@ -500,8 +501,9 @@
     .btn-yes {
       background: var(--yes-bg);
       color: #FFFFFF;
-      border-bottom: 6px solid var(--yes-dark);
-      box-shadow: 0 8px 20px var(--yes-glow);
+      border: 2.5px solid var(--ink);
+      border-bottom: 6px solid var(--ink);
+      box-shadow: 0 6px 18px var(--yes-glow);
       transform: scale(var(--yes-scale, 1));
       z-index: 2;
     }
@@ -512,21 +514,22 @@
 
     .btn-yes:active {
       transform: translateY(3px) scale(var(--yes-scale, 1));
-      border-bottom-width: 2px;
+      border-bottom-width: 2.5px;
     }
 
     .btn-no {
       background: var(--no-bg);
       color: var(--no-text);
-      border-bottom: 6px solid var(--no-dark);
-      box-shadow: 0 5px 12px rgba(90, 74, 62, 0.08);
+      border: 2.5px solid var(--ink);
+      border-bottom: 6px solid var(--ink);
+      box-shadow: 0 5px 12px rgba(74, 52, 44, 0.10);
       transform: scale(var(--no-scale, 1)) translate(var(--no-x, 0px), var(--no-y, 0px)) rotate(var(--no-rot, 0deg));
       z-index: 1;
     }
 
     .btn-no:active {
       transform: translateY(3px) scale(var(--no-scale, 1)) translate(var(--no-x, 0px), var(--no-y, 0px)) rotate(var(--no-rot, 0deg));
-      border-bottom-width: 2px;
+      border-bottom-width: 2.5px;
     }
 
     .btn-no.wiggle {
@@ -540,8 +543,9 @@
     .btn-no.converted {
       background: var(--yes-bg);
       color: #FFFFFF;
-      border-bottom-color: var(--yes-dark);
-      box-shadow: 0 8px 20px var(--yes-glow);
+      border-color: var(--ink);
+      border-bottom-color: var(--ink);
+      box-shadow: 0 6px 18px var(--yes-glow);
       animation: convertPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -583,7 +587,7 @@
       height: 100%;
       width: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #FF9C42, #FF6B4A);
+      background: linear-gradient(90deg, #FFD86B, #FF85A1);
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
     }
 
@@ -596,7 +600,7 @@
     .barrier-block {
       height: 5px;
       border-radius: 4px;
-      background: #FF8E53;
+      background: #FF85A1;
       transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
     }
 
@@ -668,26 +672,26 @@
     }
 
     .filter-chip.stealth-chip {
-      border-color: #FFAD8F;
-      background: #FFF2EC;
-      color: #C2411D;
+      border: 2px solid #E5B942;
+      background: #FFF7D6;
+      color: #8A5A00;
     }
 
     .filter-chip.stealth-chip.active {
-      background: #FF6B4A;
-      border-color: #FF6B4A;
+      background: #FF85A1;
+      border-color: var(--ink);
       color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(255, 107, 74, 0.34);
+      box-shadow: 0 4px 12px var(--yes-glow);
     }
 
     .slot-card {
       width: 100%;
-      background: linear-gradient(160deg, #FFFDF9 0%, #FFF4E5 100%);
-      border: 2px solid #F7DEC0;
+      background: linear-gradient(160deg, #FFFFFF 0%, #FFF5F8 100%);
+      border: 2.5px solid var(--ink);
       border-radius: 22px;
       padding: 18px 16px;
       margin-bottom: 16px;
-      box-shadow: inset 0 2px 8px rgba(176, 98, 45, 0.06);
+      box-shadow: 0 5px 0 #F4D2DC;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -920,21 +924,23 @@
     .btn-depart {
       background: var(--yes-bg);
       color: #FFFFFF;
-      border-bottom: 5px solid var(--yes-dark);
-      box-shadow: 0 8px 20px var(--yes-glow);
+      border: 2.5px solid var(--ink);
+      border-bottom: 6px solid var(--ink);
+      box-shadow: 0 6px 18px var(--yes-glow);
       font-size: 17px;
     }
 
     .btn-depart.ready {
       background: var(--mint);
-      border-bottom-color: var(--mint-dark);
-      box-shadow: 0 8px 22px rgba(46, 182, 134, 0.36);
+      border-color: var(--ink);
+      border-bottom-color: var(--ink);
+      box-shadow: 0 8px 22px rgba(98, 207, 160, 0.36);
       animation: yesPulse 1.5s ease-in-out infinite;
     }
 
     .btn-depart:active {
       transform: translateY(3px);
-      border-bottom-width: 2px;
+      border-bottom-width: 2.5px;
     }
 
     /* Step 6: Victory Screen */
@@ -947,10 +953,11 @@
     }
 
     .stat-card {
-      background: #FFF7EC;
-      border: 1.5px solid #F6DEC2;
+      background: #FFF9FB;
+      border: 2px solid var(--ink);
       border-radius: 18px;
       padding: 12px 10px;
+      box-shadow: 0 3px 0 #F4D2DC;
     }
 
     .stat-num {
@@ -1053,20 +1060,20 @@
     <section class="game-card" aria-live="polite">
       <!-- Screen 1: Entry -->
       <div id="screen-entry" class="screen active">
-        <span class="eyebrow boss-alert">⚠️ 偵測到傳說級【大宅砲】上線</span>
+        <span class="eyebrow boss-alert">🎀 緊急討伐委託：七日大宅砲出現！</span>
         <div class="mascot-box" id="mascot-entry" aria-hidden="true"></div>
         <h1>出門吃飯嗎</h1>
-        <p class="subtitle">聽說有人嗆「我可以不出門一個禮拜」？給大宅砲一場 30 秒尊嚴保衛戰。</p>
+        <p class="subtitle">聽說有大宅砲嗆「我可以不出門一個禮拜」？小可愛們決定出動討伐啦！</p>
         <button type="button" class="btn btn-primary btn-full btn-row-text" id="btn-start">
-          <span>接受挑戰 →</span>
+          <span>開始討伐 →</span>
         </button>
-        <p class="footer-note" id="entry-note">放心，不會強迫你社交 ✨</p>
+        <p class="footer-note" id="entry-note">放心，不會強迫你社交・呀哈 ✨</p>
       </div>
 
       <!-- Screen 2: Choice (Left = 是, Right = 否) -->
       <div id="screen-choice" class="screen">
         <div class="mascot-box compact" id="mascot-choice" aria-hidden="true"></div>
-        <div class="speech-bubble" id="choice-bubble">聽說有位大宅砲放話「說什麼我都不會出門啊」⋯⋯先按按看再說嘛 😏</div>
+        <div class="speech-bubble" id="choice-bubble">ワ⋯⋯聽說有位大宅砲放話「說什麼我都不會出門啊」⋯⋯先點點看嘛 🥺</div>
         <h2 class="choice-heading">今天要出門吃飯嗎？</h2>
 
         <div class="choice-row">
@@ -1128,7 +1135,7 @@
 
       <!-- Screen 4: Food Slot Machine -->
       <div id="screen-food" class="screen">
-        <span class="eyebrow">🎰 解決選擇障礙</span>
+        <span class="eyebrow">🍜 郎拉麵級・覓食轉盤</span>
         <h2>出門去吃什麼好？</h2>
         <div class="filter-scroll" id="filter-bar" role="group" aria-label="餐點分類">
           <button type="button" class="filter-chip active" data-cat="all">全部</button>
@@ -1187,7 +1194,7 @@
 
       <!-- Screen 6: Victory -->
       <div id="screen-victory" class="screen">
-        <span class="eyebrow">🎉 今日成就解鎖</span>
+        <span class="eyebrow">🌟 討伐成功・獲得報酬！</span>
         <div class="mascot-box compact" id="mascot-victory" aria-hidden="true"></div>
         <h2 id="victory-title">你成功戰勝宅力場了！</h2>
         <p class="victory-summary" id="victory-summary"></p>
@@ -1229,8 +1236,8 @@
       const NO_STAGES = [
         {
           mood: "no1",
-          bubble: "「我可以不出門一個禮拜」？你家冰箱裡那包孤獨的吐司都快演生態紀錄片了啦！🍞",
-          yesSub: "救救你的胃！",
+          bubble: "哇⋯⋯「我可以不出門一個禮拜」！？你家冰箱裡那包孤獨的吐司都要哭出來了啦⋯⋯🥺🍞",
+          yesSub: "不要讓吉伊哭！",
           noSub: "我就是大宅砲",
           yesScale: 1.03,
           noScale: 0.90,
@@ -1244,8 +1251,8 @@
         },
         {
           mood: "no2",
-          bubble: "Lieferando 外送費加服務費動輒 €5 起跳欸，大宅砲的錢也是錢，省下來吃 Döner 不香嗎？🥙",
-          yesSub: "省 €5 吃肉！",
+          bubble: "等等喔～Lieferando 外送費加服務費動輒 €5 起跳欸！省下來去吃熱騰騰 Döner，不是非常棒的事嗎？🥙✨",
+          yesSub: "聽小八的！",
           noSub: "還撐得住…",
           yesScale: 1.06,
           noScale: 0.80,
@@ -1259,8 +1266,8 @@
         },
         {
           mood: "no3",
-          bubble: "再宅滿七天，你體內的維他命 D 跟家門把上的灰塵都要結拜成兄弟了！☀️",
-          yesSub: "選我拜託 🥺",
+          bubble: "嗚哇哇⋯⋯再宅滿七天，維他命 D 跟門把灰塵都要變成討伐對象了啦⋯⋯出門一下下好不好⋯⋯😭☀️",
+          yesSub: "好啦別哭了🥺",
           noSub: "別想騙我出門",
           yesScale: 1.10,
           noScale: 0.70,
@@ -1274,8 +1281,8 @@
         },
         {
           mood: "no4",
-          bubble: "等等！誰說要你吃大餐了？下樓 3 分鐘「戰術補給」買杯熱飲就逃回家，不破大宅砲金身！⚡",
-          yesSub: "3分鐘偷跑！",
+          bubble: "呀哈！！嗚啦！！誰叫你吃大餐了！下樓 3 分鐘「戰術補給」買杯熱飲就逃回家！ぷるゃ！！⚡🐰",
+          yesSub: "呀哈！3分鐘偷跑",
           noSub: "按鈕快消失了",
           yesScale: 1.13,
           noScale: 0.58,
@@ -1289,8 +1296,8 @@
         },
         {
           mood: "no5",
-          bubble: "系統判定：大宅砲防線已徹底蒸發 💥 現在左右兩邊都是「是」，逃不掉囉～😂",
-          yesSub: "走啦戰術補給！",
+          bubble: "呀哈！小可愛們聯手討伐成功 💥 現在左右兩邊都是「是」，大宅砲逃不掉囉～🎀",
+          yesSub: "一起去覓食！",
           noSub: "大宅砲認輸了😂",
           yesScale: 1.06,
           noScale: 1.0,
@@ -1504,10 +1511,10 @@
       ];
 
       const STEALTH_QUEST_STEPS = [
-        { text: "離開床鋪／椅子，心裡默念「這只是戰術補給，不算破戒」", pts: 20 },
+        { text: "像小八一樣深呼吸：「這只是戰術補給，不算破戒！」", pts: 20 },
         { text: "隨便套一件保暖外套（裡面穿睡衣也沒人發現！）", pts: 20 },
         { text: "帶上手機、鑰匙、銀行卡＋一點現金 Bargeld", pts: 20 },
-        { text: "穿鞋出門 5 分鐘買完＋拍張街景／食物照傳給朋友認證！", pts: 40 }
+        { text: "穿鞋出門 5 分鐘買完＋拍張街景／食物照傳給朋友認證！呀哈！", pts: 40 }
       ];
 
       function getActiveQuestSteps() {
@@ -1601,127 +1608,232 @@
         btnReplay: document.getElementById("btn-replay")
       };
 
-      // Inline SVG Mascot Renderer (9 moods)
+      // Hand-drawn Inline SVG Chiikawa Trio Mascots (9 moods, zero external URLs)
       function renderMascot(mood) {
+        const INK = "#4A342C";
+
+        if (mood === "no2") {
+          // 小八貓（藍瀏海＋尖貓耳＋閃亮小叉子）
+          return `
+            <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="小八貓溫柔勸說">
+              <circle cx="90" cy="78" r="57" fill="#E6F4FF"/>
+              <path d="M36 44l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#FFD86B"/>
+              <circle cx="148" cy="48" r="4.5" fill="#FFB3C6"/>
+              <ellipse cx="90" cy="128" rx="46" ry="9" fill="rgba(74, 52, 44, 0.12)"/>
+              <!-- Cat Ears -->
+              <path d="M52 58 L46 28 Q58 32 68 46 Z" fill="#7CC6FE" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M128 58 L134 28 Q122 32 112 46 Z" fill="#7CC6FE" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+              <!-- Body -->
+              <path d="M50 86 C50 48 130 48 130 86 C130 116 113 126 90 126 C67 126 50 116 50 86 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+              <!-- Blue Bangs (Hachiware) -->
+              <path d="M51 74 C52 52 70 43 90 43 C110 43 128 52 129 74 Q112 63 90 73 Q68 63 51 74 Z" fill="#7CC6FE" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+              <!-- Blush -->
+              <ellipse cx="64" cy="89" rx="7.5" ry="4.5" fill="#FFB3C6" opacity="0.82"/>
+              <ellipse cx="116" cy="89" rx="7.5" ry="4.5" fill="#FFB3C6" opacity="0.82"/>
+              <!-- Eyes -->
+              <circle cx="75" cy="81" r="5" fill="${INK}"/>
+              <circle cx="77" cy="79" r="1.8" fill="#FFFFFF"/>
+              <circle cx="105" cy="81" r="5" fill="${INK}"/>
+              <circle cx="107" cy="79" r="1.8" fill="#FFFFFF"/>
+              <!-- Smile -->
+              <path d="M82 90 Q86 96 90 91 Q94 96 98 90" stroke="${INK}" stroke-width="2.9" fill="none" stroke-linecap="round"/>
+              <!-- Stubby arms + shiny little fork -->
+              <ellipse cx="52" cy="100" rx="8" ry="6" transform="rotate(-22 52 100)" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
+              <ellipse cx="127" cy="96" rx="8" ry="6" transform="rotate(24 127 96)" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
+              <path d="M137 68 L137 98 M132 68 L132 76 Q137 80 142 76 L142 68 M137 68 L137 76" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          `;
+        }
+
+        if (mood === "no4") {
+          // 烏薩奇（奶油黃長耳兔兔＋呀哈！）
+          return `
+            <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="烏薩奇呀哈暴衝">
+              <circle cx="90" cy="78" r="58" fill="#FFF7D6"/>
+              <path d="M24 62 L38 58 M26 74 L40 76 M142 58 L156 62 M140 76 L154 74" stroke="#FF85A1" stroke-width="3" stroke-linecap="round"/>
+              <text x="16" y="42" font-size="15" font-weight="900" fill="#C23B61">呀哈!</text>
+              <text x="132" y="40" font-size="14" font-weight="900" fill="#C28100">嗚啦!</text>
+              <ellipse cx="90" cy="128" rx="45" ry="9" fill="rgba(74, 52, 44, 0.12)"/>
+              <!-- Tall Rabbit Ears (Usagi) -->
+              <path d="M68 62 C64 26 68 12 76 14 C84 16 84 36 81 58" fill="#FFF1A8" stroke="${INK}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M72 52 C70 30 72 21 76 22 C79 23 80 35 78 52" fill="#FFD1DC"/>
+              <path d="M112 62 C116 26 112 12 104 14 C96 16 96 36 99 58" fill="#FFF1A8" stroke="${INK}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M108 52 C110 30 108 21 104 22 C101 23 100 35 102 52" fill="#FFD1DC"/>
+              <!-- Cream Yellow Body -->
+              <path d="M51 88 C51 52 129 52 129 88 C129 116 112 126 90 126 C68 126 51 116 51 88 Z" fill="#FFF1A8" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+              <!-- Blush -->
+              <ellipse cx="64" cy="91" rx="7.5" ry="4.5" fill="#FFB3C6" opacity="0.88"/>
+              <ellipse cx="116" cy="91" rx="7.5" ry="4.5" fill="#FFB3C6" opacity="0.88"/>
+              <!-- Wild sparkling eyes -->
+              <circle cx="75" cy="82" r="4.6" fill="${INK}"/>
+              <circle cx="76.5" cy="80.5" r="1.6" fill="#FFFFFF"/>
+              <circle cx="105" cy="82" r="4.6" fill="${INK}"/>
+              <circle cx="106.5" cy="80.5" r="1.6" fill="#FFFFFF"/>
+              <!-- Happy ∀ grin -->
+              <path d="M81 91 Q90 106 99 91 Z" fill="#FF85A1" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+              <!-- Energetic raised arms -->
+              <ellipse cx="46" cy="86" rx="8" ry="6" transform="rotate(-38 46 86)" fill="#FFF1A8" stroke="${INK}" stroke-width="3"/>
+              <ellipse cx="134" cy="86" rx="8" ry="6" transform="rotate(38 134 86)" fill="#FFF1A8" stroke="${INK}" stroke-width="3"/>
+            </svg>
+          `;
+        }
+
+        if (mood === "no5") {
+          // 三小隻全員出動（小八左＋吉伊中＋烏薩奇右）
+          return `
+            <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三小隻聯手討伐">
+              <circle cx="90" cy="80" r="60" fill="#FFF0F5"/>
+              <path d="M90 14 l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#FFD86B"/>
+              <path d="M26 42 c0-4 6-6 8 0 c2-6 8-4 8 0 c0 5-8 10-8 10 s-8-5-8-10z" fill="#FF85A1"/>
+              <path d="M142 36 c0-4 6-6 8 0 c2-6 8-4 8 0 c0 5-8 10-8 10 s-8-5-8-10z" fill="#FF85A1"/>
+              <ellipse cx="90" cy="128" rx="68" ry="9" fill="rgba(74, 52, 44, 0.12)"/>
+
+              <!-- Left: Mini Hachiware -->
+              <path d="M21 82 L18 65 Q26 68 31 76 Z" fill="#7CC6FE" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M59 82 L62 65 Q54 68 49 76 Z" fill="#7CC6FE" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+              <circle cx="40" cy="96" r="22" fill="#FFFFFF" stroke="${INK}" stroke-width="2.8"/>
+              <path d="M20 92 C21 78 30 74 40 74 C50 74 59 78 60 92 Q50 86 40 91 Q30 86 20 92 Z" fill="#7CC6FE" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+              <ellipse cx="29" cy="100" rx="4" ry="2.5" fill="#FFB3C6"/>
+              <ellipse cx="51" cy="100" rx="4" ry="2.5" fill="#FFB3C6"/>
+              <circle cx="33" cy="96" r="2.7" fill="${INK}"/>
+              <circle cx="47" cy="96" r="2.7" fill="${INK}"/>
+              <path d="M35 102 Q40 107 45 102" stroke="${INK}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+              <!-- Right: Mini Usagi -->
+              <path d="M128 78 C126 52 129 44 134 45 C139 46 138 60 136 76" fill="#FFF1A8" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M152 78 C154 52 151 44 146 45 C141 46 142 60 144 76" fill="#FFF1A8" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="140" cy="96" r="22" fill="#FFF1A8" stroke="${INK}" stroke-width="2.8"/>
+              <ellipse cx="129" cy="100" rx="4" ry="2.5" fill="#FFB3C6"/>
+              <ellipse cx="151" cy="100" rx="4" ry="2.5" fill="#FFB3C6"/>
+              <circle cx="133" cy="96" r="2.7" fill="${INK}"/>
+              <circle cx="147" cy="96" r="2.7" fill="${INK}"/>
+              <path d="M135 101 Q140 109 145 101 Z" fill="#FF85A1" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>
+
+              <!-- Center: Mini Chiikawa -->
+              <circle cx="72" cy="65" r="8" fill="#FFFFFF" stroke="${INK}" stroke-width="2.8"/>
+              <circle cx="108" cy="65" r="8" fill="#FFFFFF" stroke="${INK}" stroke-width="2.8"/>
+              <path d="M62 96 C62 62 118 62 118 96 C118 118 106 126 90 126 C74 126 62 118 62 96 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
+              <ellipse cx="75" cy="101" rx="5.5" ry="3.2" fill="#FFB3C6" opacity="0.88"/>
+              <ellipse cx="105" cy="101" rx="5.5" ry="3.2" fill="#FFB3C6" opacity="0.88"/>
+              <circle cx="81" cy="94" r="3.6" fill="${INK}"/>
+              <circle cx="82.2" cy="92.8" r="1.3" fill="#FFFFFF"/>
+              <circle cx="99" cy="94" r="3.6" fill="${INK}"/>
+              <circle cx="100.2" cy="92.8" r="1.3" fill="#FFFFFF"/>
+              <path d="M84 101 Q87 106 90 102 Q93 106 96 101" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            </svg>
+          `;
+        }
+
+        // Default base: 小吉伊 (entry, neutral, no1, no3, rest, victory)
         const bgCircle = mood === "victory"
-          ? `<circle cx="90" cy="78" r="60" fill="#FFE8B6"/>
-             <path d="M36 42l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FF6B4A"/>
-             <path d="M144 36l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#2EB686"/>
-             <circle cx="148" cy="108" r="5" fill="#FFB830"/>
-             <circle cx="30" cy="102" r="4" fill="#FF8E6D"/>`
+          ? `<circle cx="90" cy="78" r="60" fill="#FFF2B8"/>
+             <path d="M28 42l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FF85A1"/>
+             <path d="M150 36l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#7CC6FE"/>
+             <circle cx="150" cy="108" r="5" fill="#62CFA0"/>
+             <circle cx="28" cy="102" r="4.5" fill="#C5A3FF"/>`
           : mood === "rest"
-          ? `<circle cx="90" cy="78" r="56" fill="#FFEAD2"/>`
-          : `<circle cx="90" cy="78" r="56" fill="#FFF0DB"/>`;
+          ? `<circle cx="90" cy="78" r="57" fill="#E8F4FF"/>`
+          : mood === "no3"
+          ? `<circle cx="90" cy="78" r="57" fill="#EAF5FF"/>`
+          : `<circle cx="90" cy="78" r="57" fill="#FFF0F5"/>`;
 
         let props = "";
-        let eyes = `<circle cx="76" cy="74" r="4.5" fill="#3A2A22"/><circle cx="104" cy="74" r="4.5" fill="#3A2A22"/>`;
-        let cheeks = `<ellipse cx="64" cy="83" rx="7" ry="4" fill="#FF9E88" opacity="0.72"/><ellipse cx="116" cy="83" rx="7" ry="4" fill="#FF9E88" opacity="0.72"/>`;
-        let mouth = `<path d="M83 84 Q90 91 97 84" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
-        let blanket = `<path d="M46 92 Q90 78 134 92 L138 122 Q90 132 42 122 Z" fill="#FFBE76" stroke="#E5984B" stroke-width="3"/>`;
+        let eyes = `
+          <circle cx="75" cy="79" r="5" fill="${INK}"/>
+          <circle cx="77" cy="77" r="1.7" fill="#FFFFFF"/>
+          <circle cx="105" cy="79" r="5" fill="${INK}"/>
+          <circle cx="107" cy="77" r="1.7" fill="#FFFFFF"/>
+        `;
+        let cheeks = `<ellipse cx="63" cy="87" rx="8" ry="4.6" fill="#FFB3C6" opacity="0.86"/><ellipse cx="117" cy="87" rx="8" ry="4.6" fill="#FFB3C6" opacity="0.86"/>`;
+        let mouth = `<path d="M82 88 Q86 93 90 89 Q94 93 98 88" stroke="${INK}" stroke-width="2.9" fill="none" stroke-linecap="round"/>`;
+        let bodyExtra = "";
         let extras = "";
 
         if (mood === "entry") {
-          // Glowing door behind + dumpling buddy peeking out
           props = `
-            <rect x="112" y="24" width="38" height="72" rx="8" fill="#FFB830" stroke="#D98A1A" stroke-width="3"/>
-            <rect x="117" y="29" width="28" height="62" rx="5" fill="#FFF6D1"/>
-            <circle cx="123" cy="60" r="3" fill="#D98A1A"/>
+            <rect x="118" y="26" width="36" height="68" rx="8" fill="#FFD86B" stroke="${INK}" stroke-width="3"/>
+            <rect x="123" y="31" width="26" height="58" rx="5" fill="#FFFBE0"/>
+            <circle cx="129" cy="60" r="2.8" fill="${INK}"/>
           `;
-          blanket = `<path d="M42 94 Q88 76 128 96 L130 124 Q86 132 38 122 Z" fill="#FF9F7A" stroke="#E07B56" stroke-width="3"/>`;
-          eyes = `
-            <circle cx="74" cy="73" r="4.8" fill="#3A2A22"/>
-            <circle cx="76" cy="71" r="1.5" fill="#FFFFFF"/>
-            <circle cx="101" cy="73" r="4.8" fill="#3A2A22"/>
-            <circle cx="103" cy="71" r="1.5" fill="#FFFFFF"/>
-          `;
-          mouth = `<path d="M83 83 Q88 89 94 83" stroke="#3A2A22" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+          bodyExtra = `<path d="M46 98 Q90 82 134 98 L136 122 Q90 132 44 122 Z" fill="#FFB3C6" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>`;
+          extras = `<path d="M36 38 l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFD86B"/>`;
         } else if (mood === "neutral") {
-          eyes = `
-            <circle cx="76" cy="73" r="5" fill="#3A2A22"/>
-            <circle cx="78" cy="71" r="1.6" fill="#FFFFFF"/>
-            <circle cx="104" cy="73" r="5" fill="#3A2A22"/>
-            <circle cx="106" cy="71" r="1.6" fill="#FFFFFF"/>
+          bodyExtra = `
+            <ellipse cx="48" cy="98" rx="8.5" ry="6" transform="rotate(-24 48 98)" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
+            <ellipse cx="132" cy="92" rx="8.5" ry="6" transform="rotate(28 132 92)" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
           `;
-          extras = `<path d="M128 46 Q135 42 138 49" stroke="#FFB830" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+          extras = `<text x="126" y="48" font-size="14" font-weight="900" fill="#826A62">ワ…?</text>`;
         } else if (mood === "no1") {
           eyes = `
-            <path d="M69 72 Q76 76 82 71" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-            <path d="M98 71 Q104 76 111 72" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <circle cx="75" cy="79" r="6.6" fill="${INK}"/>
+            <circle cx="73" cy="76.5" r="2.6" fill="#FFFFFF"/>
+            <circle cx="77.5" cy="82" r="1.4" fill="#A8E0FF"/>
+            <circle cx="105" cy="79" r="6.6" fill="${INK}"/>
+            <circle cx="103" cy="76.5" r="2.6" fill="#FFFFFF"/>
+            <circle cx="107.5" cy="82" r="1.4" fill="#A8E0FF"/>
           `;
-          mouth = `<ellipse cx="90" cy="85" rx="4.5" ry="5.5" fill="#3A2A22"/>`;
-          extras = `<path d="M124 44 L132 54" stroke="#5FA8D3" stroke-width="3" stroke-linecap="round"/><circle cx="133" cy="58" r="3" fill="#5FA8D3"/>`;
-        } else if (mood === "no2") {
-          eyes = `
-            <circle cx="76" cy="74" r="5.5" fill="#3A2A22"/>
-            <circle cx="74" cy="72" r="2" fill="#FFFFFF"/>
-            <circle cx="104" cy="74" r="5.5" fill="#3A2A22"/>
-            <circle cx="102" cy="72" r="2" fill="#FFFFFF"/>
+          mouth = `<path d="M84 91 Q90 86 96 91" stroke="${INK}" stroke-width="2.9" fill="none" stroke-linecap="round"/>`;
+          extras = `
+            <path d="M62 84 Q59 94 64 95 Q69 94 66 84 Z" fill="#7CC6FE"/>
+            <path d="M118 84 Q115 94 120 95 Q125 94 122 84 Z" fill="#7CC6FE"/>
+            <path d="M38 66 Q33 78 38 90 M142 66 Q147 78 142 90" stroke="#826A62" stroke-width="2.2" fill="none" stroke-linecap="round"/>
           `;
-          mouth = `<path d="M82 88 Q90 82 98 88" stroke="#3A2A22" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-          extras = `<path d="M62 60 L72 64 M118 60 L108 64" stroke="#8C6D5B" stroke-width="2.8" stroke-linecap="round"/>`;
         } else if (mood === "no3") {
           eyes = `
-            <circle cx="76" cy="74" r="6" fill="#3A2A22"/>
-            <circle cx="78" cy="72" r="2.2" fill="#FFFFFF"/>
-            <circle cx="104" cy="74" r="6" fill="#3A2A22"/>
-            <circle cx="106" cy="72" r="2.2" fill="#FFFFFF"/>
+            <path d="M67 76 L79 81 L67 84" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M113 76 L101 81 L113 84" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
           `;
-          mouth = `<path d="M82 87 Q86 83 90 87 Q94 83 98 87" stroke="#3A2A22" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-          extras = `<path d="M124 50 Q128 38 132 50 Q132 56 128 56 Q124 56 124 50 Z" fill="#63B3ED"/>`;
-        } else if (mood === "no4") {
-          eyes = `
-            <path d="M70 72 L81 76 L70 79" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M110 72 L99 76 L110 79" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          mouth = `<ellipse cx="90" cy="94" rx="8" ry="6.5" fill="#FF85A1" stroke="${INK}" stroke-width="2.6"/>`;
+          extras = `
+            <path d="M66 86 C60 98 62 114 66 122 L73 122 C71 112 72 98 73 86 Z" fill="#7CC6FE" opacity="0.88"/>
+            <path d="M114 86 C120 98 118 114 114 122 L107 122 C109 112 108 98 107 86 Z" fill="#7CC6FE" opacity="0.88"/>
           `;
-          mouth = `<path d="M82 87 Q90 81 98 87" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
-          blanket = `<path d="M46 96 Q90 84 134 96 L138 122 Q90 132 42 122 Z" fill="#FFD166" stroke="#E0A422" stroke-width="3"/>`;
-          extras = `<path d="M46 50 L54 44 M44 60 L53 58 M134 50 L126 44" stroke="#FF6B4A" stroke-width="3" stroke-linecap="round"/>`;
-        } else if (mood === "no5") {
-          eyes = `
-            <circle cx="76" cy="73" r="4.8" fill="#3A2A22"/>
-            <circle cx="78" cy="71" r="1.8" fill="#FFFFFF"/>
-            <circle cx="104" cy="73" r="4.8" fill="#3A2A22"/>
-            <circle cx="106" cy="71" r="1.8" fill="#FFFFFF"/>
-          `;
-          mouth = `<path d="M82 84 Q90 92 98 84" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
-          blanket = `<path d="M48 100 Q90 88 132 100 L134 122 Q90 130 46 122 Z" fill="#7CE0B8" stroke="#2EB686" stroke-width="3"/>`;
-          extras = `<text x="122" y="54" font-size="22" font-weight="900" fill="#FF6B4A">✨</text><text x="42" y="58" font-size="18" font-weight="900" fill="#FFB830">!</text>`;
         } else if (mood === "rest") {
           eyes = `
-            <path d="M70 75 Q76 70 82 75" stroke="#3A2A22" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M98 75 Q104 70 110 75" stroke="#3A2A22" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M68 80 Q75 74 82 80" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M98 80 Q105 74 112 80" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
           `;
-          mouth = `<path d="M85 85 Q90 89 95 85" stroke="#3A2A22" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
-          blanket = `<path d="M46 92 Q90 79 134 92 L138 122 Q90 132 42 122 Z" fill="#B8D8D8" stroke="#7AA5A5" stroke-width="3"/>`;
+          mouth = `<path d="M84 90 Q87 94 90 90 Q93 94 96 90" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+          bodyExtra = `<path d="M46 96 Q90 82 134 96 L136 122 Q90 132 44 122 Z" fill="#CBE8FF" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>`;
           extras = `
-            <rect x="108" y="88" width="24" height="22" rx="6" fill="#FFFFFF" stroke="#8C6D5B" stroke-width="2.5"/>
-            <path d="M132 93 Q139 93 139 99 Q139 105 132 105" fill="none" stroke="#8C6D5B" stroke-width="2.5"/>
-            <path d="M114 82 Q112 76 116 72 M122 81 Q120 75 124 70" stroke="#A78A7A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <rect x="108" y="88" width="24" height="22" rx="6" fill="#FFFFFF" stroke="${INK}" stroke-width="2.6"/>
+            <path d="M132 93 Q139 93 139 99 Q139 105 132 105" fill="none" stroke="${INK}" stroke-width="2.6"/>
+            <path d="M115 82 Q112 76 116 71 M123 81 Q121 75 125 70" stroke="#826A62" stroke-width="2.2" fill="none" stroke-linecap="round"/>
           `;
         } else if (mood === "victory") {
           eyes = `
-            <path d="M69 75 Q76 66 83 75" stroke="#3A2A22" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-            <path d="M97 75 Q104 66 111 75" stroke="#3A2A22" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+            <path d="M68 80 Q75 70 82 80" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M98 80 Q105 70 112 80" stroke="${INK}" stroke-width="3.5" fill="none" stroke-linecap="round"/>
           `;
-          mouth = `<path d="M80 82 Q90 95 100 82 Z" fill="#FF6B4A" stroke="#3A2A22" stroke-width="2.6" stroke-linejoin="round"/>`;
-          blanket = `<path d="M44 102 L58 88 L122 88 L136 102 L130 124 Q90 132 50 124 Z" fill="#2EB686" stroke="#208F67" stroke-width="3"/>`;
+          mouth = `<path d="M80 86 Q90 100 100 86 Z" fill="#FF85A1" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>`;
+          bodyExtra = `
+            <ellipse cx="47" cy="92" rx="8.5" ry="6" transform="rotate(-35 47 92)" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
+            <ellipse cx="133" cy="92" rx="8.5" ry="6" transform="rotate(35 133 92)" fill="#FFFFFF" stroke="${INK}" stroke-width="3"/>
+            <path d="M64 114 Q90 104 116 114 L112 126 Q90 130 68 126 Z" fill="#62CFA0" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+          `;
           extras = `
-            <path d="M68 42 L76 26 L90 36 L104 26 L112 42 Z" fill="#FFB830" stroke="#D98A1A" stroke-width="2.6" stroke-linejoin="round"/>
-            <circle cx="90" cy="36" r="3" fill="#FF6B4A"/>
+            <path d="M68 48 L76 30 L90 42 L104 30 L112 48 Z" fill="#FFD86B" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+            <circle cx="90" cy="40" r="3.2" fill="#FF85A1"/>
           `;
         }
 
         return `
-          <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="出門吃飯小夥伴">
+          <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="吉伊卡哇風格小可愛">
             ${bgCircle}
             ${props}
-            <ellipse cx="90" cy="126" rx="48" ry="10" fill="rgba(176, 98, 45, 0.14)"/>
-            <path d="M46 82 C46 48 134 48 134 82 C134 114 114 124 90 124 C66 124 46 114 46 82 Z" fill="#FFFDF9" stroke="#3A2A22" stroke-width="3.4"/>
-            <path d="M66 56 Q72 47 78 55" fill="none" stroke="#3A2A22" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="90" cy="128" rx="46" ry="9" fill="rgba(74, 52, 44, 0.12)"/>
+            <!-- Round Ears -->
+            <circle cx="62" cy="54" r="12" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2"/>
+            <circle cx="118" cy="54" r="12" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2"/>
+            <!-- Soft Round Body -->
+            <path d="M49 85 C49 48 131 48 131 85 C131 116 112 126 90 126 C68 126 49 116 49 85 Z" fill="#FFFFFF" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+            <!-- Cover ear seams smoothly -->
+            <circle cx="62" cy="56" r="9.5" fill="#FFFFFF"/>
+            <circle cx="118" cy="56" r="9.5" fill="#FFFFFF"/>
             ${cheeks}
             ${eyes}
             ${mouth}
-            ${blanket}
+            ${bodyExtra}
             ${extras}
           </svg>
         `;
@@ -1863,25 +1975,25 @@
         const h = new Date().getHours();
         let text = "🌤️ 覓食時間到";
         if (h >= 5 && h < 11) {
-          text = "☀️ 早安！吃早餐嗎";
+          text = "☀️ 早安！除草前先吃早餐";
         } else if (h >= 11 && h < 14) {
-          text = "🍱 午餐充電時間";
+          text = "🍱 午餐討伐時間到";
         } else if (h >= 14 && h < 17) {
-          text = "🧁 下午散步放風";
+          text = "🧁 下午茶呀哈放風";
         } else if (h >= 17 && h < 21) {
-          text = "🌇 晚餐出動時刻";
+          text = "🌇 晚餐覓食大作戰";
         } else {
-          text = "🌙 宵夜小冒險";
+          text = "🌙 宵夜小可愛出動";
         }
         els.timeBadge.textContent = text;
       }
 
       function updateStatsDisplay() {
-        els.streakPill.textContent = `🏆 已出門 ${state.stats.total} 次`;
+        els.streakPill.textContent = `🎀 討伐出門 ${state.stats.total} 次`;
         if (state.stats.total > 0) {
-          els.entryNote.textContent = `你已經成功打敗宅力場 ${state.stats.total} 次囉 ✨`;
+          els.entryNote.textContent = `小可愛們已陪你成功討伐宅力場 ${state.stats.total} 次 ✨`;
         } else {
-          els.entryNote.textContent = "放心，不會強迫你社交 ✨";
+          els.entryNote.textContent = "放心，不會強迫你社交・呀哈 ✨";
         }
       }
 
@@ -1934,7 +2046,7 @@
         canvas.height = Math.floor(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        const colors = ["#FF6B4A", "#FFB830", "#2EB686", "#FF9A8B", "#63B3ED", "#FFE066"];
+        const colors = ["#FF85A1", "#7CC6FE", "#FFD86B", "#62CFA0", "#FFB3C6", "#C5A3FF"];
         const pieces = Array.from({ length: 64 }, () => ({
           x: w * (0.2 + Math.random() * 0.6),
           y: -16 - Math.random() * 140,
@@ -2014,7 +2126,7 @@
       function applyChoiceStage() {
         if (state.noCount === 0) {
           els.mascotChoice.innerHTML = renderMascot("neutral");
-          els.choiceBubble.textContent = "聽說有位大宅砲放話「說什麼我都不會出門啊」⋯⋯先按按看再說嘛 😏";
+          els.choiceBubble.textContent = "ワ⋯⋯聽說有位大宅砲放話「說什麼我都不會出門啊」⋯⋯先點點看嘛 🥺";
           els.yesSub.textContent = "大宅砲出征！";
           els.noMain.textContent = "否";
           els.noSub.textContent = "說什麼都不出門";
@@ -2227,17 +2339,17 @@
         updateStatsDisplay();
 
         const isStealth = state.selectedFood && state.selectedFood.cat === "stealth";
-        let title = "⚡ 假的吧？大宅砲竟然一秒答應出門！";
-        let summary = `太不可思議了！連一聲否都沒按，現在就往「${state.selectedFood.emoji} ${state.selectedFood.name}」出發吧！`;
+        let title = "✨ 呀哈！大宅砲居然一秒答應出門！";
+        let summary = `小可愛們直接歡呼！連一聲否都沒按，現在就往「${state.selectedFood.emoji} ${state.selectedFood.name}」出發吧！`;
         if (state.noCount >= 5) {
-          title = "🏆 奇蹟發生！七日大宅砲正式破戒！";
-          summary = `嘴上喊著「說什麼都不會出門」，結果被系統攻破 5 道防線～快用「${state.selectedFood.emoji} ${state.selectedFood.name}」犒賞自己，記得拍張照回傳認證！`;
+          title = "🌟 討伐成功！七日大宅砲正式破戒！";
+          summary = `嘴上喊著「說什麼都不會出門」，還是被吉伊、小八、烏薩奇聯手攻破啦～快用「${state.selectedFood.emoji} ${state.selectedFood.name}」獲得報酬，記得拍照回傳認證！`;
         } else if (isStealth) {
-          title = "⚡ 戰術補給發動！大宅砲 3 分鐘偷跑成功！";
-          summary = `任務「${state.selectedFood.emoji} ${state.selectedFood.name}」確認出發～買完立刻逃回溫暖的床，大宅砲尊嚴依然滿點！`;
+          title = "⚡ 呀哈！戰術補給偷跑大成功！";
+          summary = `任務「${state.selectedFood.emoji} ${state.selectedFood.name}」確認出發～買完立刻逃回溫暖的被窩，大宅砲尊嚴依然滿點！`;
         } else if (state.noCount >= 1) {
-          title = "🎉 耶！成功攻破大宅砲防線！";
-          summary = `掙扎了 ${state.noCount} 次還是踏出了第一步，現在去享用「${state.selectedFood.emoji} ${state.selectedFood.name}」剛剛好。`;
+          title = "🎀 耶！成功攻破大宅砲防線！";
+          summary = `掙扎了 ${state.noCount} 次還是被小可愛們說服啦，現在去享用「${state.selectedFood.emoji} ${state.selectedFood.name}」剛剛好。`;
         }
 
         els.mascotVictory.innerHTML = renderMascot("victory");
@@ -2261,13 +2373,13 @@
           : state.noCount > 0
           ? `嘴硬掙扎了 ${state.noCount} 次才投降`
           : "一秒破戒超乾脆";
-        const text = `🚨 大宅砲出門認證報告\n狀態：${resistanceNote}\n今日任務：${state.selectedFood.emoji} ${state.selectedFood.name}\n累積出門：${state.stats.total} 次（連續 ${state.stats.streak} 天）🏆\n（記得補一張街景或食物照給朋友驗貨📸）`;
+        const text = `🎀 吉伊卡哇討伐報告｜大宅砲出門認證\n狀態：${resistanceNote}\n今日報酬：${state.selectedFood.emoji} ${state.selectedFood.name}\n累積出門：${state.stats.total} 次（連續 ${state.stats.streak} 天）🌟\n呀哈！（記得補一張街景或食物照給朋友驗貨📸）`;
         SoundFX.tap();
 
         try {
           if (navigator.share) {
             await navigator.share({
-              title: "出門吃飯嗎｜今日勇者戰績",
+              title: "出門吃飯嗎｜吉伊卡哇討伐認證報告",
               text
             });
             showToast("分享成功！祝你吃得開心 🍽️");
