@@ -1408,25 +1408,129 @@
       animation: slotBump 0.32s ease;
     }
 
-    @keyframes weaponSwing {
-      0% { transform: translate(-18%, -18%) rotate(-45deg) scale(1.2); opacity: 1; }
-      55% { transform: translate(6%, 8%) rotate(18deg) scale(1.05); opacity: 1; }
-      100% { transform: translate(12%, 12%) rotate(28deg) scale(0.8); opacity: 0; }
+    @keyframes weaponSlam {
+      0% { transform: translate(-50%, -85%) rotate(-58deg) scale(1.45); opacity: 1; }
+      45% { transform: translate(-42%, -42%) rotate(16deg) scale(1.18); opacity: 1; }
+      100% { transform: translate(-35%, -32%) rotate(28deg) scale(0.88); opacity: 0; }
     }
 
     .bonk-weapon-fx {
       position: absolute;
-      top: 12%;
-      right: 12%;
-      font-size: 28px;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      font-size: 50px;
       line-height: 1;
       pointer-events: none;
       opacity: 0;
       z-index: 4;
+      filter: drop-shadow(0 3px 0 rgba(74, 52, 44, 0.35));
     }
 
     .bonk-hole.hit .bonk-weapon-fx {
-      animation: weaponSwing 0.28s ease-out both;
+      animation: weaponSlam 0.26s ease-out both;
+    }
+
+    #hit-flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 48;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.78) 0%, rgba(255, 133, 161, 0.42) 100%);
+      opacity: 0;
+      transition: opacity 0.14s ease;
+    }
+
+    #hit-flash.flash {
+      opacity: 1;
+      transition: none;
+    }
+
+    .bonk-stat-val.hot {
+      color: #D94B2B;
+      transform: scale(1.12);
+      transition: transform 0.14s ease, color 0.14s ease;
+    }
+
+    .bonk-stat-val.blazing {
+      color: #B4234F;
+      animation: slotBump 0.28s ease infinite alternate;
+    }
+
+    .bonk-hole.is-fast {
+      border-color: #FFB830;
+      background: linear-gradient(180deg, #FFFCE6 0%, #FFEFA8 62%, #FFD86B 100%);
+      box-shadow: 0 3px 0 rgba(217, 138, 26, 0.45), 0 0 10px rgba(255, 184, 48, 0.45);
+    }
+
+    .bonk-tag.fast {
+      background: #FFF7D6;
+      color: #9A5B00;
+      border-color: #FFB830;
+    }
+
+    .btn-ult {
+      position: relative;
+      width: 100%;
+      min-height: 44px;
+      border-radius: 16px;
+      border: 2.5px solid var(--ink);
+      background: #F4ECEF;
+      overflow: hidden;
+      cursor: not-allowed;
+      margin-bottom: 9px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 3px 0 rgba(74, 52, 44, 0.14);
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-ult .ult-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 0%;
+      background: linear-gradient(90deg, #FFB830, #FF85A1);
+      transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+
+    .btn-ult .ult-label {
+      position: relative;
+      z-index: 1;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .btn-ult.ready {
+      cursor: pointer;
+      box-shadow: 0 0 0 3px rgba(255, 216, 107, 0.65), 0 4px 14px rgba(255, 107, 74, 0.42);
+      animation: yesPulse 1.05s ease-in-out infinite;
+    }
+
+    .btn-ult.ready .ult-label {
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(74, 52, 44, 0.65);
+    }
+
+    .btn-ult.ready:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes teamRocketLaunch {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      20% { transform: translate(-10px, 8px) rotate(-18deg) scale(1.12); opacity: 1; }
+      100% { transform: translate(185px, -220px) rotate(720deg) scale(0.08); opacity: 0; }
+    }
+
+    .boss-art.launched {
+      animation: teamRocketLaunch 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .bonk-hp {
@@ -1579,16 +1683,18 @@
 
     .boss-fx {
       position: absolute;
-      top: 10px;
-      right: 16px;
-      font-size: 40px;
+      top: 44%;
+      left: 52%;
+      transform-origin: center center;
+      font-size: 64px;
       line-height: 1;
       opacity: 0;
       pointer-events: none;
+      filter: drop-shadow(0 4px 0 rgba(74, 52, 44, 0.35));
     }
 
     .bonk-boss-btn.hit .boss-fx {
-      animation: weaponSwing 0.22s ease-out both;
+      animation: weaponSlam 0.22s ease-out both;
     }
 
     .boss-quote {
@@ -1606,6 +1712,7 @@
 </head>
 <body>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <div id="hit-flash" aria-hidden="true"></div>
 
   <main class="app-shell">
     <header class="top-bar">
@@ -1627,7 +1734,7 @@
           <span>開始討伐 →</span>
         </button>
         <button type="button" class="btn btn-bonk-entry btn-full btn-row-text" id="btn-open-bonk">
-          <span>🔨 舒壓小遊戲：討伐紅旗渣男怪</span>
+          <span>🔨 30秒超刺激舒壓：狂扁紅旗渣男怪！</span>
         </button>
         <p class="footer-note" id="entry-note">放心，不會強迫你社交・呀哈 ✨</p>
       </div>
@@ -1830,16 +1937,21 @@
 
         <div class="bonk-fever-badge" id="bonk-fever-badge">🔥 呀哈暴走 FEVER ×2！全場無誤擊狂敲！</div>
 
+        <button type="button" class="btn-ult" id="btn-bonk-ult" disabled>
+          <span class="ult-fill" id="bonk-ult-fill"></span>
+          <span class="ult-label" id="bonk-ult-label">🔥 怒氣集氣中 0%（滿格釋放核彈清場！）</span>
+        </button>
+
         <div class="bonk-shout" id="bonk-shout">選一把順手的神器！記住別誤擊小吉伊 🥺</div>
 
         <div class="bonk-grid" id="bonk-grid" role="group" aria-label="討伐紅旗渣男怪遊戲盤"></div>
 
         <div class="bonk-boss-stage" id="bonk-boss-stage">
-          <div class="boss-banner" id="bonk-boss-banner">🚨 最終 6 秒！終極大渣男總司令現身！狂點連打 KO 他！</div>
+          <div class="boss-banner" id="bonk-boss-banner">🚨 最終 7 秒！終極歐巴總司令現身！雙手狂點 20 下踢飛他！</div>
           <div class="boss-hp-wrap">
             <div class="boss-hp-meta">
               <span>👑 終極大渣男 HP</span>
-              <span id="bonk-boss-hp-label">HP 15 / 15</span>
+              <span id="bonk-boss-hp-label">HP 20 / 20</span>
             </div>
             <div class="boss-hp-track">
               <div class="boss-hp-fill" id="bonk-boss-hp-fill"></div>
@@ -1910,6 +2022,11 @@
         { tag: "同時釣五條魚", roast: "⚡ 暴擊 KO +5！海王歐巴濾鏡徹底粉碎！" },
         { tag: "已讀三天說睡著", roast: "⚡ 暴擊 KO +5！睡 72 小時是冬眠嗎？敲醒！" },
         { tag: "消失一週說手機壞", roast: "⚡ 暴擊 KO +5！手機壞了但限動照樣發？抓包！" }
+      ];
+
+      const BONK_FAST_EXCUSES = [
+        { tag: "訊號不好先掛", roast: "⚡ 神速攔截 +3！裝斷線也逃不過本宮的手掌心！" },
+        { tag: "電量只剩1%", roast: "⚡ 神速攔截 +3！只剩 1% 卻還能按別人限動愛心？" }
       ];
 
       const BONK_ALLY_MSG = {
@@ -2230,9 +2347,12 @@
         bonkBest: 0,
         bonkWeapon: "hammer",
         bonkFever: false,
+        bonkRage: 0,
+        bonkUltReady: false,
+        bonkBeatStep: 0,
         bonkBossPhase: false,
-        bonkBossHp: 15,
-        bonkBossMaxHp: 15,
+        bonkBossHp: 20,
+        bonkBossMaxHp: 20,
         bonkBossKo: false,
         bonkHoles: Array.from({ length: 9 }, () => ({ active: false, hit: false, type: "jerk", hp: 1, maxHp: 1, data: null }))
       };
@@ -2244,9 +2364,15 @@
       let bonkFeverTimeout = null;
       let bonkShakeTimeout = null;
       let bonkFinishTimeout = null;
+      let bonkBeatInterval = null;
+      let bonkFlashTimeout = null;
       const bonkHoleTimers = Array(9).fill(null);
       let toastTimeout = null;
       let confettiRaf = null;
+      let fxParticles = [];
+      let fxRings = [];
+      let fxTexts = [];
+      let noiseBuffer = null;
       let audioCtx = null;
       let muted = false;
 
@@ -2257,6 +2383,7 @@
         btnSound: document.getElementById("btn-sound"),
         toast: document.getElementById("toast"),
         confettiCanvas: document.getElementById("confetti-canvas"),
+        hitFlash: document.getElementById("hit-flash"),
 
         screenEntry: document.getElementById("screen-entry"),
         screenChoice: document.getElementById("screen-choice"),
@@ -2328,6 +2455,9 @@
         bonkSkyPct: document.getElementById("bonk-sky-pct"),
         bonkSkyFill: document.getElementById("bonk-sky-fill"),
         bonkFeverBadge: document.getElementById("bonk-fever-badge"),
+        btnBonkUlt: document.getElementById("btn-bonk-ult"),
+        bonkUltFill: document.getElementById("bonk-ult-fill"),
+        bonkUltLabel: document.getElementById("bonk-ult-label"),
         bonkShout: document.getElementById("bonk-shout"),
         bonkGrid: document.getElementById("bonk-grid"),
         bonkBossStage: document.getElementById("bonk-boss-stage"),
@@ -2464,24 +2594,92 @@
           this.tone(880, 0.14, "triangle", 0.1, 0.1);
           this.vibrate([20, 20, 30]);
         },
+        getNoiseBuffer(ctx) {
+          if (noiseBuffer) return noiseBuffer;
+          try {
+            const sr = ctx.sampleRate || 44100;
+            const len = Math.floor(sr * 0.12);
+            const buf = ctx.createBuffer(1, len, sr);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < len; i++) {
+              data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+            }
+            noiseBuffer = buf;
+            return buf;
+          } catch (_) {
+            return null;
+          }
+        },
+        noiseBurst(freq = 1400, dur = 0.08, vol = 0.14) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const buf = this.getNoiseBuffer(ctx);
+            if (!buf) return;
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const filter = ctx.createBiquadFilter();
+            filter.type = "bandpass";
+            filter.frequency.setValueAtTime(freq, ctx.currentTime);
+            filter.Q.setValueAtTime(1.4, ctx.currentTime);
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(vol, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+            src.connect(filter);
+            filter.connect(gain);
+            gain.connect(ctx.destination);
+            src.start(ctx.currentTime);
+            src.stop(ctx.currentTime + dur + 0.02);
+          } catch (_) {}
+        },
         hitWeapon(weaponId, combo = 1) {
-          const boost = Math.min(200, Math.max(0, combo - 1) * 14);
+          const boost = Math.min(240, Math.max(0, combo - 1) * 16);
           if (weaponId === "slipper") {
-            this.tone(640 + boost * 0.6, 0.045, "triangle", 0.1, 0, 260);
-            this.tone(920 + boost * 0.5, 0.035, "sawtooth", 0.04, 0.01, 480);
-            this.vibrate(14);
+            // Crisp white-noise SLAP crack + punchy mid thwack
+            this.noiseBurst(1400 + boost * 0.8, 0.075, 0.18);
+            this.tone(480 + boost * 0.4, 0.05, "triangle", 0.11, 0, 170);
+            this.vibrate(16);
           } else if (weaponId === "pan") {
-            this.tone(820 + boost * 0.4, 0.16, "square", 0.06, 0, 560);
-            this.tone(1180 + boost * 0.5, 0.19, "triangle", 0.08, 0.01, 920);
+            // Metallic cartoon DONGGG! (inharmonic ring)
+            this.tone(620 + boost * 0.25, 0.24, "square", 0.05, 0, 595);
+            this.tone(945 + boost * 0.3, 0.28, "triangle", 0.09, 0.005, 910);
+            this.tone(1420 + boost * 0.4, 0.22, "sine", 0.07, 0.01, 1380);
+            this.noiseBurst(2400, 0.04, 0.07);
             this.vibrate([18, 12, 16]);
           } else if (weaponId === "wand") {
-            this.tone(580 + boost, 0.06, "triangle", 0.09, 0, 760 + boost);
-            this.tone(860 + boost, 0.08, "sine", 0.08, 0.045, 1120 + boost);
-            this.vibrate([12, 16, 12]);
+            this.tone(620 + boost, 0.06, "triangle", 0.1, 0, 860 + boost);
+            this.tone(980 + boost, 0.085, "sine", 0.09, 0.04, 1260 + boost);
+            this.vibrate([12, 14, 12]);
           } else {
-            this.tone(240 + boost * 0.35, 0.09, "square", 0.075, 0, 105);
-            this.tone(520 + boost * 0.5, 0.06, "triangle", 0.065, 0.02, 700 + boost * 0.4);
-            this.vibrate(18);
+            // Heavy bass thump + comic spring boing
+            this.tone(190 + boost * 0.25, 0.11, "triangle", 0.14, 0, 68);
+            this.tone(420 + boost * 0.5, 0.09, "sine", 0.075, 0.025, 760 + boost * 0.4);
+            this.noiseBurst(600, 0.05, 0.08);
+            this.vibrate(20);
+          }
+        },
+        ult() {
+          this.noiseBurst(900, 0.12, 0.18);
+          this.tone(180, 0.28, "sawtooth", 0.09, 0, 55);
+          this.tone(523, 0.14, "triangle", 0.11, 0.05);
+          this.tone(784, 0.16, "triangle", 0.11, 0.11);
+          this.tone(1046, 0.26, "triangle", 0.12, 0.17);
+          this.vibrate([40, 25, 50]);
+        },
+        launchKo() {
+          // Team-Rocket rising whistle + sparkling ding + victory chord
+          this.tone(380, 0.42, "sine", 0.11, 0, 1900);
+          this.tone(2093, 0.26, "triangle", 0.1, 0.42, 2093);
+          this.tone(523, 0.16, "triangle", 0.1, 0.48);
+          this.tone(659, 0.18, "triangle", 0.1, 0.55);
+          this.tone(1046, 0.34, "triangle", 0.11, 0.62);
+          this.vibrate([35, 25, 35, 25, 100]);
+        },
+        beatTick(step, intense = false) {
+          if (step % 2 === 0) {
+            this.tone(intense ? 128 : 108, 0.06, "sine", intense ? 0.055 : 0.038, 0, 48);
+          } else if (intense) {
+            this.noiseBurst(3600, 0.025, 0.025);
           }
         },
         oops() {
@@ -2609,6 +2807,9 @@
           cancelAnimationFrame(confettiRaf);
           confettiRaf = null;
         }
+        fxParticles = [];
+        fxRings = [];
+        fxTexts = [];
         const canvas = els.confettiCanvas;
         const ctx = canvas.getContext && canvas.getContext("2d");
         if (ctx) {
@@ -2616,64 +2817,230 @@
         }
       }
 
-      function launchConfetti() {
-        stopConfetti();
+      function setupFxCanvas() {
         const canvas = els.confettiCanvas;
         const ctx = canvas.getContext && canvas.getContext("2d");
-        if (!ctx) return;
-
+        if (!ctx) return null;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
+        const w = window.innerWidth || 390;
+        const h = window.innerHeight || 844;
+        const targetW = Math.floor(w * dpr);
+        const targetH = Math.floor(h * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
 
-        const colors = ["#FF85A1", "#7CC6FE", "#FFD86B", "#62CFA0", "#FFB3C6", "#C5A3FF"];
-        const pieces = Array.from({ length: 64 }, () => ({
-          x: w * (0.2 + Math.random() * 0.6),
-          y: -16 - Math.random() * 140,
-          vx: (Math.random() - 0.5) * 6.5,
-          vy: 2.5 + Math.random() * 4.5,
-          size: 6 + Math.random() * 6,
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.25,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          shape: Math.random() > 0.4 ? "rect" : "circle"
-        }));
-
-        function tick() {
+      function ensureFxLoop() {
+        if (confettiRaf) return;
+        const loop = () => {
+          const env = setupFxCanvas();
+          if (!env) {
+            confettiRaf = null;
+            return;
+          }
+          const { ctx, w, h } = env;
           ctx.clearRect(0, 0, w, h);
-          let alive = 0;
-          for (const p of pieces) {
+
+          // Shockwave rings
+          fxRings = fxRings.filter((r) => {
+            r.r += r.vr;
+            r.alpha -= r.decay;
+            if (r.alpha <= 0) return false;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, r.alpha);
+            ctx.strokeStyle = r.color;
+            ctx.lineWidth = r.lineW;
+            ctx.beginPath();
+            ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+            return true;
+          });
+
+          // Particles (confetti + impact shards + stars)
+          fxParticles = fxParticles.filter((p) => {
             p.x += p.vx;
             p.y += p.vy;
-            p.vy += 0.08;
-            p.vx *= 0.992;
+            p.vy += p.g;
+            p.vx *= p.drag;
             p.rot += p.vrot;
-            if (p.y < h + 30) {
-              alive++;
-              ctx.save();
-              ctx.translate(p.x, p.y);
-              ctx.rotate(p.rot);
-              ctx.fillStyle = p.color;
-              if (p.shape === "rect") {
-                ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
-              } else {
-                ctx.beginPath();
-                ctx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
-                ctx.fill();
+            if (p.decay > 0) p.alpha -= p.decay;
+            if (p.alpha <= 0 || p.y > h + 40 || p.x < -50 || p.x > w + 50) return false;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            if (p.shape === "rect") {
+              ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+            } else if (p.shape === "tri") {
+              ctx.beginPath();
+              ctx.moveTo(-p.size * 0.6, -p.size * 0.45);
+              ctx.lineTo(p.size * 0.75, 0);
+              ctx.lineTo(-p.size * 0.6, p.size * 0.45);
+              ctx.closePath();
+              ctx.fill();
+            } else if (p.shape === "star") {
+              ctx.beginPath();
+              for (let s = 0; s < 4; s++) {
+                const a = (s * Math.PI) / 2;
+                ctx.lineTo(Math.cos(a) * p.size, Math.sin(a) * p.size);
+                ctx.lineTo(Math.cos(a + Math.PI / 4) * (p.size * 0.34), Math.sin(a + Math.PI / 4) * (p.size * 0.34));
               }
-              ctx.restore();
+              ctx.closePath();
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
+              ctx.fill();
             }
-          }
-          if (alive > 0) {
-            confettiRaf = requestAnimationFrame(tick);
+            ctx.restore();
+            return true;
+          });
+
+          // Comic floating impact words
+          fxTexts = fxTexts.filter((t) => {
+            t.y += t.vy;
+            t.vy *= 0.92;
+            t.alpha -= t.decay;
+            t.scale = Math.min(1.18, t.scale + 0.06);
+            if (t.alpha <= 0) return false;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, t.alpha);
+            ctx.translate(t.x, t.y);
+            ctx.scale(t.scale, t.scale);
+            ctx.font = `900 ${t.size}px "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.lineWidth = 5;
+            ctx.strokeStyle = "#4A342C";
+            ctx.strokeText(t.word, 0, 0);
+            ctx.fillStyle = t.color;
+            ctx.fillText(t.word, 0, 0);
+            ctx.restore();
+            return true;
+          });
+
+          if (fxParticles.length > 0 || fxRings.length > 0 || fxTexts.length > 0) {
+            confettiRaf = requestAnimationFrame(loop);
           } else {
-            stopConfetti();
+            confettiRaf = null;
+          }
+        };
+        confettiRaf = requestAnimationFrame(loop);
+      }
+
+      function getElementCenter(el, evt = null) {
+        if (evt && typeof evt.clientX === "number" && typeof evt.clientY === "number" && (evt.clientX > 0 || evt.clientY > 0)) {
+          return { x: evt.clientX, y: evt.clientY };
+        }
+        if (el && typeof el.getBoundingClientRect === "function") {
+          const rect = el.getBoundingClientRect();
+          if (rect && rect.width > 0) {
+            return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
           }
         }
-        confettiRaf = requestAnimationFrame(tick);
+        return { x: (window.innerWidth || 390) / 2, y: (window.innerHeight || 844) * 0.45 };
+      }
+
+      function spawnHitBurst(x, y, opts = {}) {
+        const word = opts.word || "啪！";
+        const color = opts.color || "#FF85A1";
+        const big = Boolean(opts.big);
+        const shards = opts.shards || 14;
+        const palette = big
+          ? ["#FFD86B", "#FF4D6D", "#FF85A1", "#FFFFFF", "#62CFA0"]
+          : [color, "#FFD86B", "#FF4D6D", "#2B2430", "#FFFFFF"];
+
+        // Shockwave ring
+        fxRings.push({
+          x,
+          y,
+          r: big ? 14 : 8,
+          vr: big ? 9.5 : 5.4,
+          alpha: 0.92,
+          decay: big ? 0.055 : 0.075,
+          lineW: big ? 6 : 4,
+          color: big ? "#FFD86B" : color
+        });
+
+        // Cap total live particles so dual-thumb rapid taps stay silky smooth
+        if (fxParticles.length > 140) {
+          fxParticles.splice(0, fxParticles.length - 110);
+        }
+        const shapes = ["tri", "star", "rect", "circle"];
+        for (let i = 0; i < shards; i++) {
+          const ang = (Math.PI * 2 * i) / shards + (Math.random() - 0.5) * 0.45;
+          const spd = (big ? 5.2 : 3.2) + Math.random() * (big ? 7.5 : 4.8);
+          fxParticles.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - (big ? 2.5 : 1.5),
+            g: 0.24,
+            drag: 0.96,
+            size: (big ? 8 : 5.5) + Math.random() * (big ? 7 : 4.5),
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.35,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            shape: shapes[i % shapes.length],
+            alpha: 1,
+            decay: 0.025 + Math.random() * 0.015
+          });
+        }
+
+        // Bold comic word pop
+        if (fxTexts.length > 10) fxTexts.shift();
+        fxTexts.push({
+          x: x + (Math.random() - 0.5) * 14,
+          y: y - 10,
+          vy: big ? -3.4 : -2.6,
+          word,
+          size: big ? 28 : 21,
+          color: big ? "#FFD86B" : "#FFFFFF",
+          scale: 0.72,
+          alpha: 1,
+          decay: big ? 0.028 : 0.042
+        });
+
+        ensureFxLoop();
+      }
+
+      function triggerScreenFlash() {
+        if (!els.hitFlash) return;
+        els.hitFlash.classList.add("flash");
+        if (bonkFlashTimeout) clearTimeout(bonkFlashTimeout);
+        bonkFlashTimeout = setTimeout(() => {
+          els.hitFlash.classList.remove("flash");
+          bonkFlashTimeout = null;
+        }, 90);
+      }
+
+      function launchConfetti() {
+        const w = window.innerWidth || 390;
+        const colors = ["#FF85A1", "#7CC6FE", "#FFD86B", "#62CFA0", "#FFB3C6", "#C5A3FF"];
+        for (let i = 0; i < 60; i++) {
+          fxParticles.push({
+            x: w * (0.16 + Math.random() * 0.68),
+            y: -16 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 6.5,
+            vy: 2.5 + Math.random() * 4.5,
+            g: 0.08,
+            drag: 0.992,
+            size: 6 + Math.random() * 6,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.25,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            shape: Math.random() > 0.4 ? "rect" : "circle",
+            alpha: 1,
+            decay: 0
+          });
+        }
+        ensureFxLoop();
       }
 
       function showScreen(targetEl) {
@@ -3166,88 +3533,135 @@
         }
 
         const isBoss = type === "boss";
-        const bodyFill = isBoss ? "#C4B5DC" : "#B8C4D4";
-        const flagLeft = `<path d="M18 32v40" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M18 32l14 6-14 6z" fill="#FF4D6D" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
+        const isFast = type === "fast";
+        const bodyFill = isBoss ? "#C4B5DC" : isFast ? "#FFE49A" : "#B8C4D4";
+        const hairFill = isFast ? "#55506A" : "#3A313D";
+
+        const flagLeft = `<path d="M16 32v40" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M16 32l14 6-14 6z" fill="#FF4D6D" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`;
         const flagRight = isBoss
-          ? `<path d="M82 28v44" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M82 28l-14 6 14 6z" fill="#FF4D6D" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`
+          ? `<path d="M84 28v44" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/><path d="M84 28l-14 6 14 6z" fill="#FF4D6D" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/>`
           : "";
-        const crownOrRose = isBoss
-          ? `<path d="M36 30l6-10 8 7 8-7 6 10z" fill="#FFD86B" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`
+        const speedLines = isFast && !hit
+          ? `<path d="M6 48h10M8 58h8M84 48h10M84 58h8" stroke="#FFB830" stroke-width="2.8" stroke-linecap="round"/>`
+          : "";
+        const headphones = isFast
+          ? `<path d="M25 56 C24 30 76 30 75 56" fill="none" stroke="#FF4D6D" stroke-width="3.6" stroke-linecap="round"/>
+             <rect x="19" y="50" width="9" height="16" rx="4" fill="#FF4D6D" stroke="${INK}" stroke-width="2"/>
+             <rect x="72" y="50" width="9" height="16" rx="4" fill="#FF4D6D" stroke="${INK}" stroke-width="2"/>`
+          : "";
+        const crown = isBoss
+          ? `<path d="M36 28l6-10 8 7 8-7 6 10z" fill="#FFD86B" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`
           : "";
 
+        // Curtain middle-part hair (逗號中分頭)
+        const hair = hit
+          ? `<path d="M27 50 C25 28 50 26 50 40 C50 26 75 28 73 50 C67 42 57 38 50 46 C43 38 33 42 27 50 Z" fill="${hairFill}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+             <circle cx="34" cy="30" r="8" fill="#FF85A1" stroke="${INK}" stroke-width="2"/>
+             <path d="M30 28l8 4M38 28l-8 4" stroke="#FFD86B" stroke-width="1.8" stroke-linecap="round"/>`
+          : `<path d="M26 52 C24 27 50 25 50 44 C50 25 76 27 74 52 C68 41 59 38 50 46 C41 38 32 41 26 52 Z" fill="${hairFill}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`;
+
         const face = hit
-          ? `<text x="34" y="59" font-size="13" font-weight="900" fill="${INK}">@</text>
-             <text x="54" y="59" font-size="13" font-weight="900" fill="${INK}">@</text>
-             <ellipse cx="50" cy="70" rx="6" ry="4.5" fill="#FF85A1" stroke="${INK}" stroke-width="2"/>
-             <path d="M24 22l3 6 6 2-6 2-3 6-3-6-6-2 6-2z" fill="#FFD86B"/>`
-          : `<rect x="31" y="47" width="16" height="11" rx="3" fill="#2B2430" stroke="${INK}" stroke-width="2"/>
-             <rect x="53" y="47" width="16" height="11" rx="3" fill="#2B2430" stroke="${INK}" stroke-width="2"/>
-             <path d="M47 51h6" stroke="${INK}" stroke-width="2.4"/>
-             <path d="M35 50l5 0M57 50l5 0" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
-             <path d="M42 68q8 6 17-3" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+          ? `<ellipse cx="32" cy="65" rx="7" ry="5" fill="#FF85A1" opacity="0.88"/>
+             <ellipse cx="68" cy="65" rx="7" ry="5" fill="#FF85A1" opacity="0.88"/>
+             <path d="M28 48l16 8-3 8-14-7z" fill="#2B2430" stroke="${INK}" stroke-width="1.8" transform="rotate(-12 35 55)"/>
+             <text x="34" y="61" font-size="12" font-weight="900" fill="${INK}">@</text>
+             <text x="55" y="61" font-size="12" font-weight="900" fill="${INK}">@</text>
+             <ellipse cx="50" cy="73" rx="6.5" ry="5" fill="#FF4D6D" stroke="${INK}" stroke-width="2"/>
+             <path d="M74 22l3 5 5 2-5 2-3 5-3-5-5-2 5-2z" fill="#FFD86B"/>`
+          : `<rect x="31" y="51" width="16" height="10" rx="3" fill="#2B2430" stroke="${INK}" stroke-width="2"/>
+             <rect x="53" y="51" width="16" height="10" rx="3" fill="#2B2430" stroke="${INK}" stroke-width="2"/>
+             <path d="M47 55h6" stroke="${INK}" stroke-width="2.4"/>
+             <path d="M35 54l5 0M57 54l5 0" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" opacity="0.72"/>
+             <path d="M42 71q8 6 17-3" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
 
         return `
           <svg viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            ${speedLines}
             ${flagLeft}
             ${flagRight}
-            ${crownOrRose}
-            <path d="M25 68 C25 32 75 32 75 68 C75 84 64 86 50 86 C36 86 25 84 25 68 Z" fill="${bodyFill}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+            ${crown}
+            ${headphones}
+            <path d="M25 69 C25 32 75 32 75 69 C75 84 64 86 50 86 C36 86 25 84 25 69 Z" fill="${bodyFill}" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>
+            ${hair}
             ${face}
           </svg>
         `;
       }
 
-      function renderFinalBossSvg(hp, maxHp = 15) {
+      function renderFinalBossSvg(hp, maxHp = 20) {
         const INK = "#4A342C";
         const ratio = hp / maxHp;
         const isKo = hp <= 0;
-        const isPanic = !isKo && ratio <= 0.35;
+        const isCrying = !isKo && ratio <= 0.35;
         const isCracked = !isKo && ratio <= 0.7;
 
-        const flags = `
-          <path d="M18 22v68" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M18 22l22 9-22 9z" fill="#FF4D6D" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
-          <path d="M122 22v68" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M122 22l-22 9 22 9z" fill="#FF4D6D" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
-        `;
-        const crown = `<path d="M46 28l9-14 15 11 15-11 9 14z" fill="#FFD86B" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>`;
+        const flags = isCrying
+          ? `<path d="M18 36l6 24M14 48l14-6-10 10z" stroke="${INK}" stroke-width="2.8" fill="#FF4D6D" stroke-linecap="round" stroke-linejoin="round"/>
+             <path d="M122 36l-6 24M126 48l-14-6 10 10z" stroke="${INK}" stroke-width="2.8" fill="#FF4D6D" stroke-linecap="round" stroke-linejoin="round"/>`
+          : `<path d="M18 22v68" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+             <path d="M18 22l22 9-22 9z" fill="#FF4D6D" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>
+             <path d="M122 22v68" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+             <path d="M122 22l-22 9 22 9z" fill="#FF4D6D" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`;
+
+        const crown = `<path d="M46 25l9-13 15 10 15-10 9 13z" fill="#FFD86B" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>`;
+        const hair = `<path d="M33 56 C30 22 70 18 70 43 C70 18 110 22 107 56 C98 41 84 36 70 48 C56 36 42 41 33 56 Z" fill="#32283A" stroke="${INK}" stroke-width="2.8" stroke-linejoin="round"/>`;
+        const bowtie = `<path d="M58 95l12 6 12-6v12l-12-6-12 6z" fill="#FF4D6D" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`;
+        const rose = !isCrying && !isKo
+          ? `<circle cx="104" cy="84" r="7" fill="#FF4D6D" stroke="${INK}" stroke-width="2"/><path d="M104 91v12" stroke="#2EB686" stroke-width="2.6" stroke-linecap="round"/>`
+          : "";
+
         let face = "";
         let extras = "";
 
         if (isKo) {
           face = `
-            <text x="45" y="64" font-size="18" font-weight="900" fill="${INK}">×</text>
-            <text x="79" y="64" font-size="18" font-weight="900" fill="${INK}">×</text>
-            <ellipse cx="70" cy="80" rx="10" ry="7" fill="#FF85A1" stroke="${INK}" stroke-width="2.6"/>
+            <ellipse cx="44" cy="70" rx="10" ry="7" fill="#FF85A1"/>
+            <ellipse cx="96" cy="70" rx="10" ry="7" fill="#FF85A1"/>
+            <text x="45" y="64" font-size="20" font-weight="900" fill="${INK}">×</text>
+            <text x="79" y="64" font-size="20" font-weight="900" fill="${INK}">×</text>
+            <ellipse cx="70" cy="80" rx="11" ry="7.5" fill="#FF4D6D" stroke="${INK}" stroke-width="2.6"/>
           `;
           extras = `
-            <path d="M28 16l4 8 8 3-8 3-4 8-4-8-8-3 8-3z" fill="#FFD86B"/>
-            <path d="M112 12l4 8 8 3-8 3-4 8-4-8-8-3 8-3z" fill="#62CFA0"/>
-            <text x="50" y="102" font-size="14" font-weight="900" fill="#B4234F">K.O.!</text>
+            <circle cx="46" cy="24" r="10" fill="#FF85A1" stroke="${INK}" stroke-width="2.4"/>
+            <path d="M24 14l4 8 8 3-8 3-4 8-4-8-8-3 8-3z" fill="#FFD86B"/>
+            <path d="M114 12l4 8 8 3-8 3-4 8-4-8-8-3 8-3z" fill="#62CFA0"/>
+            <text x="44" y="106" font-size="16" font-weight="900" fill="#B4234F">K.O.!!</text>
           `;
-        } else if (isPanic) {
+        } else if (isCrying) {
           face = `
-            <circle cx="54" cy="59" r="7" fill="#FFFFFF" stroke="${INK}" stroke-width="2.6"/>
-            <circle cx="54" cy="60" r="3.2" fill="${INK}"/>
-            <circle cx="86" cy="59" r="7" fill="#FFFFFF" stroke="${INK}" stroke-width="2.6"/>
-            <circle cx="86" cy="60" r="3.2" fill="${INK}"/>
-            <ellipse cx="70" cy="80" rx="9" ry="8" fill="#FF85A1" stroke="${INK}" stroke-width="2.4"/>
+            <ellipse cx="43" cy="71" rx="11" ry="8" fill="#FF85A1" opacity="0.92"/>
+            <ellipse cx="97" cy="71" rx="11" ry="8" fill="#FF85A1" opacity="0.92"/>
+            <path d="M46 57h16M78 57h16M54 57v8M86 57v8" stroke="${INK}" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M48 63 C42 78 44 92 48 96 L56 96 C54 88 56 76 58 63 Z" fill="#7CC6FE" opacity="0.9"/>
+            <path d="M92 63 C98 78 96 92 92 96 L84 96 C86 88 84 76 82 63 Z" fill="#7CC6FE" opacity="0.9"/>
+            <ellipse cx="70" cy="80" rx="10" ry="9" fill="#FF4D6D" stroke="${INK}" stroke-width="2.6"/>
           `;
           extras = `
-            <path d="M40 50q-5 12 0 18M100 50q5 12 0 18" stroke="#7CC6FE" stroke-width="4" fill="none" stroke-linecap="round"/>
-            <path d="M98 36l8 8" stroke="#5FA8D3" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="94" cy="24" r="10" fill="#FF85A1" stroke="${INK}" stroke-width="2.4"/>
+            <rect x="44" y="34" width="22" height="9" rx="3" fill="#FFF7D6" stroke="${INK}" stroke-width="2" transform="rotate(-14 55 38)"/>
+            <path d="M49 38h12" stroke="#D9A76A" stroke-width="1.8" transform="rotate(-14 55 38)"/>
+          `;
+        } else if (isCracked) {
+          face = `
+            <ellipse cx="45" cy="70" rx="7" ry="5" fill="#FF85A1" opacity="0.65"/>
+            <rect x="40" y="51" width="24" height="16" rx="4" fill="#2B2430" stroke="${INK}" stroke-width="2.6" transform="rotate(-5 52 59)"/>
+            <rect x="76" y="51" width="24" height="16" rx="4" fill="#2B2430" stroke="${INK}" stroke-width="2.6" transform="rotate(6 88 59)"/>
+            <path d="M64 57h12" stroke="${INK}" stroke-width="3"/>
+            <path d="M48 53l4 6-3 6M88 54l-3 5 4 5" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            <path d="M58 81q12-7 24 0" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/>
+          `;
+          extras = `
+            <circle cx="92" cy="26" r="8" fill="#FF85A1" stroke="${INK}" stroke-width="2.2"/>
+            <rect x="44" y="34" width="20" height="8" rx="3" fill="#FFF7D6" stroke="${INK}" stroke-width="2" transform="rotate(-12 54 38)"/>
+            <path d="M108 38l8 8" stroke="#5FA8D3" stroke-width="3" stroke-linecap="round"/>
           `;
         } else {
-          const crack = isCracked
-            ? `<path d="M48 52l4 6-3 5M88 53l-3 5 4 4" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>`
-            : "";
           face = `
-            <rect x="40" y="49" width="24" height="16" rx="4" fill="#2B2430" stroke="${INK}" stroke-width="2.6"/>
-            <rect x="76" y="49" width="24" height="16" rx="4" fill="#2B2430" stroke="${INK}" stroke-width="2.6"/>
-            <path d="M64 55h12" stroke="${INK}" stroke-width="3"/>
-            <path d="M46 53h8M82 53h8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
-            ${crack}
-            <path d="M56 78q14 10 28-4" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <rect x="40" y="50" width="24" height="16" rx="4" fill="#2B2430" stroke="${INK}" stroke-width="2.6"/>
+            <rect x="76" y="50" width="24" height="16" rx="4" fill="#2B2430" stroke="${INK}" stroke-width="2.6"/>
+            <path d="M64 56h12" stroke="${INK}" stroke-width="3"/>
+            <path d="M46 54h8M82 54h8" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
+            <path d="M56 79q14 10 28-4" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
           `;
         }
 
@@ -3256,7 +3670,10 @@
             ${flags}
             ${crown}
             <path d="M32 78 C32 28 108 28 108 78 C108 100 92 104 70 104 C48 104 32 100 32 78 Z" fill="${isKo ? "#D9CEE8" : "#B8A6D9"}" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+            ${hair}
             ${face}
+            ${bowtie}
+            ${rose}
             ${extras}
           </svg>
         `;
@@ -3285,6 +3702,50 @@
         }, 200);
       }
 
+      function stopBonkBeat() {
+        if (bonkBeatInterval) {
+          clearInterval(bonkBeatInterval);
+          bonkBeatInterval = null;
+        }
+      }
+
+      function startBonkBeat(intense = false) {
+        stopBonkBeat();
+        if (!state.bonkRunning) return;
+        const ms = intense ? 343 : 414; // ~175 BPM intense, ~145 BPM normal
+        bonkBeatInterval = setInterval(() => {
+          if (!state.bonkRunning) {
+            stopBonkBeat();
+            return;
+          }
+          SoundFX.beatTick(state.bonkBeatStep++, intense);
+        }, ms);
+      }
+
+      function updateUltUI() {
+        const pct = Math.min(100, Math.max(0, Math.round(state.bonkRage)));
+        state.bonkUltReady = pct >= 100;
+        els.bonkUltFill.style.width = `${pct}%`;
+        els.btnBonkUlt.disabled = !state.bonkUltReady;
+        els.btnBonkUlt.classList.toggle("ready", state.bonkUltReady);
+        if (state.bonkUltReady) {
+          els.bonkUltLabel.textContent = "💥 怒氣滿表！點我釋放【三小隻核彈必殺技】！";
+        } else {
+          els.bonkUltLabel.textContent = `🔥 怒氣集氣中 ${pct}%（滿格釋放核彈清場！）`;
+        }
+      }
+
+      function addBonkRage(amount) {
+        if (!state.bonkRunning) return;
+        const wasReady = state.bonkRage >= 100;
+        state.bonkRage = Math.min(100, state.bonkRage + amount);
+        updateUltUI();
+        if (!wasReady && state.bonkRage >= 100) {
+          SoundFX.bonkBoss();
+          showToast("🔥 怒氣滿表！快按核彈必殺技清場！");
+        }
+      }
+
       function endBonkFever() {
         if (bonkFeverTimeout) {
           clearTimeout(bonkFeverTimeout);
@@ -3293,16 +3754,24 @@
         state.bonkFever = false;
         els.bonkFeverBadge.classList.remove("active");
         if (els.gameCard) els.gameCard.classList.remove("bonk-fever");
+        if (state.bonkRunning && !state.bonkBossPhase) {
+          startBonkBeat(false);
+        }
       }
 
-      function triggerBonkFever() {
-        if (state.bonkFever) return;
+      function triggerBonkFever(durationMs = 5000) {
+        if (state.bonkFever) {
+          if (bonkFeverTimeout) clearTimeout(bonkFeverTimeout);
+          bonkFeverTimeout = setTimeout(() => endBonkFever(), durationMs);
+          return;
+        }
         state.bonkFever = true;
         els.bonkFeverBadge.classList.add("active");
         if (els.gameCard) els.gameCard.classList.add("bonk-fever");
         els.bonkShout.textContent = "🔥 呀哈暴走 FEVER ×2 開啟！全場紅旗雙倍痛擊、小吉伊暫時退場！";
         triggerCardShake();
         SoundFX.bonkBoss();
+        startBonkBeat(true);
         // Clear any active allies during fever so player can safely rage-mash
         for (let i = 0; i < 9; i++) {
           if (state.bonkHoles[i].active && state.bonkHoles[i].type === "ally") {
@@ -3312,7 +3781,61 @@
         if (bonkFeverTimeout) clearTimeout(bonkFeverTimeout);
         bonkFeverTimeout = setTimeout(() => {
           endBonkFever();
-        }, 5000);
+        }, durationMs);
+      }
+
+      function triggerBonkUltimate() {
+        if (!state.bonkRunning || state.bonkRage < 100) return;
+        state.bonkRage = 0;
+        updateUltUI();
+        SoundFX.ult();
+        triggerScreenFlash();
+        triggerCardShake();
+
+        if (state.bonkBossPhase) {
+          if (state.bonkBossKo) return;
+          const pos = getElementCenter(els.bonkBossBtn);
+          spawnHitBurst(pos.x, pos.y, { word: "-6 必殺!!", color: "#FFD86B", big: true, shards: 28 });
+          state.bonkBossHp = Math.max(0, state.bonkBossHp - 6);
+          state.bonkScore += 12;
+          state.bonkCombo += 1;
+          if (state.bonkCombo > state.bonkMaxCombo) state.bonkMaxCombo = state.bonkCombo;
+          els.bonkBossFx.textContent = "💥";
+          els.bonkBossBtn.classList.remove("hit");
+          void els.bonkBossBtn.offsetWidth;
+          els.bonkBossBtn.classList.add("hit");
+          if (state.bonkBossHp === 0) {
+            completeFinalBossKo();
+            return;
+          }
+          els.bonkShout.textContent = `💥 三小隻核彈直擊總司令 -6 HP！+12 分！（還差 ${state.bonkBossHp} 下！）`;
+          updateFinalBossUI();
+          updateBonkHud();
+          return;
+        }
+
+        // Grid phase: obliterate every active jerk/fast/boss hole (never harm allies!)
+        let clearedPts = 8;
+        let clearedCount = 0;
+        for (let i = 0; i < 9; i++) {
+          const hole = state.bonkHoles[i];
+          if (hole.active && !hole.hit && hole.type !== "ally" && hole.type !== "sun") {
+            const btn = getBonkHoleEls(i);
+            const pos = getElementCenter(btn);
+            spawnHitBurst(pos.x, pos.y, { word: "BOOM!", color: "#FF4D6D", big: true, shards: 12 });
+            clearedPts += hole.type === "boss" ? 5 : hole.type === "fast" ? 3 : 1;
+            clearedCount++;
+            hideBonkHole(i);
+          }
+        }
+        const center = getElementCenter(els.bonkGrid);
+        spawnHitBurst(center.x, center.y, { word: "核彈清場!!", color: "#FFD86B", big: true, shards: 28 });
+        state.bonkScore += clearedPts;
+        state.bonkCombo += Math.max(1, clearedCount);
+        if (state.bonkCombo > state.bonkMaxCombo) state.bonkMaxCombo = state.bonkCombo;
+        els.bonkShout.textContent = `💥 三小隻核彈必殺清場！全場紅旗灰飛煙滅（+${clearedPts} 分）！`;
+        updateBonkHud();
+        triggerBonkFever(4000);
       }
 
       function getBonkHoleEls(idx) {
@@ -3344,7 +3867,7 @@
           btn.appendChild(pop);
           btn.appendChild(hp);
           btn.appendChild(fx);
-          btn.addEventListener("click", () => handleBonkHit(i));
+          btn.addEventListener("click", (evt) => handleBonkHit(i, evt));
           els.bonkGrid.appendChild(btn);
         }
       }
@@ -3362,7 +3885,7 @@
         hole.data = null;
         const btn = getBonkHoleEls(idx);
         if (btn) {
-          btn.classList.remove("hit", "hit-sun", "hit-boss", "is-ally", "hit-ally");
+          btn.classList.remove("hit", "hit-sun", "hit-boss", "is-ally", "hit-ally", "is-fast");
           const target = btn.children && btn.children[1];
           const hpEl = btn.children && btn.children[3];
           if (target) target.classList.remove("up");
@@ -3377,7 +3900,9 @@
         els.bonkTime.textContent = `${state.bonkTime}s`;
         els.bonkScore.textContent = String(state.bonkScore);
         els.bonkCombo.textContent = `x${state.bonkCombo}`;
-        const pct = Math.min(100, Math.round((state.bonkScore / 35) * 100));
+        els.bonkCombo.classList.toggle("hot", state.bonkCombo >= 6 && state.bonkCombo < 10);
+        els.bonkCombo.classList.toggle("blazing", state.bonkCombo >= 10);
+        const pct = Math.min(100, Math.round((state.bonkScore / 45) * 100));
         els.bonkSkyPct.textContent = `${pct}%`;
         els.bonkSkyFill.style.width = `${pct}%`;
         if (pct >= 100) {
@@ -3398,14 +3923,38 @@
         els.bonkBossHpLabel.textContent = `HP ${state.bonkBossHp} / ${state.bonkBossMaxHp}`;
         els.bonkBossArt.innerHTML = renderFinalBossSvg(state.bonkBossHp, state.bonkBossMaxHp);
         if (state.bonkBossHp <= 0) {
-          els.bonkBossQuote.textContent = "💥 KO！！終極大渣男已踢飛出德國外太空！！🚀";
-        } else if (state.bonkBossHp <= 5) {
+          els.bonkBossQuote.textContent = "💥 KO！！像火箭隊一樣飛出德國外太空啦！！🚀";
+        } else if (state.bonkBossHp <= 7) {
           els.bonkBossQuote.textContent = "歐巴錯了！我立刻刪掉所有魚塘求放過😭";
-        } else if (state.bonkBossHp <= 10) {
-          els.bonkBossQuote.textContent = "等等別打了！我再也不已讀不回了！💦";
+        } else if (state.bonkBossHp <= 14) {
+          els.bonkBossQuote.textContent = "等等別打了！墨鏡碎了！再也不已讀不回了！💦";
         } else {
           els.bonkBossQuote.textContent = "哼！就這點力氣？😏";
         }
+      }
+
+      function completeFinalBossKo() {
+        state.bonkBossKo = true;
+        state.bonkScore += 10;
+        const w = getBonkWeapon();
+        els.bonkShout.textContent = `💥 ${w.word} 終極大渣男 K.O.！火箭隊發射外太空 +10 分！🚀`;
+        updateFinalBossUI();
+        updateBonkHud();
+        els.bonkBossArt.classList.add("launched");
+        const pos = getElementCenter(els.bonkBossBtn);
+        spawnHitBurst(pos.x, pos.y, { word: "K.O.!!", color: "#FFD86B", big: true, shards: 32 });
+        triggerScreenFlash();
+        triggerCardShake();
+        SoundFX.launchKo();
+        launchConfetti();
+        stopBonkBeat();
+        if (bonkCountdownInterval) {
+          clearInterval(bonkCountdownInterval);
+          bonkCountdownInterval = null;
+        }
+        bonkFinishTimeout = setTimeout(() => {
+          finishBonkGame();
+        }, 720);
       }
 
       function stopBonkGame() {
@@ -3425,10 +3974,19 @@
           clearTimeout(bonkShakeTimeout);
           bonkShakeTimeout = null;
         }
+        if (bonkFlashTimeout) {
+          clearTimeout(bonkFlashTimeout);
+          bonkFlashTimeout = null;
+        }
+        stopBonkBeat();
         endBonkFever();
+        if (els.hitFlash) els.hitFlash.classList.remove("flash");
         if (els.gameCard) els.gameCard.classList.remove("bonk-shake");
+        if (els.bonkBossArt) els.bonkBossArt.classList.remove("launched");
         state.bonkRunning = false;
         state.bonkBossPhase = false;
+        state.bonkRage = 0;
+        updateUltUI();
         els.bonkBossStage.classList.remove("active");
         els.bonkGrid.style.display = "";
         for (let i = 0; i < 9; i++) {
@@ -3446,19 +4004,22 @@
           hideBonkHole(i);
         }
         state.bonkBossPhase = true;
-        state.bonkBossHp = 15;
-        state.bonkBossMaxHp = 15;
+        state.bonkBossHp = 20;
+        state.bonkBossMaxHp = 20;
         state.bonkBossKo = false;
+        els.bonkBossArt.classList.remove("launched");
         els.bonkGrid.style.display = "none";
         els.bonkBossStage.classList.add("active");
         els.bonkBossBtn.classList.remove("hit");
-        els.bonkShout.textContent = "🚨 終極大渣男總司令現身！狂點連打 15 下把他踢飛！";
+        els.bonkShout.textContent = "🚨 終極歐巴總司令現身！雙手狂點 20 下把他踢飛外太空！";
         updateFinalBossUI();
         triggerCardShake();
+        triggerScreenFlash();
         SoundFX.bonkBoss();
+        startBonkBeat(true);
       }
 
-      function handleFinalBossHit() {
+      function handleFinalBossHit(evt) {
         if (!state.bonkRunning || !state.bonkBossPhase || state.bonkBossKo) return;
         const w = getBonkWeapon();
         state.bonkBossHp = Math.max(0, state.bonkBossHp - 1);
@@ -3469,32 +4030,28 @@
           state.bonkMaxCombo = state.bonkCombo;
         }
 
+        const pos = getElementCenter(els.bonkBossBtn, evt);
+        spawnHitBurst(pos.x, pos.y, {
+          word: state.bonkBossHp === 0 ? "K.O.!!" : w.word,
+          color: state.bonkFever ? "#FFD86B" : "#FF85A1",
+          big: state.bonkBossHp % 5 === 0,
+          shards: 10
+        });
+
         els.bonkBossFx.textContent = w.emoji;
         els.bonkBossBtn.classList.remove("hit");
         void els.bonkBossBtn.offsetWidth;
         els.bonkBossBtn.classList.add("hit");
         triggerCardShake();
+        addBonkRage(7);
 
         if (state.bonkBossHp === 0) {
-          state.bonkBossKo = true;
-          state.bonkScore += 10;
-          els.bonkShout.textContent = `💥 ${w.word} 終極大渣男 K.O.！暴走獎勵 +10 分！🚀`;
-          updateFinalBossUI();
-          updateBonkHud();
-          SoundFX.ko();
-          launchConfetti();
-          if (bonkCountdownInterval) {
-            clearInterval(bonkCountdownInterval);
-            bonkCountdownInterval = null;
-          }
-          bonkFinishTimeout = setTimeout(() => {
-            finishBonkGame();
-          }, 650);
+          completeFinalBossKo();
           return;
         }
 
         SoundFX.hitWeapon(state.bonkWeapon, state.bonkCombo);
-        els.bonkShout.textContent = `${w.emoji} ${w.word} 連打爆擊 +${pts}！（還差 ${state.bonkBossHp} 下 KO！）`;
+        els.bonkShout.textContent = `${w.emoji} ${w.word} 連打爆擊 +${pts}！（還差 ${state.bonkBossHp} 下發射外太空！）`;
         updateFinalBossUI();
         updateBonkHud();
       }
@@ -3505,7 +4062,7 @@
 
         const isWave2 = state.bonkTime <= 20;
         const count = (forcedIndex === null || forcedIndex === undefined)
-          ? (isWave2 && Math.random() < 0.45 ? 2 : 1)
+          ? (isWave2 && Math.random() < 0.58 ? 2 : 1)
           : 1;
 
         for (let k = 0; k < count; k++) {
@@ -3522,9 +4079,10 @@
           let type = forcedType;
           if (!type) {
             const r = Math.random();
-            if (!state.bonkFever && isWave2 && r < 0.14) type = "ally";
-            else if (r < 0.26) type = "sun";
-            else if (r < 0.42) type = "boss";
+            if (!state.bonkFever && isWave2 && r < 0.13) type = "ally";
+            else if (r < 0.25) type = "sun";
+            else if (isWave2 && r < 0.41) type = "fast";
+            else if (r < 0.57) type = "boss";
             else type = "jerk";
           }
 
@@ -3532,6 +4090,8 @@
             ? BONK_SUN_MSG
             : type === "ally"
             ? BONK_ALLY_MSG
+            : type === "fast"
+            ? BONK_FAST_EXCUSES[Math.floor(Math.random() * BONK_FAST_EXCUSES.length)]
             : type === "boss"
             ? BONK_BOSS_EXCUSES[Math.floor(Math.random() * BONK_BOSS_EXCUSES.length)]
             : BONK_EXCUSES[Math.floor(Math.random() * BONK_EXCUSES.length)];
@@ -3549,6 +4109,7 @@
           if (btn) {
             btn.classList.remove("hit", "hit-sun", "hit-boss", "hit-ally");
             btn.classList.toggle("is-ally", type === "ally");
+            btn.classList.toggle("is-fast", type === "fast");
             const target = btn.children && btn.children[1];
             const hpEl = btn.children && btn.children[3];
             if (target) {
@@ -3556,6 +4117,8 @@
                 ? "bonk-tag boss"
                 : type === "sun"
                 ? "bonk-tag sun"
+                : type === "fast"
+                ? "bonk-tag fast"
                 : type === "ally"
                 ? "bonk-tag ally"
                 : "bonk-tag";
@@ -3574,10 +4137,12 @@
           }
 
           const stayMs = type === "boss"
-            ? (isWave2 ? 1250 : 1450)
+            ? (isWave2 ? 1200 : 1400)
+            : type === "fast"
+            ? 620
             : isWave2
-            ? 580 + Math.floor(Math.random() * 200)
-            : 780 + Math.floor(Math.random() * 200);
+            ? 560 + Math.floor(Math.random() * 190)
+            : 720 + Math.floor(Math.random() * 200);
 
           if (bonkHoleTimers[idx]) clearTimeout(bonkHoleTimers[idx]);
           bonkHoleTimers[idx] = setTimeout(() => {
@@ -3593,13 +4158,13 @@
 
         if (forcedIndex === null || forcedIndex === undefined) {
           const nextDelay = isWave2
-            ? 250 + Math.floor(Math.random() * 130)
-            : 320 + Math.floor(Math.random() * 130);
+            ? 230 + Math.floor(Math.random() * 120)
+            : 280 + Math.floor(Math.random() * 120);
           bonkSpawnTimeout = setTimeout(() => spawnBonkTarget(), nextDelay);
         }
       }
 
-      function handleBonkHit(idx) {
+      function handleBonkHit(idx, evt = null) {
         const hole = state.bonkHoles[idx];
         if (!state.bonkRunning || state.bonkBossPhase || !hole || !hole.active || hole.hit) return;
 
@@ -3609,6 +4174,7 @@
         const pop = btn && btn.children && btn.children[2];
         const hpEl = btn && btn.children && btn.children[3];
         const fx = btn && btn.children && btn.children[4];
+        const pos = getElementCenter(btn, evt);
 
         // Friendly ally dodge penalty!
         if (hole.type === "ally") {
@@ -3621,6 +4187,7 @@
           state.bonkCombo = 0;
           SoundFX.oops();
           triggerCardShake();
+          spawnHitBurst(pos.x, pos.y, { word: "嗚哇!", color: "#826A62", big: false, shards: 6 });
           if (btn) {
             btn.classList.add("hit", "hit-ally");
             if (pop) pop.textContent = "-2 嗚哇!";
@@ -3637,6 +4204,8 @@
           hole.hp -= 1;
           SoundFX.hitWeapon(state.bonkWeapon, state.bonkCombo + 1);
           triggerCardShake();
+          addBonkRage(8);
+          spawnHitBurst(pos.x, pos.y, { word: w.word, color: "#C4B5DC", big: false, shards: 10 });
           if (btn) {
             btn.classList.remove("hit");
             void btn.offsetWidth;
@@ -3658,7 +4227,7 @@
           bonkHoleTimers[idx] = null;
         }
 
-        const basePts = hole.type === "boss" ? 5 : hole.type === "sun" ? 3 : 1;
+        const basePts = hole.type === "boss" ? 5 : hole.type === "fast" ? 3 : hole.type === "sun" ? 3 : 1;
         const pts = hole.type === "sun" ? basePts : (state.bonkFever ? basePts * 2 : basePts);
         state.bonkScore += pts;
         state.bonkCombo += 1;
@@ -3668,11 +4237,23 @@
 
         if (hole.type === "sun") {
           state.bonkTime = Math.min(30, state.bonkTime + 2);
+          addBonkRage(14);
+          spawnHitBurst(pos.x, pos.y, { word: "☀️ +2s", color: "#FFD86B", big: false, shards: 12 });
           SoundFX.bonkBoss();
         } else if (hole.type === "boss") {
-          SoundFX.bonkBoss();
+          addBonkRage(22);
+          spawnHitBurst(pos.x, pos.y, { word: `+${pts} KO!`, color: "#FFD86B", big: true, shards: 20 });
+          triggerScreenFlash();
           triggerCardShake();
+          SoundFX.bonkBoss();
+        } else if (hole.type === "fast") {
+          addBonkRage(20);
+          spawnHitBurst(pos.x, pos.y, { word: "神速!", color: "#FFB830", big: true, shards: 16 });
+          triggerCardShake();
+          SoundFX.hitWeapon(state.bonkWeapon, state.bonkCombo + 2);
         } else {
+          addBonkRage(12);
+          spawnHitBurst(pos.x, pos.y, { word: w.word, color: "#FF85A1", big: false, shards: 12 });
           SoundFX.hitWeapon(state.bonkWeapon, state.bonkCombo);
         }
 
@@ -3683,7 +4264,13 @@
           if (hole.type === "sun") btn.classList.add("hit-sun");
           if (hole.type === "boss") btn.classList.add("hit-boss");
           if (target && hole.data) {
-            const tagCls = hole.type === "boss" ? "bonk-tag boss" : hole.type === "sun" ? "bonk-tag sun" : "bonk-tag";
+            const tagCls = hole.type === "boss"
+              ? "bonk-tag boss"
+              : hole.type === "sun"
+              ? "bonk-tag sun"
+              : hole.type === "fast"
+              ? "bonk-tag fast"
+              : "bonk-tag";
             target.innerHTML = `${renderBonkTargetSvg(hole.type, true)}<span class="${tagCls}">${hole.data.tag}</span>`;
           }
           if (hpEl) {
@@ -3695,6 +4282,8 @@
               ? `+${pts} KO!`
               : hole.type === "sun"
               ? `☀️ +${pts} +2s`
+              : hole.type === "fast"
+              ? `⚡ +${pts}!`
               : `+${pts} ${w.word}`;
           }
           if (fx) fx.textContent = w.emoji;
@@ -3709,12 +4298,12 @@
         updateBonkHud();
 
         if (state.bonkCombo >= 6 && !state.bonkFever && !state.bonkBossPhase) {
-          triggerBonkFever();
+          triggerBonkFever(5000);
         }
 
         bonkHoleTimers[idx] = setTimeout(() => {
           hideBonkHole(idx);
-        }, 240);
+        }, 230);
       }
 
       function finishBonkGame() {
@@ -3723,15 +4312,15 @@
         saveBonkBest(state.bonkScore);
         const w = getBonkWeapon();
         let title = "✨ 解氣完成！小可愛幫妳拍拍！";
-        if (wasKo && state.bonkScore >= 40) {
+        if (wasKo && state.bonkScore >= 55) {
           title = "👑 傳說級除渣大將軍！呀哈 KO！";
         } else if (wasKo) {
-          title = "💥 終極大渣男成功 KO！超解氣！";
-        } else if (state.bonkScore >= 20) {
+          title = "💥 終極大渣男飛出外太空啦！超解氣！";
+        } else if (state.bonkScore >= 25) {
           title = "🌟 超猛！紅旗跟烏雲全被敲散啦！";
         }
         els.bonkResultTitle.textContent = title;
-        const koLine = wasKo ? "終極大渣男已被踢飛外太空！" : "差一點就 KO 總司令，再來一局更狠的！";
+        const koLine = wasKo ? "終極大渣男已像火箭隊一樣發射外太空！🚀" : "差一點就 KO 總司令，集滿怒氣放必殺再打一局！";
         els.bonkResultMsg.textContent = `神器：${w.emoji} ${w.name}｜總分 ${state.bonkScore}（最高連擊 x${state.bonkMaxCombo}）！${koLine} 記住：妳值得全心全意被珍惜，不確定的關係跟只會畫大餅的渣男，通通不配浪費妳一秒眼淚！德國濕冷陰天也被妳敲成大晴天了，快去吃口熱騰騰的好料犒賞自己吧 🍜☀️💛`;
         els.bonkBestLabel.textContent = `最高紀錄：${state.bonkBest} 分`;
         els.bonkResult.classList.add("visible");
@@ -3749,23 +4338,27 @@
         state.bonkScore = 0;
         state.bonkCombo = 0;
         state.bonkMaxCombo = 0;
+        state.bonkRage = 0;
+        state.bonkBeatStep = 0;
         state.bonkBossPhase = false;
-        state.bonkBossHp = 15;
-        state.bonkBossMaxHp = 15;
+        state.bonkBossHp = 20;
+        state.bonkBossMaxHp = 20;
         state.bonkBossKo = false;
+        updateUltUI();
         els.bonkGrid.style.display = "";
         els.bonkBossStage.classList.remove("active");
         els.bonkResult.classList.remove("visible");
         els.btnBonkStart.style.display = "none";
         const w = getBonkWeapon();
-        els.bonkShout.textContent = `手持「${w.emoji} ${w.name}」開戰！3 血海王連敲碎墨鏡，別誤擊小吉伊！`;
+        els.bonkShout.textContent = `手持「${w.emoji} ${w.name}」開戰！集滿怒氣放核彈必殺，別誤擊小吉伊！`;
         updateBonkHud();
         SoundFX.tap();
+        startBonkBeat(false);
 
         spawnBonkTarget();
         bonkCountdownInterval = setInterval(() => {
           state.bonkTime--;
-          if (state.bonkTime <= 6 && !state.bonkBossPhase && state.bonkTime > 0) {
+          if (state.bonkTime <= 7 && !state.bonkBossPhase && state.bonkTime > 0) {
             enterFinalBossPhase();
           }
           if (state.bonkTime <= 0) {
@@ -3788,24 +4381,26 @@
         state.bonkScore = 0;
         state.bonkCombo = 0;
         state.bonkMaxCombo = 0;
+        state.bonkRage = 0;
         state.bonkBossKo = false;
+        updateUltUI();
         els.bonkResult.classList.remove("visible");
         els.btnBonkStart.style.display = "";
-        els.bonkShout.textContent = "選一把順手的神器！記住別誤擊小吉伊 🥺";
+        els.bonkShout.textContent = "選一把順手的神器！集滿怒氣還能放核彈必殺技！";
         updateBonkHud();
         showScreen(els.screenBonk);
       }
 
       async function shareBonkResult() {
         const w = getBonkWeapon();
-        const koTxt = state.bonkBossKo ? "終極大渣男已 K.O. 🚀" : "下次再補他最後一鍋！";
-        const text = `🎀 吉伊卡哇討伐報告｜神器：${w.emoji} ${w.name}\n30秒狂轟 ${state.bonkScore} 分（最高連擊 x${state.bonkMaxCombo}）｜${koTxt}\n德國陰天退散、渣男退散！快來敲兩下超解氣：\nhttps://d9z8.github.io/go-out-to-eat/?v=6`;
+        const koTxt = state.bonkBossKo ? "終極大渣男已發射外太空 🚀" : "下次再補他一記核彈！";
+        const text = `🎀 吉伊卡哇討伐報告｜神器：${w.emoji} ${w.name}\n30秒狂轟 ${state.bonkScore} 分（最高連擊 x${state.bonkMaxCombo}）｜${koTxt}\n德國陰天退散、渣男退散！快來敲兩下超刺激：\nhttps://d9z8.github.io/go-out-to-eat/?v=7`;
         SoundFX.tap();
 
         try {
           if (navigator.share) {
             await navigator.share({
-              title: "討伐紅旗渣男怪｜超解氣戰績",
+              title: "討伐紅旗渣男怪｜超刺激戰績",
               text
             });
             showToast("分享成功！一起把壞心情敲飛 ☀️");
@@ -3818,7 +4413,7 @@
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(text);
-            showToast("超解氣戰績已複製！快傳給朋友一起笑 ✨");
+            showToast("超刺激戰績已複製！快傳給朋友一起笑 ✨");
             return;
           }
         } catch (_) {}
@@ -3833,7 +4428,7 @@
           ta.select();
           document.execCommand("copy");
           document.body.removeChild(ta);
-          showToast("超解氣戰績已複製！快傳給朋友一起笑 ✨");
+          showToast("超刺激戰績已複製！快傳給朋友一起笑 ✨");
         } catch (_) {
           showToast("目前裝置不支援自動複製，可以直接截圖喔 📸");
         }
@@ -3848,7 +4443,8 @@
         SoundFX.hitWeapon(state.bonkWeapon, 2);
         showToast(`已裝備「${w.emoji} ${w.name}」！`);
       });
-      els.bonkBossBtn.addEventListener("click", handleFinalBossHit);
+      els.btnBonkUlt.addEventListener("click", triggerBonkUltimate);
+      els.bonkBossBtn.addEventListener("click", (evt) => handleFinalBossHit(evt));
       els.btnOpenBonk.addEventListener("click", openBonkScreen);
       els.btnRestBonk.addEventListener("click", openBonkScreen);
       els.btnVictoryBonk.addEventListener("click", openBonkScreen);
