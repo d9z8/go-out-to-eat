@@ -301,7 +301,7 @@
 
     @keyframes weaponSlam {
       0% { transform: translate(-50%, -85%) rotate(-58deg) scale(1.45); opacity: 1; }
-      45% { transform: translate(-42%, -42%) rotate(16deg) scale(1.18); opacity: 1; }
+      30% { transform: translate(-42%, -42%) rotate(16deg) scale(1.22); opacity: 1; }
       100% { transform: translate(-35%, -32%) rotate(28deg) scale(0.88); opacity: 0; }
     }
 
@@ -1095,7 +1095,7 @@
     }
 
     .bonk-hole.hit .bonk-target {
-      animation: bonkSquish 0.24s ease;
+      animation: bonkSquish 0.18s ease;
     }
 
     .bonk-pop {
@@ -1151,7 +1151,7 @@
     }
 
     .bonk-hole.hit .bonk-weapon-fx {
-      animation: weaponSlam 0.26s ease-out both;
+      animation: weaponSlam 0.18s ease-out both;
     }
 
     .bonk-hp {
@@ -1293,7 +1293,7 @@
     }
 
     .bonk-boss-btn.hit .boss-fx {
-      animation: weaponSlam 0.22s ease-out both;
+      animation: weaponSlam 0.16s ease-out both;
     }
 
     .boss-quote {
@@ -1604,7 +1604,7 @@
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
   <div id="hit-flash" aria-hidden="true"></div>
   <div id="toast" role="status" aria-live="polite"></div>
-  <audio id="sfx-player" playsinline webkit-playsinline preload="auto" aria-hidden="true" style="display:none"></audio>
+  <audio id="sfx-player" loop playsinline webkit-playsinline preload="auto" aria-hidden="true" style="display:none"></audio>
 
   <main class="app-shell">
     <header class="top-bar">
@@ -1689,7 +1689,7 @@
           </button>
           <button type="button" class="wail-chip" data-wail="cry">
             <span class="w-emoji">😭</span>
-            <span>悲慘求饒</span>
+            <span>韓男求饒</span>
           </button>
           <button type="button" class="wail-chip" data-wail="speech">
             <span class="w-emoji">🗣️</span>
@@ -1885,7 +1885,7 @@
     (() => {
       "use strict";
 
-      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=12";
+      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=13";
       const SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
       const PROFILE_KEY = "bonk_standalone_profile_v1";
       const CUSTOM_KEY = "bonk_standalone_custom_v1";
@@ -1894,42 +1894,47 @@
 
       const WAIL_MODES = {
         c8: "🤬 韓女C8",
-        cry: "😭 悲慘求饒",
+        cry: "😭 韓男求饒",
         speech: "🗣️ 自訂語音",
         record: "🎙️ 自錄哀嚎"
       };
 
       const SFX_CLIPS = {
-        c8Hit: [
-          "assets/sfx/c8_1.m4a?v=12",
-          "assets/sfx/c8_2.m4a?v=12",
-          "assets/sfx/c8_3.m4a?v=12",
-          "assets/sfx/c8_4.m4a?v=12"
+        girlC8: [
+          "assets/sfx/girl_c8_1.m4a?v=13",
+          "assets/sfx/girl_c8_2.m4a?v=13",
+          "assets/sfx/girl_c8_3.m4a?v=13",
+          "assets/sfx/girl_c8_4.m4a?v=13"
         ],
-        c8Heavy: [
-          "assets/sfx/c8_heavy_1.m4a?v=12",
-          "assets/sfx/c8_heavy_2.m4a?v=12"
+        girlHeavy: [
+          "assets/sfx/girl_heavy_1.m4a?v=13",
+          "assets/sfx/girl_heavy_2.m4a?v=13"
         ],
-        cryHit: [
-          "assets/sfx/cry_1.m4a?v=12",
-          "assets/sfx/cry_2.m4a?v=12",
-          "assets/sfx/cry_3.m4a?v=12",
-          "assets/sfx/cry_4.m4a?v=12"
+        guyHit: [
+          "assets/sfx/guy_hit_1.m4a?v=13",
+          "assets/sfx/guy_hit_2.m4a?v=13",
+          "assets/sfx/guy_hit_3.m4a?v=13",
+          "assets/sfx/guy_hit_4.m4a?v=13"
         ],
-        ult: ["assets/sfx/ult_c8.m4a?v=12"],
-        ko: ["assets/sfx/ko_fly.m4a?v=12"]
+        guyHeavy: [
+          "assets/sfx/guy_beg_1.m4a?v=13",
+          "assets/sfx/guy_beg_2.m4a?v=13",
+          "assets/sfx/guy_beg_3.m4a?v=13",
+          "assets/sfx/guy_beg_4.m4a?v=13"
+        ],
+        guyUlt: ["assets/sfx/guy_ult.m4a?v=13"],
+        guyKo: ["assets/sfx/guy_ko.m4a?v=13"]
       };
 
       const WAIL_LINES_HIT = [
-        "씨발！好痛！",
-        "嗚嗚嗚歐巴錯了啦！",
-        "不要打我的臉啊！",
-        "救命啊不敢養魚了！"
+        "아악! 아파!",
+        "오빠 잘못했어! 살려줘!",
+        "제발 그만 때려!",
+        "미안해 다시는 안 그럴게!"
       ];
 
       const WAIL_LINES_KO = [
-        "씨발！好討厭的感覺啊！",
-        "嗚嗚歐巴飛走啦救命啊！"
+        "으아아악! 살려줘! 오빠 잘못했어!"
       ];
 
       const ROBOT_VOICE_RE = /Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Fred|Junior|Kathy|Ralph|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox/i;
@@ -2264,9 +2269,15 @@
       let activeHtmlAudio = null;
       let audioUnlocked = false;
       let speechWatchdogTimeout = null;
+      let activeGirlSource = null;
+      let activeGuySource = null;
+      let lastGirlAt = 0;
+      let guyBusyUntil = 0;
+      let silentKeeperActive = false;
       const rawClipCache = {};
       const decodedClipCache = {};
       const decodingClips = {};
+      const clipTrimOffset = {};
       const lastClipPick = {};
       let toastTimeout = null;
       let fxRaf = null;
@@ -2393,6 +2404,24 @@
         return Array.from(set);
       }
 
+      function computeLeadingTrimSec(buffer) {
+        try {
+          if (!buffer || typeof buffer.getChannelData !== "function") return 0;
+          const sr = buffer.sampleRate || 22050;
+          const data = buffer.getChannelData(0);
+          if (!data || !data.length) return 0;
+          let idx = 0;
+          const limit = Math.min(data.length, Math.floor(sr * 0.25));
+          while (idx < limit && Math.abs(data[idx]) <= 0.012) {
+            idx += 1;
+          }
+          const backedUp = Math.max(0, idx - Math.floor(sr * 0.002));
+          return Math.min(0.18, backedUp / sr);
+        } catch (_) {
+          return 0;
+        }
+      }
+
       function warmDecodeClip(url) {
         if (!url || decodedClipCache[url] || decodingClips[url] || !rawClipCache[url]) return;
         const ctx = SoundFX.ensure();
@@ -2402,7 +2431,10 @@
           const abCopy = rawClipCache[url].slice(0);
           const done = (decoded) => {
             delete decodingClips[url];
-            if (decoded) decodedClipCache[url] = decoded;
+            if (decoded) {
+              decodedClipCache[url] = decoded;
+              clipTrimOffset[url] = computeLeadingTrimSec(decoded);
+            }
           };
           const res = ctx.decodeAudioData(abCopy, done, () => delete decodingClips[url]);
           if (res && typeof res.then === "function") {
@@ -2503,10 +2535,43 @@
         } catch (_) {}
       }
 
+      function startSilentAudioKeeper() {
+        if (state.muted || silentKeeperActive) return;
+        const el = els.sfxPlayer;
+        if (!el || typeof el.play !== "function") return;
+        try {
+          el.loop = true;
+          el.muted = false;
+          el.volume = 0.01;
+          if (!el.dataset) el.dataset = {};
+          if (el.dataset.curUrl !== SILENT_WAV_DATA_URI) {
+            el.src = SILENT_WAV_DATA_URI;
+            el.dataset.curUrl = SILENT_WAV_DATA_URI;
+          }
+          const p = el.play();
+          silentKeeperActive = true;
+          if (p && typeof p.catch === "function") {
+            p.catch(() => { silentKeeperActive = false; });
+          }
+        } catch (_) {
+          silentKeeperActive = false;
+        }
+      }
+
+      function stopSilentAudioKeeper() {
+        silentKeeperActive = false;
+        const el = els.sfxPlayer;
+        if (el && typeof el.pause === "function") {
+          try { el.pause(); } catch (_) {}
+        }
+      }
+
       function unlockMobileAudio() {
-        if (audioUnlocked || state.muted) return;
-        audioUnlocked = true;
+        if (state.muted) return;
         ensurePlaybackAudioSession();
+        startSilentAudioKeeper();
+        if (audioUnlocked) return;
+        audioUnlocked = true;
 
         try {
           const ctx = SoundFX.ensure();
@@ -2516,26 +2581,6 @@
             src.buffer = silent;
             src.connect(ctx.destination);
             src.start(0);
-          }
-        } catch (_) {}
-
-        try {
-          const el = els.sfxPlayer;
-          if (el && typeof el.play === "function" && (!el.dataset || !el.dataset.curUrl)) {
-            el.muted = true;
-            el.src = SILENT_WAV_DATA_URI;
-            const p = el.play();
-            const restore = () => {
-              if (!el.dataset || !el.dataset.curUrl) {
-                try { el.pause(); } catch (_) {}
-                el.muted = false;
-              }
-            };
-            if (p && typeof p.then === "function") {
-              p.then(restore).catch(restore);
-            } else {
-              restore();
-            }
           }
         } catch (_) {}
 
@@ -2809,102 +2854,137 @@
             osc.stop(start + dur + 0.03);
           } catch (_) {}
         },
-        playDecodedBuffer(url, intensity = "hit", isPreview = false) {
-          if (!decodedClipCache[url]) return false;
+        pickNextClip(pool, key) {
+          if (!pool || pool.length === 0) return "";
+          let idx = Math.floor(Math.random() * pool.length);
+          if (pool.length > 1 && idx === lastClipPick[key]) {
+            idx = (idx + 1) % pool.length;
+          }
+          lastClipPick[key] = idx;
+          return pool[idx];
+        },
+        playBufferChannel(url, channel, delaySec = 0, rate = 1.0, vol = 1.0) {
+          const buf = url && decodedClipCache[url];
+          if (!buf) return false;
           const ctx = this.ensure();
           if (!ctx) return false;
           try {
+            if (channel === "girl" && activeGirlSource && typeof activeGirlSource.stop === "function") {
+              try { activeGirlSource.stop(); } catch (_) {}
+              activeGirlSource = null;
+            } else if (channel === "guy" && activeGuySource && typeof activeGuySource.stop === "function") {
+              try { activeGuySource.stop(); } catch (_) {}
+              activeGuySource = null;
+            }
             const src = ctx.createBufferSource();
-            src.buffer = decodedClipCache[url];
+            src.buffer = buf;
             if (src.playbackRate) {
-              src.playbackRate.value = (isPreview || intensity === "ko" || intensity === "ult")
-                ? 1.0
-                : 0.96 + Math.random() * 0.10;
+              src.playbackRate.value = rate;
             }
             const gain = ctx.createGain();
-            gain.gain.setValueAtTime(1.0, ctx.currentTime);
+            gain.gain.setValueAtTime(vol, ctx.currentTime);
             src.connect(gain);
             gain.connect(ctx.destination);
             src.onended = () => {
-              if (activeWailSource === src) activeWailSource = null;
+              if (channel === "girl" && activeGirlSource === src) activeGirlSource = null;
+              if (channel === "guy" && activeGuySource === src) activeGuySource = null;
             };
-            src.start(0);
-            activeWailSource = src;
+            const when = (ctx.currentTime || 0) + Math.max(0, delaySec);
+            const rawOffset = clipTrimOffset[url] || 0;
+            const maxOffset = Math.max(0, (buf.duration || 1.0) - 0.05);
+            const offset = Math.min(rawOffset, maxOffset);
+            src.start(when, offset);
+            if (channel === "girl") activeGirlSource = src;
+            else activeGuySource = src;
             return true;
           } catch (_) {
             return false;
           }
         },
-        playClipUrl(url, intensity = "hit", isPreview = false) {
+        playFallbackHtmlAudio(url) {
           if (state.muted || !state.wailEnabled || !url) return false;
-          const nowMs = Date.now();
-          if (!isPreview && intensity === "hit" && nowMs - lastPackWailAt < 180) {
+          if (typeof Audio !== "function") return false;
+          try {
+            if (activeHtmlAudio && activeHtmlAudio !== els.sfxPlayer) {
+              try { activeHtmlAudio.pause(); } catch (_) {}
+            }
+            const a = new Audio(url);
+            a.volume = 1.0;
+            activeHtmlAudio = a;
+            const p = a.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
             return true;
+          } catch (_) {
+            return false;
           }
-          lastPackWailAt = nowMs;
-          ensurePlaybackAudioSession();
-          this.stopWail();
-
-          // Primary: single persistent <audio playsinline> bypasses iPhone side Silent Switch & WKWebView quirks
-          const el = els.sfxPlayer;
-          if (el && typeof el.play === "function") {
-            try {
-              el.muted = false;
-              el.volume = 1.0;
-              if (!el.dataset) el.dataset = {};
-              if (el.dataset.curUrl !== url) {
-                el.src = url;
-                el.dataset.curUrl = url;
-              }
-              try { el.currentTime = 0; } catch (_) {}
-              activeHtmlAudio = el;
-              const p = el.play();
-              if (p && typeof p.catch === "function") {
-                p.catch(() => {
-                  this.playDecodedBuffer(url, intensity, isPreview);
-                });
-              }
-              warmDecodeClip(url);
-              return true;
-            } catch (_) {}
-          }
-
-          if (this.playDecodedBuffer(url, intensity, isPreview)) {
-            return true;
-          }
-
-          warmDecodeClip(url);
-          if (typeof Audio === "function") {
-            try {
-              const a = new Audio(url);
-              a.volume = 1.0;
-              activeHtmlAudio = a;
-              const p = a.play();
-              if (p && typeof p.catch === "function") p.catch(() => {});
-              return true;
-            } catch (_) {}
-          }
-          return false;
         },
         playPackWail(pack = "c8", intensity = "hit", isPreview = false) {
-          let pool = SFX_CLIPS.c8Hit;
-          if (intensity === "ko") {
-            pool = SFX_CLIPS.ko;
-          } else if (intensity === "ult") {
-            pool = SFX_CLIPS.ult;
-          } else if (intensity === "heavy") {
-            pool = pack === "cry" ? SFX_CLIPS.cryHit : SFX_CLIPS.c8Heavy;
-          } else if (pack === "cry") {
-            pool = SFX_CLIPS.cryHit;
+          if (state.muted || !state.wailEnabled) return false;
+          ensurePlaybackAudioSession();
+          startSilentAudioKeeper();
+          const nowMs = Date.now();
+
+          if (pack === "cry") {
+            if (!isPreview && intensity === "hit" && nowMs - lastPackWailAt < 180) return true;
+            lastPackWailAt = nowMs;
+            const guyPool = intensity === "ko"
+              ? SFX_CLIPS.guyKo
+              : intensity === "ult"
+              ? SFX_CLIPS.guyUlt
+              : (intensity === "heavy" || isPreview)
+              ? SFX_CLIPS.guyHeavy
+              : SFX_CLIPS.guyHit;
+            const guyUrl = this.pickNextClip(guyPool, `cry:${intensity}`);
+            const rate = (intensity === "ko" || isPreview) ? 1.0 : 0.97 + Math.random() * 0.06;
+            if (!this.playBufferChannel(guyUrl, "guy", 0, rate, 1.0)) {
+              warmDecodeClip(guyUrl);
+              return this.playFallbackHtmlAudio(guyUrl);
+            }
+            return true;
           }
-          if (!pool || pool.length === 0) return false;
-          const pickKey = `${pack}:${intensity}`;
-          let idx = Math.floor(Math.random() * pool.length);
-          if (pool.length > 1 && idx === lastClipPick[pickKey]) {
-            idx = (idx + 1) % pool.length;
+
+          // Dual-channel 2-beat Korean C8 choreography (Girl 0ms -> Guy +160ms/+240ms)
+          const girlPool = intensity === "hit" ? SFX_CLIPS.girlC8 : SFX_CLIPS.girlHeavy;
+          const guyPool = intensity === "ko"
+            ? SFX_CLIPS.guyKo
+            : intensity === "ult"
+            ? SFX_CLIPS.guyUlt
+            : (intensity === "heavy" || isPreview)
+            ? SFX_CLIPS.guyHeavy
+            : SFX_CLIPS.guyHit;
+
+          const girlUrl = this.pickNextClip(girlPool, `girl:${intensity}`);
+          const guyUrl = this.pickNextClip(guyPool, `guy:${intensity}`);
+          let playedAny = false;
+
+          // Channel 1: Girl C8 right at 0.000s impact
+          if (isPreview || intensity !== "hit" || nowMs - lastGirlAt >= 110) {
+            lastGirlAt = nowMs;
+            const gRate = isPreview ? 1.0 : 0.98 + Math.random() * 0.06;
+            if (this.playBufferChannel(girlUrl, "girl", 0, gRate, 1.0)) {
+              playedAny = true;
+            } else {
+              warmDecodeClip(girlUrl);
+              playedAny = this.playFallbackHtmlAudio(girlUrl) || playedAny;
+            }
           }
-          lastClipPick[pickKey] = idx;
-          return this.playClipUrl(pool[idx], intensity, isPreview);
+
+          // Channel 2: Young Korean male begging hardware-scheduled after impact
+          const isBig = isPreview || intensity === "heavy" || intensity === "ult" || intensity === "ko";
+          if (isBig || nowMs >= guyBusyUntil) {
+            const delaySec = intensity === "hit" ? 0.16 : 0.24;
+            guyBusyUntil = nowMs + (intensity === "hit" ? 520 : 1200);
+            const mRate = (intensity === "ko" || isPreview) ? 1.0 : 0.97 + Math.random() * 0.06;
+            if (this.playBufferChannel(guyUrl, "guy", delaySec, mRate, 0.96)) {
+              playedAny = true;
+            } else {
+              warmDecodeClip(guyUrl);
+              if (isBig && !playedAny) {
+                playedAny = this.playFallbackHtmlAudio(guyUrl) || playedAny;
+              }
+            }
+          }
+          return playedAny;
         },
         playSpeechWail(intensity = "hit", combo = 1, isPreview = false) {
           if (state.muted || !state.wailEnabled) return;
@@ -2996,7 +3076,7 @@
           if (state.muted || !state.wailEnabled) return;
           if (!recordedBuffer) {
             if (recordedDataUrl) {
-              const played = this.playClipUrl(recordedDataUrl, intensity, isPreview);
+              const played = this.playFallbackHtmlAudio(recordedDataUrl);
               decodeDataUrlToBuffer(recordedDataUrl).then((buf) => {
                 if (buf) recordedBuffer = buf;
               });
@@ -3058,17 +3138,26 @@
             clearTimeout(speechWatchdogTimeout);
             speechWatchdogTimeout = null;
           }
+          if (activeGirlSource && typeof activeGirlSource.stop === "function") {
+            try { activeGirlSource.stop(); } catch (_) {}
+          }
+          activeGirlSource = null;
+          if (activeGuySource && typeof activeGuySource.stop === "function") {
+            try { activeGuySource.stop(); } catch (_) {}
+          }
+          activeGuySource = null;
           if (activeWailSource && typeof activeWailSource.stop === "function") {
             try { activeWailSource.stop(); } catch (_) {}
           }
           activeWailSource = null;
-          if (activeHtmlAudio) {
+          guyBusyUntil = 0;
+          if (activeHtmlAudio && activeHtmlAudio !== els.sfxPlayer) {
             try {
               activeHtmlAudio.pause();
               activeHtmlAudio.currentTime = 0;
             } catch (_) {}
-            activeHtmlAudio = null;
           }
+          activeHtmlAudio = null;
           try {
             if (typeof window !== "undefined"
               && typeof window.speechSynthesis !== "undefined"
@@ -3685,6 +3774,19 @@
         els.inputCustomWail.value = state.custom.customWail || "";
       }
 
+      function bindFastTap(el, handler) {
+        let lastFastAt = 0;
+        el.addEventListener("pointerdown", (evt) => {
+          if (evt && typeof evt.button === "number" && evt.button !== 0) return;
+          lastFastAt = Date.now();
+          handler(evt);
+        });
+        el.addEventListener("click", (evt) => {
+          if (Date.now() - lastFastAt < 400) return;
+          handler(evt);
+        });
+      }
+
       function renderPlayGrid() {
         if (els.playGrid.children && els.playGrid.children.length === 9) return;
         els.playGrid.innerHTML = "";
@@ -3726,7 +3828,7 @@
           btn.appendChild(pop);
           btn.appendChild(hp);
           btn.appendChild(wfx);
-          btn.addEventListener("click", (evt) => handleHoleTap(i, evt));
+          bindFastTap(btn, (evt) => handleHoleTap(i, evt));
           els.playGrid.appendChild(btn);
         }
       }
@@ -4709,8 +4811,13 @@
         state.muted = !state.muted;
         savePrefs();
         syncTopBar();
-        if (state.muted) SoundFX.stopWail();
-        else SoundFX.tap();
+        if (state.muted) {
+          SoundFX.stopWail();
+          stopSilentAudioKeeper();
+        } else {
+          startSilentAudioKeeper();
+          SoundFX.tap();
+        }
       });
 
       els.btnVibe.addEventListener("click", () => {
@@ -4815,7 +4922,7 @@
         clearRecordedClip();
         syncRecordUI();
         SoundFX.tap();
-        showToast("🗑️ 已清除錄音，暫時改回卡通慘叫");
+        showToast("🗑️ 已清除錄音，暫時改回韓女C8");
       });
 
       els.btnToggleCustom.addEventListener("click", () => {
@@ -4854,8 +4961,8 @@
         warmDecodeAllClips();
         startGame("endless");
       });
-      els.btnUlt.addEventListener("click", (evt) => handleUlt(evt));
-      els.bossBtn.addEventListener("click", (evt) => handleFinalBossHit(evt));
+      bindFastTap(els.btnUlt, (evt) => handleUlt(evt));
+      bindFastTap(els.bossBtn, (evt) => handleFinalBossHit(evt));
 
       els.btnEndlessFinish.addEventListener("click", () => {
         if (!state.running) return;
@@ -4881,6 +4988,14 @@
       if (typeof document.addEventListener === "function") {
         ["touchstart", "pointerdown", "click"].forEach((evtName) => {
           document.addEventListener(evtName, unlockMobileAudio, { passive: true });
+        });
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) {
+            SoundFX.stopWail();
+            stopSilentAudioKeeper();
+          } else if (!state.muted && audioUnlocked) {
+            startSilentAudioKeeper();
+          }
         });
       }
       loadPrefs();
