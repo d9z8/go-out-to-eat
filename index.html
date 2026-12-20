@@ -1604,6 +1604,7 @@
   <canvas id="fx-canvas" aria-hidden="true"></canvas>
   <div id="hit-flash" aria-hidden="true"></div>
   <div id="toast" role="status" aria-live="polite"></div>
+  <audio id="sfx-player" playsinline webkit-playsinline preload="auto" aria-hidden="true" style="display:none"></audio>
 
   <main class="app-shell">
     <header class="top-bar">
@@ -1884,7 +1885,8 @@
     (() => {
       "use strict";
 
-      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=10";
+      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=11";
+      const SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
       const PROFILE_KEY = "bonk_standalone_profile_v1";
       const CUSTOM_KEY = "bonk_standalone_custom_v1";
       const PREFS_KEY = "bonk_standalone_prefs_v1";
@@ -2104,6 +2106,7 @@
         fxCanvas: document.getElementById("fx-canvas"),
         hitFlash: document.getElementById("hit-flash"),
         toast: document.getElementById("toast"),
+        sfxPlayer: document.getElementById("sfx-player"),
         gameCard: document.getElementById("game-card"),
         moodBadge: document.getElementById("mood-badge"),
         totalPill: document.getElementById("total-pill"),
@@ -2245,6 +2248,8 @@
       let lastRecordWailAt = 0;
       let lastPackWailAt = 0;
       let activeHtmlAudio = null;
+      let audioUnlocked = false;
+      let speechWatchdogTimeout = null;
       const rawClipCache = {};
       const decodedClipCache = {};
       const decodingClips = {};
@@ -2476,17 +2481,65 @@
         });
       }
 
+      function ensurePlaybackAudioSession() {
+        try {
+          if (typeof navigator !== "undefined" && navigator.audioSession && navigator.audioSession.type !== "playback") {
+            navigator.audioSession.type = "playback";
+          }
+        } catch (_) {}
+      }
+
+      function unlockMobileAudio() {
+        if (audioUnlocked || state.muted) return;
+        audioUnlocked = true;
+        ensurePlaybackAudioSession();
+
+        try {
+          const ctx = SoundFX.ensure();
+          if (ctx && typeof ctx.createBuffer === "function" && typeof ctx.createBufferSource === "function") {
+            const silent = ctx.createBuffer(1, 1, 22050);
+            const src = ctx.createBufferSource();
+            src.buffer = silent;
+            src.connect(ctx.destination);
+            src.start(0);
+          }
+        } catch (_) {}
+
+        try {
+          const el = els.sfxPlayer;
+          if (el && typeof el.play === "function" && (!el.dataset || !el.dataset.curUrl)) {
+            el.muted = true;
+            el.src = SILENT_WAV_DATA_URI;
+            const p = el.play();
+            const restore = () => {
+              if (!el.dataset || !el.dataset.curUrl) {
+                try { el.pause(); } catch (_) {}
+                el.muted = false;
+              }
+            };
+            if (p && typeof p.then === "function") {
+              p.then(restore).catch(restore);
+            } else {
+              restore();
+            }
+          }
+        } catch (_) {}
+
+        warmDecodeAllClips();
+      }
+
       // Synthesized Web Audio SFX + Haptics (zero external files)
       const SoundFX = {
         ensure() {
           if (state.muted) return null;
+          ensurePlaybackAudioSession();
           try {
             if (!audioCtx) {
               const Ctx = window.AudioContext || window.webkitAudioContext;
               if (!Ctx) return null;
               audioCtx = new Ctx();
             }
-            if (audioCtx.state === "suspended") {
+            if (audioCtx.state !== "running") {
               audioCtx.resume().catch(() => {});
             }
             return audioCtx;
@@ -2742,6 +2795,32 @@
             osc.stop(start + dur + 0.03);
           } catch (_) {}
         },
+        playDecodedBuffer(url, intensity = "hit", isPreview = false) {
+          if (!decodedClipCache[url]) return false;
+          const ctx = this.ensure();
+          if (!ctx) return false;
+          try {
+            const src = ctx.createBufferSource();
+            src.buffer = decodedClipCache[url];
+            if (src.playbackRate) {
+              src.playbackRate.value = (isPreview || intensity === "ko" || intensity === "ult")
+                ? 1.0
+                : 0.96 + Math.random() * 0.10;
+            }
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(1.0, ctx.currentTime);
+            src.connect(gain);
+            gain.connect(ctx.destination);
+            src.onended = () => {
+              if (activeWailSource === src) activeWailSource = null;
+            };
+            src.start(0);
+            activeWailSource = src;
+            return true;
+          } catch (_) {
+            return false;
+          }
+        },
         playClipUrl(url, intensity = "hit", isPreview = false) {
           if (state.muted || !state.wailEnabled || !url) return false;
           const nowMs = Date.now();
@@ -2749,31 +2828,35 @@
             return true;
           }
           lastPackWailAt = nowMs;
+          ensurePlaybackAudioSession();
           this.stopWail();
 
-          if (decodedClipCache[url]) {
-            const ctx = this.ensure();
-            if (ctx) {
-              try {
-                const src = ctx.createBufferSource();
-                src.buffer = decodedClipCache[url];
-                if (src.playbackRate) {
-                  src.playbackRate.value = (isPreview || intensity === "ko" || intensity === "ult")
-                    ? 1.0
-                    : 0.96 + Math.random() * 0.10;
-                }
-                const gain = ctx.createGain();
-                gain.gain.setValueAtTime(1.0, ctx.currentTime);
-                src.connect(gain);
-                gain.connect(ctx.destination);
-                src.onended = () => {
-                  if (activeWailSource === src) activeWailSource = null;
-                };
-                src.start(0);
-                activeWailSource = src;
-                return true;
-              } catch (_) {}
-            }
+          // Primary: single persistent <audio playsinline> bypasses iPhone side Silent Switch & WKWebView quirks
+          const el = els.sfxPlayer;
+          if (el && typeof el.play === "function") {
+            try {
+              el.muted = false;
+              el.volume = 1.0;
+              if (!el.dataset) el.dataset = {};
+              if (el.dataset.curUrl !== url) {
+                el.src = url;
+                el.dataset.curUrl = url;
+              }
+              try { el.currentTime = 0; } catch (_) {}
+              activeHtmlAudio = el;
+              const p = el.play();
+              if (p && typeof p.catch === "function") {
+                p.catch(() => {
+                  this.playDecodedBuffer(url, intensity, isPreview);
+                });
+              }
+              warmDecodeClip(url);
+              return true;
+            } catch (_) {}
+          }
+
+          if (this.playDecodedBuffer(url, intensity, isPreview)) {
+            return true;
           }
 
           warmDecodeClip(url);
@@ -2831,6 +2914,10 @@
           lastSpeechWailAt = nowMs;
 
           try {
+            if (speechWatchdogTimeout) {
+              clearTimeout(speechWatchdogTimeout);
+              speechWatchdogTimeout = null;
+            }
             const line = this.pickWailLine(intensity, isPreview);
             const isKorean = /[가-힣]/.test(line);
             const u = new SpeechSynthesisUtterance(line);
@@ -2853,11 +2940,43 @@
             u.rate = 1.0;
             u.volume = 1.0;
 
-            if ((isPreview || intensity === "ko" || intensity === "heavy") && typeof window.speechSynthesis.cancel === "function") {
+            let started = false;
+            u.onstart = () => {
+              started = true;
+              if (speechWatchdogTimeout) {
+                clearTimeout(speechWatchdogTimeout);
+                speechWatchdogTimeout = null;
+              }
+            };
+            u.onerror = () => {
+              if (speechWatchdogTimeout) {
+                clearTimeout(speechWatchdogTimeout);
+                speechWatchdogTimeout = null;
+              }
+              if (!started && !state.muted && state.wailEnabled) {
+                this.playPackWail("c8", intensity, isPreview);
+              }
+            };
+
+            const isBusy = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
+            if ((isPreview || intensity === "ko" || intensity === "heavy") && isBusy && typeof window.speechSynthesis.cancel === "function") {
               window.speechSynthesis.cancel();
             }
+
+            speechWatchdogTimeout = setTimeout(() => {
+              speechWatchdogTimeout = null;
+              if (!started && !state.muted && state.wailEnabled) {
+                if (isPreview) showToast("此手機瀏覽器不支援系統朗讀，已自動改播韓文C8！");
+                this.playPackWail("c8", intensity, isPreview);
+              }
+            }, 500);
+
             window.speechSynthesis.speak(u);
           } catch (_) {
+            if (speechWatchdogTimeout) {
+              clearTimeout(speechWatchdogTimeout);
+              speechWatchdogTimeout = null;
+            }
             this.playPackWail("c8", intensity, isPreview);
           }
         },
@@ -2865,9 +2984,11 @@
           if (state.muted || !state.wailEnabled) return;
           if (!recordedBuffer) {
             if (recordedDataUrl) {
+              const played = this.playClipUrl(recordedDataUrl, intensity, isPreview);
               decodeDataUrlToBuffer(recordedDataUrl).then((buf) => {
                 if (buf) recordedBuffer = buf;
               });
+              if (played) return;
             }
             this.playPackWail("c8", intensity, isPreview);
             return;
@@ -2921,6 +3042,10 @@
           }
         },
         stopWail() {
+          if (speechWatchdogTimeout) {
+            clearTimeout(speechWatchdogTimeout);
+            speechWatchdogTimeout = null;
+          }
           if (activeWailSource && typeof activeWailSource.stop === "function") {
             try { activeWailSource.stop(); } catch (_) {}
           }
@@ -4741,6 +4866,11 @@
       });
 
       // Boot
+      if (typeof document.addEventListener === "function") {
+        ["touchstart", "pointerdown", "click"].forEach((evtName) => {
+          document.addEventListener(evtName, unlockMobileAudio, { passive: true });
+        });
+      }
       loadPrefs();
       state.custom = loadCustom();
       state.profile = loadProfile();
