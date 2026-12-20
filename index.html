@@ -499,6 +499,12 @@
     }
 
     /* Jerk Wailing Sound System */
+    .picker-mini-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
     .picker-mini-btn {
       font-family: inherit;
       font-size: 11px;
@@ -512,7 +518,12 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       box-shadow: 0 2px 0 rgba(74, 52, 44, 0.12);
-      transition: transform 0.12s ease, background 0.15s ease;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .picker-mini-btn.is-off {
+      background: #F4ECEF;
+      opacity: 0.68;
     }
 
     .picker-mini-btn:active {
@@ -1665,28 +1676,31 @@
 
         <div class="picker-label">
           <span>😱 渣男哀嚎聲設定</span>
-          <button type="button" class="picker-mini-btn" id="btn-wail-test">▶ 試聽哀嚎</button>
+          <span class="picker-mini-group">
+            <button type="button" class="picker-mini-btn" id="btn-wail-toggle">🔊 配音開</button>
+            <button type="button" class="picker-mini-btn" id="btn-wail-test">▶ 試聽</button>
+          </span>
         </div>
         <div class="wail-bar" id="wail-bar" role="group" aria-label="選擇渣男哀嚎聲模式">
-          <button type="button" class="wail-chip active" data-wail="cartoon">
-            <span class="w-emoji">😱</span>
-            <span>卡通慘叫</span>
+          <button type="button" class="wail-chip active" data-wail="c8">
+            <span class="w-emoji">🤬</span>
+            <span>韓文C8</span>
+          </button>
+          <button type="button" class="wail-chip" data-wail="cry">
+            <span class="w-emoji">😭</span>
+            <span>悲慘求饒</span>
           </button>
           <button type="button" class="wail-chip" data-wail="speech">
             <span class="w-emoji">🗣️</span>
-            <span>語音求饒</span>
+            <span>自訂語音</span>
           </button>
           <button type="button" class="wail-chip" data-wail="record">
             <span class="w-emoji">🎙️</span>
             <span>自錄哀嚎</span>
           </button>
-          <button type="button" class="wail-chip" data-wail="off">
-            <span class="w-emoji">🔇</span>
-            <span>關閉</span>
-          </button>
         </div>
         <div class="record-strip" id="record-strip">
-          <div class="record-status" id="record-status">🎙️ 錄一段 2.5 秒搞笑哀嚎（僅存手機本機，未錄音時自動用卡通慘叫）</div>
+          <div class="record-status" id="record-status">🎙️ 錄一段 2.5 秒搞笑哀嚎（僅存手機本機，未錄音時自動播韓文C8）</div>
           <div class="record-actions">
             <button type="button" class="btn btn-primary btn-sm" id="btn-record-toggle">🎙️ 開始錄音</button>
             <button type="button" class="btn btn-sunny btn-sm" id="btn-record-play" disabled>▶ 試聽</button>
@@ -1708,8 +1722,8 @@
             <input id="input-custom-excuse" class="custom-input" type="text" maxlength="14" placeholder="例如：我只是太慢熟" autocomplete="off">
           </div>
           <div class="custom-field">
-            <label for="input-custom-wail">專屬哀嚎求饒台詞（語音模式用，最多 12 字）</label>
-            <input id="input-custom-wail" class="custom-input" type="text" maxlength="12" placeholder="例如：歐巴錯了別打臉" autocomplete="off">
+            <label for="input-custom-wail">專屬哀嚎台詞（自訂語音用，支援中／韓文，最多 12 字）</label>
+            <input id="input-custom-wail" class="custom-input" type="text" maxlength="12" placeholder="例如：씨발好痛 或 歐巴錯了" autocomplete="off">
           </div>
           <div class="custom-actions">
             <button type="button" class="btn btn-mint btn-sm" id="btn-save-custom">💾 儲存設定</button>
@@ -1870,33 +1884,39 @@
     (() => {
       "use strict";
 
-      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=9";
+      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=10";
       const PROFILE_KEY = "bonk_standalone_profile_v1";
       const CUSTOM_KEY = "bonk_standalone_custom_v1";
       const PREFS_KEY = "bonk_standalone_prefs_v1";
       const WAIL_CLIP_KEY = "bonk_standalone_wail_clip_v1";
 
       const WAIL_MODES = {
-        cartoon: "😱 卡通慘叫",
-        speech: "🗣️ 語音求饒",
-        record: "🎙️ 自錄哀嚎",
-        off: "🔇 關閉"
+        c8: "🤬 韓文C8",
+        cry: "😭 悲慘求饒",
+        speech: "🗣️ 自訂語音",
+        record: "🎙️ 自錄哀嚎"
+      };
+
+      const SFX_CLIPS = {
+        c8Hit: ["assets/sfx/c8_1.m4a", "assets/sfx/c8_2.m4a", "assets/sfx/c8_3.m4a", "assets/sfx/c8_4.m4a"],
+        cryHit: ["assets/sfx/cry_1.m4a", "assets/sfx/cry_2.m4a", "assets/sfx/cry_3.m4a", "assets/sfx/cry_4.m4a"],
+        ult: ["assets/sfx/ult_c8.m4a"],
+        ko: ["assets/sfx/ko_fly.m4a"]
       };
 
       const WAIL_LINES_HIT = [
-        "歐巴錯了！",
-        "不要打臉！",
-        "哎唷好痛！",
-        "嗚嗚別敲了！",
-        "救命啊！",
-        "別打中分頭！"
+        "씨발！好痛！",
+        "嗚嗚嗚歐巴錯了啦！",
+        "不要打我的臉啊！",
+        "救命啊不敢養魚了！"
       ];
 
       const WAIL_LINES_KO = [
-        "好討厭的感覺啊！",
-        "歐巴飛走啦！",
-        "我再也不敢養魚了！"
+        "씨발！好討厭的感覺啊！",
+        "嗚嗚歐巴飛走啦救命啊！"
       ];
+
+      const ROBOT_VOICE_RE = /Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Fred|Junior|Kathy|Ralph|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox/i;
 
       const MODES = {
         easy: {
@@ -2101,6 +2121,7 @@
         modeBar: document.getElementById("mode-bar"),
         weaponBar: document.getElementById("weapon-bar"),
         weaponPerk: document.getElementById("weapon-perk"),
+        btnWailToggle: document.getElementById("btn-wail-toggle"),
         btnWailTest: document.getElementById("btn-wail-test"),
         wailBar: document.getElementById("wail-bar"),
         recordStrip: document.getElementById("record-strip"),
@@ -2171,7 +2192,8 @@
       const state = {
         mode: "normal",
         weapon: "hammer",
-        wailMode: "cartoon",
+        wailMode: "c8",
+        wailEnabled: true,
         hasRecordedClip: false,
         isRecording: false,
         muted: false,
@@ -2221,6 +2243,12 @@
       let lastCartoonWailAt = 0;
       let lastSpeechWailAt = 0;
       let lastRecordWailAt = 0;
+      let lastPackWailAt = 0;
+      let activeHtmlAudio = null;
+      const rawClipCache = {};
+      const decodedClipCache = {};
+      const decodingClips = {};
+      const lastClipPick = {};
       let toastTimeout = null;
       let fxRaf = null;
       let fxParticles = [];
@@ -2313,7 +2341,15 @@
           if (typeof p.vibeEnabled === "boolean") state.vibeEnabled = p.vibeEnabled;
           if (p.mode && MODES[p.mode]) state.mode = p.mode;
           if (p.weapon && WEAPONS[p.weapon]) state.weapon = p.weapon;
-          if (p.wailMode && WAIL_MODES[p.wailMode]) state.wailMode = p.wailMode;
+          if (p.wailMode === "off") {
+            state.wailEnabled = false;
+            state.wailMode = "c8";
+          } else if (p.wailMode === "cartoon") {
+            state.wailMode = "c8";
+          } else if (p.wailMode && WAIL_MODES[p.wailMode]) {
+            state.wailMode = p.wailMode;
+          }
+          if (typeof p.wailEnabled === "boolean") state.wailEnabled = p.wailEnabled;
         } catch (_) {}
       }
 
@@ -2324,9 +2360,59 @@
             vibeEnabled: state.vibeEnabled,
             mode: state.mode,
             weapon: state.weapon,
-            wailMode: state.wailMode
+            wailMode: state.wailMode,
+            wailEnabled: state.wailEnabled
           }));
         } catch (_) {}
+      }
+
+      function getAllSfxUrls() {
+        const set = new Set();
+        Object.keys(SFX_CLIPS).forEach((k) => {
+          SFX_CLIPS[k].forEach((u) => set.add(u));
+        });
+        return Array.from(set);
+      }
+
+      function warmDecodeClip(url) {
+        if (!url || decodedClipCache[url] || decodingClips[url] || !rawClipCache[url]) return;
+        const ctx = SoundFX.ensure();
+        if (!ctx || typeof ctx.decodeAudioData !== "function") return;
+        decodingClips[url] = true;
+        try {
+          const abCopy = rawClipCache[url].slice(0);
+          const done = (decoded) => {
+            delete decodingClips[url];
+            if (decoded) decodedClipCache[url] = decoded;
+          };
+          const res = ctx.decodeAudioData(abCopy, done, () => delete decodingClips[url]);
+          if (res && typeof res.then === "function") {
+            res.then(done).catch(() => delete decodingClips[url]);
+          }
+        } catch (_) {
+          delete decodingClips[url];
+        }
+      }
+
+      function warmDecodeAllClips() {
+        getAllSfxUrls().forEach((u) => warmDecodeClip(u));
+      }
+
+      function preloadClipAssets() {
+        if (typeof fetch !== "function") return;
+        getAllSfxUrls().forEach((url) => {
+          if (rawClipCache[url]) return;
+          try {
+            fetch(url)
+              .then((r) => (r && r.ok ? r.arrayBuffer() : null))
+              .then((ab) => {
+                if (!ab) return;
+                rawClipCache[url] = ab;
+                if (audioCtx && !state.muted) warmDecodeClip(url);
+              })
+              .catch(() => {});
+          } catch (_) {}
+        });
       }
 
       function loadRecordedClipMeta() {
@@ -2656,57 +2742,134 @@
             osc.stop(start + dur + 0.03);
           } catch (_) {}
         },
+        playClipUrl(url, intensity = "hit", isPreview = false) {
+          if (state.muted || !state.wailEnabled || !url) return false;
+          const nowMs = Date.now();
+          if (!isPreview && intensity === "hit" && nowMs - lastPackWailAt < 180) {
+            return true;
+          }
+          lastPackWailAt = nowMs;
+          this.stopWail();
+
+          if (decodedClipCache[url]) {
+            const ctx = this.ensure();
+            if (ctx) {
+              try {
+                const src = ctx.createBufferSource();
+                src.buffer = decodedClipCache[url];
+                if (src.playbackRate) {
+                  src.playbackRate.value = (isPreview || intensity === "ko" || intensity === "ult")
+                    ? 1.0
+                    : 0.96 + Math.random() * 0.10;
+                }
+                const gain = ctx.createGain();
+                gain.gain.setValueAtTime(1.0, ctx.currentTime);
+                src.connect(gain);
+                gain.connect(ctx.destination);
+                src.onended = () => {
+                  if (activeWailSource === src) activeWailSource = null;
+                };
+                src.start(0);
+                activeWailSource = src;
+                return true;
+              } catch (_) {}
+            }
+          }
+
+          warmDecodeClip(url);
+          if (typeof Audio === "function") {
+            try {
+              const a = new Audio(url);
+              a.volume = 1.0;
+              activeHtmlAudio = a;
+              const p = a.play();
+              if (p && typeof p.catch === "function") p.catch(() => {});
+              return true;
+            } catch (_) {}
+          }
+          return false;
+        },
+        playPackWail(pack = "c8", intensity = "hit", isPreview = false) {
+          let pool = SFX_CLIPS.c8Hit;
+          if (intensity === "ko") {
+            pool = SFX_CLIPS.ko;
+          } else if (intensity === "ult") {
+            pool = SFX_CLIPS.ult;
+          } else if (intensity === "heavy") {
+            pool = pack === "cry"
+              ? SFX_CLIPS.cryHit
+              : (Math.random() < 0.55 ? SFX_CLIPS.cryHit : SFX_CLIPS.c8Hit);
+          } else if (pack === "cry") {
+            pool = SFX_CLIPS.cryHit;
+          }
+          if (!pool || pool.length === 0) return false;
+          const pickKey = `${pack}:${intensity}`;
+          let idx = Math.floor(Math.random() * pool.length);
+          if (pool.length > 1 && idx === lastClipPick[pickKey]) {
+            idx = (idx + 1) % pool.length;
+          }
+          lastClipPick[pickKey] = idx;
+          return this.playClipUrl(pool[idx], intensity, isPreview);
+        },
         playSpeechWail(intensity = "hit", combo = 1, isPreview = false) {
-          if (state.muted) return;
+          if (state.muted || !state.wailEnabled) return;
           const hasSpeech = typeof window !== "undefined"
             && typeof window.speechSynthesis !== "undefined"
             && window.speechSynthesis
             && typeof window.speechSynthesis.speak === "function"
             && typeof SpeechSynthesisUtterance === "function";
           if (!hasSpeech) {
-            this.playCartoonWail(intensity, combo, isPreview);
+            this.playPackWail("c8", intensity, isPreview);
             return;
           }
           const nowMs = Date.now();
           const cooldown = isPreview || intensity === "ko" ? 0 : intensity === "heavy" ? 320 : 850;
           if (nowMs - lastSpeechWailAt < cooldown) {
-            this.playCartoonWail("hit", combo, false);
+            this.playPackWail("c8", "hit", false);
             return;
           }
           lastSpeechWailAt = nowMs;
 
           try {
             const line = this.pickWailLine(intensity, isPreview);
+            const isKorean = /[가-힣]/.test(line);
             const u = new SpeechSynthesisUtterance(line);
-            u.lang = "zh-TW";
+            u.lang = isKorean ? "ko-KR" : "zh-TW";
             if (typeof window.speechSynthesis.getVoices === "function") {
-              const voices = window.speechSynthesis.getVoices() || [];
-              const preferred = voices.find((v) => v && /^zh[-_]TW/i.test(v.lang))
-                || voices.find((v) => v && /^zh[-_]HK/i.test(v.lang))
-                || voices.find((v) => v && /^zh/i.test(v.lang));
+              const allVoices = window.speechSynthesis.getVoices() || [];
+              const humanVoices = allVoices.filter((v) => v && !ROBOT_VOICE_RE.test(v.name || ""));
+              let preferred = null;
+              if (isKorean) {
+                preferred = humanVoices.find((v) => /^ko[-_]KR/i.test(v.lang) && /Yuna|Sora|Premium|Enhanced|Natural|Google|Siri/i.test(v.name || ""))
+                  || humanVoices.find((v) => /^ko/i.test(v.lang));
+              } else {
+                preferred = humanVoices.find((v) => /^zh[-_]TW/i.test(v.lang) && /Premium|Enhanced|Meijia|Natural|Google|Siri/i.test(v.name || ""))
+                  || humanVoices.find((v) => /^zh[-_]TW/i.test(v.lang))
+                  || humanVoices.find((v) => /^zh/i.test(v.lang));
+              }
               if (preferred) u.voice = preferred;
             }
-            u.pitch = intensity === "ko" ? 1.55 : 1.25 + Math.random() * 0.25;
-            u.rate = intensity === "ko" ? 1.15 : 1.32;
-            u.volume = 0.95;
+            u.pitch = intensity === "ko" ? 0.85 : 0.96;
+            u.rate = 1.0;
+            u.volume = 1.0;
 
             if ((isPreview || intensity === "ko" || intensity === "heavy") && typeof window.speechSynthesis.cancel === "function") {
               window.speechSynthesis.cancel();
             }
             window.speechSynthesis.speak(u);
           } catch (_) {
-            this.playCartoonWail(intensity, combo, isPreview);
+            this.playPackWail("c8", intensity, isPreview);
           }
         },
         playRecordedWail(intensity = "hit", combo = 1, isPreview = false) {
-          if (state.muted) return;
+          if (state.muted || !state.wailEnabled) return;
           if (!recordedBuffer) {
             if (recordedDataUrl) {
               decodeDataUrlToBuffer(recordedDataUrl).then((buf) => {
                 if (buf) recordedBuffer = buf;
               });
             }
-            this.playCartoonWail(intensity, combo, isPreview);
+            this.playPackWail("c8", intensity, isPreview);
             return;
           }
           const nowMs = Date.now();
@@ -2742,17 +2905,19 @@
             src.start(0);
             activeWailSource = src;
           } catch (_) {
-            this.playCartoonWail(intensity, combo, isPreview);
+            this.playPackWail("c8", intensity, isPreview);
           }
         },
         wail(intensity = "hit", combo = 1, isPreview = false) {
-          if (state.muted || state.wailMode === "off") return;
+          if (state.muted || !state.wailEnabled) return;
           if (state.wailMode === "speech") {
             this.playSpeechWail(intensity, combo, isPreview);
           } else if (state.wailMode === "record") {
             this.playRecordedWail(intensity, combo, isPreview);
+          } else if (state.wailMode === "cry") {
+            this.playPackWail("cry", intensity, isPreview);
           } else {
-            this.playCartoonWail(intensity, combo, isPreview);
+            this.playPackWail("c8", intensity, isPreview);
           }
         },
         stopWail() {
@@ -2760,6 +2925,13 @@
             try { activeWailSource.stop(); } catch (_) {}
           }
           activeWailSource = null;
+          if (activeHtmlAudio) {
+            try {
+              activeHtmlAudio.pause();
+              activeHtmlAudio.currentTime = 0;
+            } catch (_) {}
+            activeHtmlAudio = null;
+          }
           try {
             if (typeof window !== "undefined"
               && typeof window.speechSynthesis !== "undefined"
@@ -2784,7 +2956,7 @@
           els.recordStatus.textContent = "✅ 已錄好專屬哀嚎！敲怪會隨機變速搞笑播放（僅存本機）";
         } else {
           els.btnRecordToggle.textContent = "🎙️ 開始錄音";
-          els.recordStatus.textContent = "🎙️ 錄一段 2.5 秒搞笑哀嚎（僅存手機本機，未錄音時自動用卡通慘叫）";
+          els.recordStatus.textContent = "🎙️ 錄一段 2.5 秒搞笑哀嚎（僅存手機本機，未錄音時自動播韓文C8）";
         }
         els.btnRecordPlay.disabled = !state.hasRecordedClip || state.isRecording;
         els.btnRecordClear.disabled = !state.hasRecordedClip || state.isRecording;
@@ -3367,6 +3539,8 @@
         wailChips.forEach((chip) => {
           chip.classList.toggle("active", chip.dataset.wail === state.wailMode);
         });
+        els.btnWailToggle.textContent = state.wailEnabled ? "🔊 配音開" : "🔇 配音關";
+        els.btnWailToggle.classList.toggle("is-off", !state.wailEnabled);
         syncRecordUI();
 
         els.inputBossName.value = state.custom.bossName === DEFAULT_CUSTOM.bossName ? "" : state.custom.bossName;
@@ -3673,8 +3847,9 @@
         els.bossHpFill.style.width = "0%";
         els.bossQuote.textContent = "好討厭的感覺啊——！（化作星星）✨";
         els.playShout.textContent = `🚀 K.O.!! 總司令「${getBossDisplayName()}」被轟飛外太空！+10 額外加分！`;
+        const koWord = state.wailEnabled && state.wailMode === "c8" ? "C8飛走啦!!" : "K.O.!!";
         const pos = getElementCenter(els.bossBtn);
-        spawnHitBurst(pos.x, pos.y, { word: "K.O.!!", color: "#FFD86B", big: true, shards: 22 });
+        spawnHitBurst(pos.x, pos.y, { word: koWord, color: "#FFD86B", big: true, shards: 22 });
         triggerScreenFlash();
         triggerCardShake();
         SoundFX.launchKo();
@@ -3769,7 +3944,7 @@
           if (state.bossHp === 0) {
             completeFinalBossKo();
           } else {
-            SoundFX.wail("heavy", state.combo);
+            SoundFX.wail("ult", state.combo);
             els.playShout.textContent = `💣 怒氣核彈轟炸總司令 -${dmg} HP！FEVER ×2 啟動！`;
           }
           return;
@@ -3811,7 +3986,7 @@
         if (cleared === 0) {
           bonusPts += 6;
         } else {
-          SoundFX.wail("heavy", state.combo);
+          SoundFX.wail("ult", state.combo);
         }
         state.score += bonusPts;
         els.playShout.textContent = cleared > 0
@@ -4052,7 +4227,8 @@
           SoundFX.wail("heavy", state.combo);
           triggerCardShake();
           triggerScreenFlash();
-          spawnHitBurst(pos.x, pos.y, { word: "KO!", color: "#62CFA0", big: true, shards: 16 });
+          const bossWord = state.wailEnabled && state.wailMode === "c8" ? "C8 KO!!" : "KO!";
+          spawnHitBurst(pos.x, pos.y, { word: bossWord, color: "#62CFA0", big: true, shards: 16 });
         } else if (hole.type === "fast") {
           state.runBonked += 1;
           state.runCounts.fast += 1;
@@ -4060,7 +4236,11 @@
           SoundFX.hitWeapon(w.id, state.combo + 2);
           SoundFX.wail("hit", state.combo + 2);
           triggerCardShake();
-          spawnHitBurst(pos.x, pos.y, { word: w.id === "slipper" ? "雙倍啪!" : "攔截!", color: "#FFB830", big: true, shards: 14 });
+          const fastWords = ["C8!", "씨발!", w.id === "slipper" ? "雙倍啪!" : "攔截!"];
+          const fastWord = state.wailEnabled && state.wailMode === "c8"
+            ? fastWords[state.combo % fastWords.length]
+            : (w.id === "slipper" ? "雙倍啪!" : "攔截!");
+          spawnHitBurst(pos.x, pos.y, { word: fastWord, color: "#FFB830", big: true, shards: 14 });
         } else {
           state.runBonked += 1;
           state.runCounts.jerk += 1;
@@ -4068,7 +4248,11 @@
           SoundFX.hitWeapon(w.id, state.combo);
           SoundFX.wail("hit", state.combo);
           if (state.combo >= 4) triggerCardShake();
-          spawnHitBurst(pos.x, pos.y, { word: w.word, color: "#FF85A1", big: false, shards: 10 });
+          const hitWords = ["C8!", "씨발!", w.word];
+          const hitWord = state.wailEnabled && state.wailMode === "c8"
+            ? hitWords[state.combo % hitWords.length]
+            : w.word;
+          spawnHitBurst(pos.x, pos.y, { word: hitWord, color: "#FF85A1", big: false, shards: 10 });
         }
 
         if (dom) {
@@ -4442,20 +4626,33 @@
           if (!wm || !WAIL_MODES[wm]) return;
           if (wm !== "record" && state.isRecording) stopRecording();
           state.wailMode = wm;
+          state.wailEnabled = true;
           savePrefs();
           syncHomeSelectors();
-          if (wm === "off") {
-            SoundFX.stopWail();
-            SoundFX.tap();
-          } else {
-            SoundFX.wail("hit", 2, true);
-          }
+          SoundFX.ensure();
+          warmDecodeAllClips();
+          SoundFX.wail("hit", 2, true);
         });
       });
 
+      els.btnWailToggle.addEventListener("click", () => {
+        state.wailEnabled = !state.wailEnabled;
+        savePrefs();
+        syncHomeSelectors();
+        if (!state.wailEnabled) {
+          SoundFX.stopWail();
+          showToast("🔇 已關閉渣男配音");
+        } else {
+          SoundFX.ensure();
+          warmDecodeAllClips();
+          SoundFX.tap();
+          showToast("🔊 已開啟渣男配音！");
+        }
+      });
+
       els.btnWailTest.addEventListener("click", () => {
-        if (state.wailMode === "off") {
-          showToast("目前哀嚎聲已關閉，先選一個模式試聽吧！");
+        if (!state.wailEnabled) {
+          showToast("配音已關閉，先點「配音關」打開試聽吧！");
           return;
         }
         if (state.muted) {
@@ -4463,7 +4660,8 @@
           return;
         }
         SoundFX.ensure();
-        SoundFX.wail("heavy", 3, true);
+        warmDecodeAllClips();
+        SoundFX.wail("hit", 2, true);
       });
 
       els.btnRecordToggle.addEventListener("click", () => {
@@ -4509,8 +4707,16 @@
         showToast("↺ 已恢復預設綽號與台詞");
       });
 
-      els.btnPlay.addEventListener("click", () => startGame());
-      els.btnQuickEndless.addEventListener("click", () => startGame("endless"));
+      els.btnPlay.addEventListener("click", () => {
+        SoundFX.ensure();
+        warmDecodeAllClips();
+        startGame();
+      });
+      els.btnQuickEndless.addEventListener("click", () => {
+        SoundFX.ensure();
+        warmDecodeAllClips();
+        startGame("endless");
+      });
       els.btnUlt.addEventListener("click", (evt) => handleUlt(evt));
       els.bossBtn.addEventListener("click", (evt) => handleFinalBossHit(evt));
 
@@ -4539,6 +4745,7 @@
       state.custom = loadCustom();
       state.profile = loadProfile();
       loadRecordedClipMeta();
+      preloadClipAssets();
       renderPlayGrid();
       syncHomeSelectors();
       syncTopBar();
