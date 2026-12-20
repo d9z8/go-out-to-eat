@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF6EA">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="出門吃飯嗎">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFF0DC'/%3E%3Ccircle cx='32' cy='34' r='20' fill='%23FF6B4A'/%3E%3Cpath d='M16 32c0-9 7-16 16-16s16 7 16 16' fill='%23FFF9F0'/%3E%3Ccircle cx='25' cy='33' r='2.5' fill='%233A2A22'/%3E%3Ccircle cx='39' cy='33' r='2.5' fill='%233A2A22'/%3E%3Cpath d='M27 40q5 5 10 0' stroke='%233A2A22' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="description" content="給不想換衣服的你，一場只要 30 秒的小冒險。今天要出門吃飯嗎？">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="出門吃飯嗎？｜宅宅出門大作戰">
+  <meta property="og:description" content="給宅男宅女的 30 秒出門互動小遊戲，快來測測你的宅家結界耐久度 🍜">
+  <title>出門吃飯嗎？｜宅宅出門大作戰</title>
+  <style>
+    :root {
+      --bg-top: #FFF9F0;
+      --bg-mid: #FFEFDC;
+      --bg-bottom: #FFE4CA;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #3A2A22;
+      --text-sub: #7D675B;
+      --yes-bg: #FF6B4A;
+      --yes-dark: #D94B2B;
+      --yes-glow: rgba(255, 107, 74, 0.38);
+      --no-bg: #F1ECE6;
+      --no-dark: #D4CCC2;
+      --no-text: #6E6259;
+      --mint: #2EB686;
+      --mint-dark: #208F67;
+      --sunny: #FFB830;
+      --sunny-soft: #FFF4D6;
+      --border-soft: rgba(176, 98, 45, 0.14);
+      --shadow-card: 0 16px 40px rgba(176, 98, 45, 0.12), 0 4px 12px rgba(176, 98, 45, 0.06);
+      --font-stack: "PingFang TC", "Hiragino Sans TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+    }
+
+    body {
+      font-family: var(--font-stack);
+      color: var(--text-main);
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(16px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(2px);
+    }
+
+    body::before {
+      width: 240px;
+      height: 240px;
+      top: -60px;
+      right: -70px;
+      background: radial-gradient(circle, rgba(255, 184, 48, 0.28) 0%, rgba(255, 184, 48, 0) 72%);
+    }
+
+    body::after {
+      width: 260px;
+      height: 260px;
+      bottom: -80px;
+      left: -80px;
+      background: radial-gradient(circle, rgba(255, 107, 74, 0.18) 0%, rgba(255, 107, 74, 0) 72%);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 4px;
+    }
+
+    .top-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      box-shadow: 0 3px 10px rgba(176, 98, 45, 0.06);
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .pill-streak {
+      background: var(--sunny-soft);
+      border-color: rgba(255, 184, 48, 0.4);
+      color: #825200;
+    }
+
+    .sound-btn {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-main);
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 4px 10px rgba(176, 98, 45, 0.08);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .sound-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Main Card */
+    .game-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      padding: 26px 22px 24px;
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+
+    .screen.active {
+      display: flex;
+      animation: popIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes wiggleNo {
+      0%, 100% { transform: rotate(0deg) scale(var(--no-scale, 1)) translate(var(--no-x, 0px), var(--no-y, 0px)); }
+      20% { transform: rotate(-5deg) scale(var(--no-scale, 1)) translate(var(--no-x, 0px), var(--no-y, 0px)); }
+      40% { transform: rotate(5deg) scale(var(--no-scale, 1)) translate(var(--no-x, 0px), var(--no-y, 0px)); }
+      60% { transform: rotate(-3deg) scale(var(--no-scale, 1)) translate(var(--no-x, 0px), var(--no-y, 0px)); }
+      80% { transform: rotate(3deg) scale(var(--no-scale, 1)) translate(var(--no-x, 0px), var(--no-y, 0px)); }
+    }
+
+    @keyframes yesPulse {
+      0%, 100% { box-shadow: 0 8px 20px var(--yes-glow); }
+      50% { box-shadow: 0 10px 28px rgba(255, 107, 74, 0.62), 0 0 0 6px rgba(255, 107, 74, 0.16); }
+    }
+
+    @keyframes slotBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #FFF1E4;
+      color: #B4532A;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 12px;
+    }
+
+    .mascot-box {
+      width: 156px;
+      height: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 2px auto 10px;
+      animation: gentleFloat 3.4s ease-in-out infinite;
+    }
+
+    .mascot-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .mascot-box.compact {
+      width: 132px;
+      height: 114px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 8.8vw, 40px);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: 0.02em;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(22px, 6vw, 26px);
+      font-weight: 900;
+      line-height: 1.28;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-sub);
+      margin-bottom: 22px;
+      max-width: 310px;
+    }
+
+    /* Tactile Buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 54px;
+      padding: 12px 20px;
+      border-radius: 18px;
+      text-decoration: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-bottom-width 0.12s ease,
+                  background-color 0.2s ease,
+                  color 0.2s ease,
+                  box-shadow 0.2s ease,
+                  opacity 0.2s ease;
+    }
+
+    .btn-row-text {
+      flex-direction: row;
+      gap: 8px;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: var(--yes-bg);
+      color: #FFFFFF;
+      border-bottom: 5px solid var(--yes-dark);
+      box-shadow: 0 8px 20px var(--yes-glow);
+      font-size: 18px;
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-mint {
+      background: var(--mint);
+      color: #FFFFFF;
+      border-bottom: 5px solid var(--mint-dark);
+      box-shadow: 0 8px 20px rgba(46, 182, 134, 0.28);
+      font-size: 17px;
+    }
+
+    .btn-mint:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-soft {
+      background: var(--no-bg);
+      color: var(--text-main);
+      border-bottom: 5px solid var(--no-dark);
+      font-size: 16px;
+    }
+
+    .btn-soft:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1.5px dashed rgba(125, 103, 91, 0.32);
+      border-bottom-width: 1.5px;
+      color: var(--text-sub);
+      min-height: 44px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 14px;
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.97);
+    }
+
+    .btn-link {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 8px 10px;
+      margin-top: 8px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    /* Step 2: Speech bubble & Strict 2-column choice row */
+    .speech-bubble {
+      position: relative;
+      width: 100%;
+      background: #FFF6E9;
+      border: 1.5px solid #FAD9B8;
+      border-radius: 18px;
+      padding: 12px 15px;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #5A3A28;
+      margin-bottom: 16px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speech-bubble::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 14px;
+      height: 14px;
+      background: #FFF6E9;
+      border-left: 1.5px solid #FAD9B8;
+      border-top: 1.5px solid #FAD9B8;
+    }
+
+    .choice-heading {
+      margin-bottom: 18px;
+    }
+
+    /* CRITICAL: Always side-by-side — Left = 是, Right = 否 */
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      width: 100%;
+      align-items: stretch;
+      margin-bottom: 16px;
+    }
+
+    .choice-slot {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .choice-btn {
+      width: 100%;
+      min-width: 0;
+      min-height: 92px;
+      padding: 14px 10px;
+      border-radius: 22px;
+      position: relative;
+      transform-origin: center center;
+    }
+
+    .choice-btn .choice-main {
+      font-size: clamp(28px, 8vw, 34px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 0.04em;
+    }
+
+    .choice-btn .choice-sub {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      opacity: 0.92;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .btn-yes {
+      background: var(--yes-bg);
+      color: #FFFFFF;
+      border-bottom: 6px solid var(--yes-dark);
+      box-shadow: 0 8px 20px var(--yes-glow);
+      transform: scale(var(--yes-scale, 1));
+      z-index: 2;
+    }
+
+    .btn-yes.pulsing {
+      animation: yesPulse 1.35s ease-in-out infinite;
+    }
+
+    .btn-yes:active {
+      transform: translateY(3px) scale(var(--yes-scale, 1));
+      border-bottom-width: 2px;
+    }
+
+    .btn-no {
+      background: var(--no-bg);
+      color: var(--no-text);
+      border-bottom: 6px solid var(--no-dark);
+      box-shadow: 0 5px 12px rgba(90, 74, 62, 0.08);
+      transform: scale(var(--no-scale, 1)) translate(var(--no-x, 0px), var(--no-y, 0px)) rotate(var(--no-rot, 0deg));
+      z-index: 1;
+    }
+
+    .btn-no:active {
+      transform: translateY(3px) scale(var(--no-scale, 1)) translate(var(--no-x, 0px), var(--no-y, 0px)) rotate(var(--no-rot, 0deg));
+      border-bottom-width: 2px;
+    }
+
+    .btn-no.wiggle {
+      animation: wiggleNo 0.42s ease-in-out;
+    }
+
+    .btn-no.converted {
+      background: var(--yes-bg);
+      color: #FFFFFF;
+      border-bottom-color: var(--yes-dark);
+      box-shadow: 0 8px 20px var(--yes-glow);
+    }
+
+    /* Barrier Durability Meter */
+    .barrier-box {
+      width: 100%;
+      background: #FAF5F0;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .barrier-box.visible {
+      display: flex;
+      animation: popIn 0.25s ease both;
+    }
+
+    .barrier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-sub);
+    }
+
+    .barrier-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #EAE0D5;
+      overflow: hidden;
+    }
+
+    .barrier-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FF9C42, #FF6B4A);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+    }
+
+    .barrier-blocks {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .barrier-block {
+      height: 5px;
+      border-radius: 4px;
+      background: #FF8E53;
+      transition: opacity 0.25s ease, transform 0.25s ease, background 0.25s ease;
+    }
+
+    .barrier-block.broken {
+      background: #E2D8CE;
+      opacity: 0.45;
+      transform: scaleY(0.7);
+    }
+
+    .rest-link {
+      display: none;
+    }
+
+    .rest-link.visible {
+      display: inline-block;
+    }
+
+    /* Step 3: Rest screen */
+    .rest-tips {
+      width: 100%;
+      background: #FFF7EC;
+      border: 1px solid #F6DEC2;
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: left;
+      font-size: 14px;
+      line-height: 1.7;
+      color: #674E3E;
+      margin-bottom: 20px;
+    }
+
+    .stack-actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Step 4: Food Slot Machine */
+    .filter-scroll {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .filter-chip {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #EADFD3;
+      background: #FFFFFF;
+      color: var(--text-sub);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.16s ease;
+    }
+
+    .filter-chip.active {
+      background: #3A2A22;
+      border-color: #3A2A22;
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(58, 42, 34, 0.2);
+    }
+
+    .slot-card {
+      width: 100%;
+      background: linear-gradient(160deg, #FFFDF9 0%, #FFF4E5 100%);
+      border: 2px solid #F7DEC0;
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 16px;
+      box-shadow: inset 0 2px 8px rgba(176, 98, 45, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-height: 184px;
+      justify-content: center;
+    }
+
+    .slot-card.spinning {
+      border-color: #FFB830;
+    }
+
+    .slot-card.locked {
+      animation: slotBump 0.34s ease;
+    }
+
+    .food-emoji {
+      font-size: 56px;
+      line-height: 1.1;
+      transition: transform 0.1s ease;
+    }
+
+    .slot-card.spinning .food-emoji {
+      transform: scale(0.92);
+      opacity: 0.82;
+    }
+
+    .food-name {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .food-reason {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text-sub);
+    }
+
+    .food-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #E9F8F2;
+      color: #1A7A58;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .food-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 0.9fr 1.25fr;
+      gap: 10px;
+    }
+
+    /* Step 5: Prep Micro-quests */
+    .target-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FFF0E6;
+      color: #C44D27;
+      font-size: 13.5px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      max-width: 100%;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      margin-bottom: 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      border-radius: 999px;
+      background: #EFE6DC;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FFB830, #2EB686);
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .quest-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .quest-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 12px 13px;
+      border-radius: 16px;
+      border: 2px solid #EFE5DA;
+      background: #FFFFFF;
+      text-align: left;
+      font-family: inherit;
+      color: var(--text-main);
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: all 0.18s ease;
+    }
+
+    .quest-item:active {
+      transform: scale(0.985);
+    }
+
+    .quest-item.done {
+      border-color: #8FDAC0;
+      background: #F1FBF7;
+    }
+
+    .quest-check {
+      flex: 0 0 26px;
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      border: 2px solid #D5C8BA;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 900;
+      color: transparent;
+      background: #FFFFFF;
+      transition: all 0.18s ease;
+    }
+
+    .quest-item.done .quest-check {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #FFFFFF;
+    }
+
+    .quest-text {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+
+    .quest-item.done .quest-text {
+      color: #207A5B;
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .quest-pts {
+      flex: 0 0 auto;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #FFF3DC;
+      color: #A06100;
+    }
+
+    .quest-item.done .quest-pts {
+      background: #D9F5EA;
+      color: #187050;
+    }
+
+    .timer-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: #FAF5EE;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .timer-display {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #DFD3C5;
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .timer-btn.running {
+      background: #FFEDE4;
+      border-color: #FF8E6D;
+      color: #C44625;
+    }
+
+    .btn-depart {
+      background: var(--yes-bg);
+      color: #FFFFFF;
+      border-bottom: 5px solid var(--yes-dark);
+      box-shadow: 0 8px 20px var(--yes-glow);
+      font-size: 17px;
+    }
+
+    .btn-depart.ready {
+      background: var(--mint);
+      border-bottom-color: var(--mint-dark);
+      box-shadow: 0 8px 22px rgba(46, 182, 134, 0.36);
+      animation: yesPulse 1.5s ease-in-out infinite;
+    }
+
+    .btn-depart:active {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    /* Step 6: Victory Screen */
+    .stats-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: #FFF7EC;
+      border: 1.5px solid #F6DEC2;
+      border-radius: 18px;
+      padding: 12px 10px;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--yes-bg);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+
+    .victory-summary {
+      width: 100%;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+    }
+
+    /* Overlays */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(24px, env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(18px);
+      background: rgba(58, 42, 34, 0.94);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 60;
+      max-width: calc(100vw - 28px);
+      text-align: center;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Small phone refinements (keep .choice-row strictly 2 columns!) */
+    @media (max-width: 360px) {
+      .game-card {
+        padding: 22px 16px 20px;
+        border-radius: 24px;
+      }
+
+      .choice-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .choice-btn {
+        min-height: 84px;
+        padding: 12px 6px;
+      }
+
+      .choice-btn .choice-sub {
+        font-size: 11px;
+      }
+
+      .food-actions {
+        grid-template-columns: 1fr 1.2fr;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app-shell">
+    <header class="top-bar">
+      <div class="top-pills">
+        <span class="pill" id="time-badge">🌤️ 覓食時間到</span>
+        <span class="pill pill-streak" id="streak-pill">🏆 已出門 0 次</span>
+      </div>
+      <button type="button" class="sound-btn" id="btn-sound" aria-label="切換音效">🔊</button>
+    </header>
+
+    <section class="game-card" aria-live="polite">
+      <!-- Screen 1: Entry -->
+      <div id="screen-entry" class="screen active">
+        <span class="eyebrow">🏠 宅家防線檢測中</span>
+        <div class="mascot-box" id="mascot-entry" aria-hidden="true"></div>
+        <h1>出門吃飯嗎</h1>
+        <p class="subtitle">給不想換衣服的你，一場只要 30 秒的小冒險。</p>
+        <button type="button" class="btn btn-primary btn-full btn-row-text" id="btn-start">
+          <span>點擊開始 →</span>
+        </button>
+        <p class="footer-note" id="entry-note">放心，不會強迫你社交 ✨</p>
+      </div>
+
+      <!-- Screen 2: Choice (Left = 是, Right = 否) -->
+      <div id="screen-choice" class="screen">
+        <div class="mascot-box compact" id="mascot-choice" aria-hidden="true"></div>
+        <div class="speech-bubble" id="choice-bubble">外面陽光剛好，出門吃點熱騰騰的吧～</div>
+        <h2 class="choice-heading">今天要出門吃飯嗎？</h2>
+
+        <div class="choice-row">
+          <div class="choice-slot">
+            <button type="button" class="btn choice-btn btn-yes" id="btn-yes">
+              <span class="choice-main">是</span>
+              <span class="choice-sub" id="yes-sub">踏出家門！</span>
+            </button>
+          </div>
+          <div class="choice-slot">
+            <button type="button" class="btn choice-btn btn-no" id="btn-no">
+              <span class="choice-main" id="no-main">否</span>
+              <span class="choice-sub" id="no-sub">想當馬鈴薯</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="barrier-box" id="no-counter-hint">
+          <div class="barrier-top">
+            <span>🛡️ 宅家結界耐久度</span>
+            <span id="barrier-pct">100%</span>
+          </div>
+          <div class="barrier-track">
+            <div class="barrier-fill" id="barrier-fill"></div>
+          </div>
+          <div class="barrier-blocks" id="barrier-blocks" aria-hidden="true">
+            <span class="barrier-block"></span>
+            <span class="barrier-block"></span>
+            <span class="barrier-block"></span>
+            <span class="barrier-block"></span>
+            <span class="barrier-block"></span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-link rest-link" id="btn-rest-mode">
+          今天真的身體不舒服／刮風下大雨？
+        </button>
+      </div>
+
+      <!-- Screen 3: Gentle Rest Mode -->
+      <div id="screen-rest" class="screen">
+        <div class="mascot-box compact" id="mascot-rest" aria-hidden="true"></div>
+        <h2>今天好好休息也完全沒關係 💛</h2>
+        <div class="rest-tips">
+          你已經很棒了！天氣不好或身體累的時候，留在安全的家裡充充電才是正解：<br>
+          • 先喝一大杯溫開水 💧<br>
+          • 吃點熱呼呼、容易消化的東西 🥣<br>
+          • 等狀態好了，我們再一起出門冒險！
+        </div>
+        <div class="stack-actions">
+          <button type="button" class="btn btn-mint btn-full btn-row-text" id="btn-back-choice">
+            <span>其實我還行！回去重新決定</span>
+          </button>
+          <button type="button" class="btn btn-soft btn-full btn-row-text" id="btn-rest-home">
+            <span>回到首頁</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Screen 4: Food Slot Machine -->
+      <div id="screen-food" class="screen">
+        <span class="eyebrow">🎰 解決選擇障礙</span>
+        <h2>出門去吃什麼好？</h2>
+        <div class="filter-scroll" id="filter-bar" role="group" aria-label="餐點分類">
+          <button type="button" class="filter-chip active" data-cat="all">全部</button>
+          <button type="button" class="filter-chip" data-cat="budget">銅板省錢</button>
+          <button type="button" class="filter-chip" data-cat="warm">熱騰騰</button>
+          <button type="button" class="filter-chip" data-cat="light">散步輕食</button>
+          <button type="button" class="filter-chip" data-cat="treat">犒賞自己</button>
+        </div>
+
+        <div class="slot-card" id="slot-card">
+          <div class="food-emoji" id="food-emoji">🍜</div>
+          <div class="food-name" id="food-name">準備開轉⋯⋯</div>
+          <div class="food-reason" id="food-reason">點一下「換一個」，讓命運幫你決定！</div>
+          <div class="food-social" id="food-social">🔋 社交耗電：極低</div>
+        </div>
+
+        <div class="food-actions">
+          <button type="button" class="btn btn-soft btn-row-text" id="btn-reroll">
+            <span>🎲 換一個</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-row-text" id="btn-lock-food">
+            <span>就決定是它！→</span>
+          </button>
+        </div>
+        <button type="button" class="btn-link" id="btn-food-back">回上一步重選</button>
+      </div>
+
+      <!-- Screen 5: Prep Micro-quests -->
+      <div id="screen-prep" class="screen">
+        <div class="target-badge" id="prep-food-badge">🎯 目標：滷肉飯＋燙青菜</div>
+        <h2>解除宅家封印！</h2>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>出門勇氣值</span>
+            <span id="prep-progress-label">0 / 100 勇氣值</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="prep-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="quest-list" id="quest-list"></div>
+
+        <div class="timer-row">
+          <span class="timer-display" id="timer-display">⏱️ 限時挑戰：60 秒</span>
+          <button type="button" class="timer-btn" id="btn-timer">開始衝刺</button>
+        </div>
+
+        <button type="button" class="btn btn-depart btn-full btn-row-text" id="btn-depart">
+          <span>我已準備好，直接出發！ (0/4)</span>
+        </button>
+        <button type="button" class="btn-link" id="btn-prep-back">換一家吃的</button>
+      </div>
+
+      <!-- Screen 6: Victory -->
+      <div id="screen-victory" class="screen">
+        <span class="eyebrow">🎉 今日成就解鎖</span>
+        <div class="mascot-box compact" id="mascot-victory" aria-hidden="true"></div>
+        <h2 id="victory-title">你成功戰勝宅力場了！</h2>
+        <p class="victory-summary" id="victory-summary"></p>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" id="stat-total">1</div>
+            <div class="stat-label">累積出門次數</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-streak">1 天</div>
+            <div class="stat-label">連續出門紀錄</div>
+          </div>
+        </div>
+
+        <div class="stack-actions">
+          <a class="btn btn-primary btn-full btn-row-text" id="btn-maps" href="https://www.google.com/maps/" target="_blank" rel="noopener noreferrer">
+            <span>📍 用 Google 地圖找附近</span>
+          </a>
+          <button type="button" class="btn btn-mint btn-full btn-row-text" id="btn-share">
+            <span>📣 炫耀今日勇者戰績</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-full btn-row-text" id="btn-replay">
+            <span>↺ 再玩一次</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "go_out_to_eat_stats_v1";
+
+      const NO_STAGES = [
+        {
+          mood: "no1",
+          bubble: "外送費又要加 45 元欸，出門省起來多加一顆蛋不好嗎？🍳",
+          yesSub: "省外送費！",
+          noSub: "床還在抱我",
+          yesScale: 1.03,
+          noScale: 0.93,
+          noX: 0,
+          noY: 2,
+          noRot: -2,
+          barrierPct: 80,
+          pulse: false,
+          convert: false
+        },
+        {
+          mood: "no2",
+          bubble: "你的腳已經忘記柏油路長什麼樣子了⋯⋯給它們五分鐘散步好嗎？👟",
+          yesSub: "出發覓食！",
+          noSub: "我再躺一下",
+          yesScale: 1.05,
+          noScale: 0.87,
+          noX: 2,
+          noY: 4,
+          noRot: 3,
+          barrierPct: 60,
+          pulse: false,
+          convert: false
+        },
+        {
+          mood: "no3",
+          bubble: "轉角剛起鍋的香氣，外送悶在塑膠袋裡根本吃不到啊！🍜",
+          yesSub: "選我啦！",
+          noSub: "外面有風耶",
+          yesScale: 1.06,
+          noScale: 0.81,
+          noX: -2,
+          noY: 5,
+          noRot: -4,
+          barrierPct: 40,
+          pulse: false,
+          convert: false
+        },
+        {
+          mood: "no4",
+          bubble: "只要踏出家門 5 分鐘就算今日英雄！只去超商尋寶也算數！🦸",
+          yesSub: "走吧英雄！",
+          noSub: "結界快裂了",
+          yesScale: 1.07,
+          noScale: 0.75,
+          noX: 3,
+          noY: 6,
+          noRot: 4,
+          barrierPct: 20,
+          pulse: true,
+          convert: false
+        },
+        {
+          mood: "no5",
+          bubble: "好吧⋯⋯那如果只是「走出去呼吸一口空氣順便看想吃什麼」呢？",
+          yesSub: "一起出發！",
+          noSub: "好啦…被你說服",
+          yesScale: 1.06,
+          noScale: 1.0,
+          noX: 0,
+          noY: 0,
+          noRot: 0,
+          barrierPct: 0,
+          pulse: true,
+          convert: true
+        }
+      ];
+
+      const FOOD_LIST = [
+        // 銅板省錢 (budget)
+        {
+          name: "滷肉飯＋燙青菜",
+          emoji: "🍚",
+          cat: "budget",
+          reason: "銅板價就能吃得超滿足，熱騰騰滷汁一淋上去立刻醒過來。",
+          social: "極低（點完安靜開吃）",
+          mapQuery: "滷肉飯"
+        },
+        {
+          name: "酥脆鍋貼＋酸辣湯",
+          emoji: "🥟",
+          cat: "budget",
+          reason: "剛煎好的金黃冰花外皮，外送回家絕對會軟掉，現場吃才神。",
+          social: "極低（畫單結帳就搞定）",
+          mapQuery: "鍋貼"
+        },
+        {
+          name: "街角乾麵＋貢丸湯",
+          emoji: "🍜",
+          cat: "budget",
+          reason: "最簡單也最療癒的巷口美味，加點辣椒油直接滿血復活。",
+          social: "極低（一個人坐吧台很自在）",
+          mapQuery: "乾麵 麵店"
+        },
+        {
+          name: "便利商店尋寶計畫",
+          emoji: "🏪",
+          cat: "budget",
+          reason: "出門門檻最低的任務！走去晃一圈，挑個新品御飯糰＋飲料。",
+          social: "零壓力（完全不用講話也行）",
+          mapQuery: "便利商店"
+        },
+        // 熱騰騰 (warm)
+        {
+          name: "熱騰騰拉麵",
+          emoji: "🍥",
+          cat: "warm",
+          reason: "濃郁湯頭加上叉燒與溏心蛋，坐進個人隔間吃麵簡直宅宅天堂。",
+          social: "極低（很多店都有單人座）",
+          mapQuery: "拉麵"
+        },
+        {
+          name: "紅燒牛肉麵",
+          emoji: "🥩",
+          cat: "warm",
+          reason: "大口吸麵配暖胃湯頭，走回家的時候整個人都會發光。",
+          social: "低（點完就能放空滑手機）",
+          mapQuery: "牛肉麵"
+        },
+        {
+          name: "日式咖哩飯",
+          emoji: "🍛",
+          cat: "warm",
+          reason: "濃醇咖哩配熱白飯零踩雷，是讓心情瞬間變好的溫柔碳水。",
+          social: "極低（一個人吃超常見）",
+          mapQuery: "日式咖哩"
+        },
+        {
+          name: "韓式石鍋拌飯",
+          emoji: "🥘",
+          cat: "warm",
+          reason: "滋滋作響的焦脆鍋巴只有內用吃得到，順便把今天煩惱拌一拌。",
+          social: "低（邊吃邊看鍋巴很療癒）",
+          mapQuery: "石鍋拌飯 韓式料理"
+        },
+        {
+          name: "暖胃小火鍋",
+          emoji: "🍲",
+          cat: "warm",
+          reason: "一個人也能開鍋！滾燙高湯＋自助吧，出門吹風後吃最舒服。",
+          social: "極低（專心煮料沒空尷尬）",
+          mapQuery: "小火鍋 個人鍋"
+        },
+        {
+          name: "現煮皮蛋瘦肉粥",
+          emoji: "🥣",
+          cat: "warm",
+          reason: "胃有點累或不想吃太油的時候，這碗熱粥就是溫柔的擁抱。",
+          social: "極低（快閃完食好輕鬆）",
+          mapQuery: "皮蛋瘦肉粥 廣東粥"
+        },
+        // 散步輕食 (light)
+        {
+          name: "巷弄早午餐吐司",
+          emoji: "🥪",
+          cat: "light",
+          reason: "走五分鐘去買份香酥熱壓吐司或蛋餅，順便曬五分鐘太陽。",
+          social: "低（外帶邊走或坐窗邊都行）",
+          mapQuery: "早午餐 吐司"
+        },
+        {
+          name: "清爽壽司／鮭魚丼",
+          emoji: "🍣",
+          cat: "light",
+          reason: "不油膩又很有滿足感，吃完整個人輕盈又有精神。",
+          social: "極低（平板點餐超友善）",
+          mapQuery: "壽司 鮭魚丼"
+        },
+        {
+          name: "咖啡廳輕食三明治",
+          emoji: "☕",
+          cat: "light",
+          reason: "找個安靜角落喝杯咖啡吃點輕食，假裝自己是日劇主角。",
+          social: "極低（戴上耳機就是結界）",
+          mapQuery: "咖啡廳 輕食"
+        },
+        {
+          name: "泰式打拋豬飯",
+          emoji: "🌿",
+          cat: "light",
+          reason: "微辣開胃又超下飯，配一顆半熟荷包蛋直接拯救低氣壓。",
+          social: "低（快速上菜吃完收工）",
+          mapQuery: "泰式 打拋豬飯"
+        },
+        // 犒賞自己 (treat)
+        {
+          name: "義式濃郁義大利麵",
+          emoji: "🍝",
+          cat: "treat",
+          reason: "今天肯走出家門已經贏過昨天的自己，值得吃盤好麵慶祝！",
+          social: "低（坐下來慢慢享受）",
+          mapQuery: "義大利麵"
+        },
+        {
+          name: "脆皮雞排＋鮮奶茶",
+          emoji: "🍗",
+          cat: "treat",
+          reason: "散步買份熱騰騰雞排配上冰涼鮮奶茶，這才叫人間煙火。",
+          social: "極低（買完就能開心邊逛）",
+          mapQuery: "雞排 手搖飲"
+        },
+        {
+          name: "鐵板燒套餐",
+          emoji: "🍳",
+          cat: "treat",
+          reason: "看師傅在面前爆炒高麗菜超舒壓，白飯湯品還能免費續。",
+          social: "低（專心看料理秀不用聊天）",
+          mapQuery: "鐵板燒"
+        },
+        {
+          name: "鹹酥雞散步餐",
+          emoji: "🍢",
+          cat: "treat",
+          reason: "去夜市或街角點幾樣最愛炸物，九層塔香氣一出來什麼煩惱都沒了。",
+          social: "極低（自己夾菜超自在）",
+          mapQuery: "鹹酥雞"
+        }
+      ];
+
+      const QUEST_STEPS = [
+        { text: "離開椅子／床鋪，站起來伸個懶腰", pts: 20 },
+        { text: "換上最輕鬆、不用思考的出門衣服", pts: 20 },
+        { text: "帶上手機、鑰匙、錢包（或悠遊卡）", pts: 20 },
+        { text: "穿上鞋子，把手放到門把上！", pts: 40 }
+      ];
+
+      // State
+      const state = {
+        noCount: 0,
+        activeCat: "all",
+        selectedFood: FOOD_LIST[0],
+        lastFoodName: "",
+        checked: QUEST_STEPS.map(() => false),
+        timerSec: 60,
+        timerRunning: false,
+        stats: { total: 0, streak: 0, lastDate: "" }
+      };
+
+      let spinInterval = null;
+      let countdownInterval = null;
+      let toastTimeout = null;
+      let confettiRaf = null;
+      let audioCtx = null;
+      let muted = false;
+
+      // DOM References
+      const els = {
+        timeBadge: document.getElementById("time-badge"),
+        streakPill: document.getElementById("streak-pill"),
+        btnSound: document.getElementById("btn-sound"),
+        toast: document.getElementById("toast"),
+        confettiCanvas: document.getElementById("confetti-canvas"),
+
+        screenEntry: document.getElementById("screen-entry"),
+        screenChoice: document.getElementById("screen-choice"),
+        screenRest: document.getElementById("screen-rest"),
+        screenFood: document.getElementById("screen-food"),
+        screenPrep: document.getElementById("screen-prep"),
+        screenVictory: document.getElementById("screen-victory"),
+
+        mascotEntry: document.getElementById("mascot-entry"),
+        mascotChoice: document.getElementById("mascot-choice"),
+        mascotRest: document.getElementById("mascot-rest"),
+        mascotVictory: document.getElementById("mascot-victory"),
+
+        btnStart: document.getElementById("btn-start"),
+        entryNote: document.getElementById("entry-note"),
+
+        choiceBubble: document.getElementById("choice-bubble"),
+        btnYes: document.getElementById("btn-yes"),
+        yesSub: document.getElementById("yes-sub"),
+        btnNo: document.getElementById("btn-no"),
+        noMain: document.getElementById("no-main"),
+        noSub: document.getElementById("no-sub"),
+        noCounterHint: document.getElementById("no-counter-hint"),
+        barrierPct: document.getElementById("barrier-pct"),
+        barrierFill: document.getElementById("barrier-fill"),
+        barrierBlocks: document.getElementById("barrier-blocks"),
+        btnRestMode: document.getElementById("btn-rest-mode"),
+
+        btnBackChoice: document.getElementById("btn-back-choice"),
+        btnRestHome: document.getElementById("btn-rest-home"),
+
+        filterBar: document.getElementById("filter-bar"),
+        slotCard: document.getElementById("slot-card"),
+        foodEmoji: document.getElementById("food-emoji"),
+        foodName: document.getElementById("food-name"),
+        foodReason: document.getElementById("food-reason"),
+        foodSocial: document.getElementById("food-social"),
+        btnReroll: document.getElementById("btn-reroll"),
+        btnLockFood: document.getElementById("btn-lock-food"),
+        btnFoodBack: document.getElementById("btn-food-back"),
+
+        prepFoodBadge: document.getElementById("prep-food-badge"),
+        prepProgressLabel: document.getElementById("prep-progress-label"),
+        prepProgressFill: document.getElementById("prep-progress-fill"),
+        questList: document.getElementById("quest-list"),
+        timerDisplay: document.getElementById("timer-display"),
+        btnTimer: document.getElementById("btn-timer"),
+        btnDepart: document.getElementById("btn-depart"),
+        btnPrepBack: document.getElementById("btn-prep-back"),
+
+        victoryTitle: document.getElementById("victory-title"),
+        victorySummary: document.getElementById("victory-summary"),
+        statTotal: document.getElementById("stat-total"),
+        statStreak: document.getElementById("stat-streak"),
+        btnMaps: document.getElementById("btn-maps"),
+        btnShare: document.getElementById("btn-share"),
+        btnReplay: document.getElementById("btn-replay")
+      };
+
+      // Inline SVG Mascot Renderer (9 moods)
+      function renderMascot(mood) {
+        const bgCircle = mood === "victory"
+          ? `<circle cx="90" cy="78" r="60" fill="#FFE8B6"/>
+             <path d="M36 42l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FF6B4A"/>
+             <path d="M144 36l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#2EB686"/>
+             <circle cx="148" cy="108" r="5" fill="#FFB830"/>
+             <circle cx="30" cy="102" r="4" fill="#FF8E6D"/>`
+          : mood === "rest"
+          ? `<circle cx="90" cy="78" r="56" fill="#FFEAD2"/>`
+          : `<circle cx="90" cy="78" r="56" fill="#FFF0DB"/>`;
+
+        let props = "";
+        let eyes = `<circle cx="76" cy="74" r="4.5" fill="#3A2A22"/><circle cx="104" cy="74" r="4.5" fill="#3A2A22"/>`;
+        let cheeks = `<ellipse cx="64" cy="83" rx="7" ry="4" fill="#FF9E88" opacity="0.72"/><ellipse cx="116" cy="83" rx="7" ry="4" fill="#FF9E88" opacity="0.72"/>`;
+        let mouth = `<path d="M83 84 Q90 91 97 84" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+        let blanket = `<path d="M46 92 Q90 78 134 92 L138 122 Q90 132 42 122 Z" fill="#FFBE76" stroke="#E5984B" stroke-width="3"/>`;
+        let extras = "";
+
+        if (mood === "entry") {
+          // Glowing door behind + dumpling buddy peeking out
+          props = `
+            <rect x="112" y="24" width="38" height="72" rx="8" fill="#FFB830" stroke="#D98A1A" stroke-width="3"/>
+            <rect x="117" y="29" width="28" height="62" rx="5" fill="#FFF6D1"/>
+            <circle cx="123" cy="60" r="3" fill="#D98A1A"/>
+          `;
+          blanket = `<path d="M42 94 Q88 76 128 96 L130 124 Q86 132 38 122 Z" fill="#FF9F7A" stroke="#E07B56" stroke-width="3"/>`;
+          eyes = `
+            <circle cx="74" cy="73" r="4.8" fill="#3A2A22"/>
+            <circle cx="76" cy="71" r="1.5" fill="#FFFFFF"/>
+            <circle cx="101" cy="73" r="4.8" fill="#3A2A22"/>
+            <circle cx="103" cy="71" r="1.5" fill="#FFFFFF"/>
+          `;
+          mouth = `<path d="M83 83 Q88 89 94 83" stroke="#3A2A22" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+        } else if (mood === "neutral") {
+          eyes = `
+            <circle cx="76" cy="73" r="5" fill="#3A2A22"/>
+            <circle cx="78" cy="71" r="1.6" fill="#FFFFFF"/>
+            <circle cx="104" cy="73" r="5" fill="#3A2A22"/>
+            <circle cx="106" cy="71" r="1.6" fill="#FFFFFF"/>
+          `;
+          extras = `<path d="M128 46 Q135 42 138 49" stroke="#FFB830" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+        } else if (mood === "no1") {
+          eyes = `
+            <path d="M69 72 Q76 76 82 71" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <path d="M98 71 Q104 76 111 72" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          `;
+          mouth = `<ellipse cx="90" cy="85" rx="4.5" ry="5.5" fill="#3A2A22"/>`;
+          extras = `<path d="M124 44 L132 54" stroke="#5FA8D3" stroke-width="3" stroke-linecap="round"/><circle cx="133" cy="58" r="3" fill="#5FA8D3"/>`;
+        } else if (mood === "no2") {
+          eyes = `
+            <circle cx="76" cy="74" r="5.5" fill="#3A2A22"/>
+            <circle cx="74" cy="72" r="2" fill="#FFFFFF"/>
+            <circle cx="104" cy="74" r="5.5" fill="#3A2A22"/>
+            <circle cx="102" cy="72" r="2" fill="#FFFFFF"/>
+          `;
+          mouth = `<path d="M82 88 Q90 82 98 88" stroke="#3A2A22" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+          extras = `<path d="M62 60 L72 64 M118 60 L108 64" stroke="#8C6D5B" stroke-width="2.8" stroke-linecap="round"/>`;
+        } else if (mood === "no3") {
+          eyes = `
+            <circle cx="76" cy="74" r="6" fill="#3A2A22"/>
+            <circle cx="78" cy="72" r="2.2" fill="#FFFFFF"/>
+            <circle cx="104" cy="74" r="6" fill="#3A2A22"/>
+            <circle cx="106" cy="72" r="2.2" fill="#FFFFFF"/>
+          `;
+          mouth = `<path d="M82 87 Q86 83 90 87 Q94 83 98 87" stroke="#3A2A22" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+          extras = `<path d="M124 50 Q128 38 132 50 Q132 56 128 56 Q124 56 124 50 Z" fill="#63B3ED"/>`;
+        } else if (mood === "no4") {
+          eyes = `
+            <path d="M70 72 L81 76 L70 79" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M110 72 L99 76 L110 79" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          `;
+          mouth = `<path d="M82 87 Q90 81 98 87" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+          blanket = `<path d="M46 96 Q90 84 134 96 L138 122 Q90 132 42 122 Z" fill="#FFD166" stroke="#E0A422" stroke-width="3"/>`;
+          extras = `<path d="M46 50 L54 44 M44 60 L53 58 M134 50 L126 44" stroke="#FF6B4A" stroke-width="3" stroke-linecap="round"/>`;
+        } else if (mood === "no5") {
+          eyes = `
+            <circle cx="76" cy="73" r="4.8" fill="#3A2A22"/>
+            <circle cx="78" cy="71" r="1.8" fill="#FFFFFF"/>
+            <circle cx="104" cy="73" r="4.8" fill="#3A2A22"/>
+            <circle cx="106" cy="71" r="1.8" fill="#FFFFFF"/>
+          `;
+          mouth = `<path d="M82 84 Q90 92 98 84" stroke="#3A2A22" stroke-width="3.2" fill="none" stroke-linecap="round"/>`;
+          blanket = `<path d="M48 100 Q90 88 132 100 L134 122 Q90 130 46 122 Z" fill="#7CE0B8" stroke="#2EB686" stroke-width="3"/>`;
+          extras = `<text x="122" y="54" font-size="22" font-weight="900" fill="#FF6B4A">✨</text><text x="42" y="58" font-size="18" font-weight="900" fill="#FFB830">!</text>`;
+        } else if (mood === "rest") {
+          eyes = `
+            <path d="M70 75 Q76 70 82 75" stroke="#3A2A22" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M98 75 Q104 70 110 75" stroke="#3A2A22" stroke-width="3" fill="none" stroke-linecap="round"/>
+          `;
+          mouth = `<path d="M85 85 Q90 89 95 85" stroke="#3A2A22" stroke-width="2.8" fill="none" stroke-linecap="round"/>`;
+          blanket = `<path d="M46 92 Q90 79 134 92 L138 122 Q90 132 42 122 Z" fill="#B8D8D8" stroke="#7AA5A5" stroke-width="3"/>`;
+          extras = `
+            <rect x="108" y="88" width="24" height="22" rx="6" fill="#FFFFFF" stroke="#8C6D5B" stroke-width="2.5"/>
+            <path d="M132 93 Q139 93 139 99 Q139 105 132 105" fill="none" stroke="#8C6D5B" stroke-width="2.5"/>
+            <path d="M114 82 Q112 76 116 72 M122 81 Q120 75 124 70" stroke="#A78A7A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          `;
+        } else if (mood === "victory") {
+          eyes = `
+            <path d="M69 75 Q76 66 83 75" stroke="#3A2A22" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+            <path d="M97 75 Q104 66 111 75" stroke="#3A2A22" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+          `;
+          mouth = `<path d="M80 82 Q90 95 100 82 Z" fill="#FF6B4A" stroke="#3A2A22" stroke-width="2.6" stroke-linejoin="round"/>`;
+          blanket = `<path d="M44 102 L58 88 L122 88 L136 102 L130 124 Q90 132 50 124 Z" fill="#2EB686" stroke="#208F67" stroke-width="3"/>`;
+          extras = `
+            <path d="M68 42 L76 26 L90 36 L104 26 L112 42 Z" fill="#FFB830" stroke="#D98A1A" stroke-width="2.6" stroke-linejoin="round"/>
+            <circle cx="90" cy="36" r="3" fill="#FF6B4A"/>
+          `;
+        }
+
+        return `
+          <svg viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="出門吃飯小夥伴">
+            ${bgCircle}
+            ${props}
+            <ellipse cx="90" cy="126" rx="48" ry="10" fill="rgba(176, 98, 45, 0.14)"/>
+            <path d="M46 82 C46 48 134 48 134 82 C134 114 114 124 90 124 C66 124 46 114 46 82 Z" fill="#FFFDF9" stroke="#3A2A22" stroke-width="3.4"/>
+            <path d="M66 56 Q72 47 78 55" fill="none" stroke="#3A2A22" stroke-width="2.6" stroke-linecap="round"/>
+            ${cheeks}
+            ${eyes}
+            ${mouth}
+            ${blanket}
+            ${extras}
+          </svg>
+        `;
+      }
+
+      // Synthesized Web Audio SFX (zero external files)
+      const SoundFX = {
+        ensure() {
+          if (muted) return null;
+          try {
+            if (!audioCtx) {
+              const Ctx = window.AudioContext || window.webkitAudioContext;
+              if (!Ctx) return null;
+              audioCtx = new Ctx();
+            }
+            if (audioCtx.state === "suspended") {
+              audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+          } catch (_) {
+            return null;
+          }
+        },
+        tone(freq, dur, type = "sine", vol = 0.08, delay = 0, freqEnd = null) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          try {
+            const start = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, start);
+            if (freqEnd !== null) {
+              osc.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), start + dur);
+            }
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + dur + 0.02);
+          } catch (_) {}
+        },
+        vibrate(ms) {
+          try {
+            if (navigator && typeof navigator.vibrate === "function") {
+              navigator.vibrate(ms);
+            }
+          } catch (_) {}
+        },
+        tap() {
+          this.tone(520, 0.07, "triangle", 0.07, 0, 620);
+          this.vibrate(10);
+        },
+        no() {
+          this.tone(310, 0.14, "sine", 0.08, 0, 195);
+          this.vibrate([18, 25, 18]);
+        },
+        yes() {
+          this.tone(523, 0.11, "triangle", 0.09, 0);
+          this.tone(659, 0.12, "triangle", 0.09, 0.08);
+          this.tone(784, 0.2, "triangle", 0.1, 0.16);
+          this.vibrate(25);
+        },
+        spin() {
+          this.tone(420 + Math.random() * 240, 0.04, "sine", 0.035);
+        },
+        check() {
+          this.tone(587, 0.09, "triangle", 0.08, 0);
+          this.tone(880, 0.14, "triangle", 0.08, 0.06);
+          this.vibrate(15);
+        },
+        victory() {
+          const notes = [523, 659, 784, 1046];
+          notes.forEach((n, idx) => {
+            this.tone(n, idx === 3 ? 0.36 : 0.13, "triangle", 0.1, idx * 0.1);
+          });
+          this.vibrate([30, 40, 60]);
+        }
+      };
+
+      // Date helpers (local timezone YYYY-MM-DD)
+      function getLocalDateKey(dateObj = new Date()) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function getYesterdayKey(nowObj = new Date()) {
+        const y = new Date(nowObj.getFullYear(), nowObj.getMonth(), nowObj.getDate() - 1);
+        return getLocalDateKey(y);
+      }
+
+      function computeNextStats(prevStats, nowObj = new Date()) {
+        const today = getLocalDateKey(nowObj);
+        const yesterday = getYesterdayKey(nowObj);
+        const prevTotal = Number(prevStats && prevStats.total) || 0;
+        const prevStreak = Number(prevStats && prevStats.streak) || 0;
+        const prevDate = (prevStats && prevStats.lastDate) || "";
+
+        let nextStreak = 1;
+        if (prevDate === today) {
+          nextStreak = Math.max(1, prevStreak);
+        } else if (prevDate === yesterday) {
+          nextStreak = prevStreak + 1;
+        }
+        return {
+          total: prevTotal + 1,
+          streak: nextStreak,
+          lastDate: today
+        };
+      }
+
+      function loadStats() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { total: 0, streak: 0, lastDate: "" };
+          const parsed = JSON.parse(raw);
+          return {
+            total: Number(parsed.total) || 0,
+            streak: Number(parsed.streak) || 0,
+            lastDate: typeof parsed.lastDate === "string" ? parsed.lastDate : ""
+          };
+        } catch (_) {
+          return { ...state.stats };
+        }
+      }
+
+      function saveStats(stats) {
+        state.stats = stats;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+        } catch (_) {}
+      }
+
+      function updateTimeBadge() {
+        const h = new Date().getHours();
+        let text = "🌤️ 覓食時間到";
+        if (h >= 5 && h < 11) {
+          text = "☀️ 早安！吃早餐嗎";
+        } else if (h >= 11 && h < 14) {
+          text = "🍱 午餐充電時間";
+        } else if (h >= 14 && h < 17) {
+          text = "🧁 下午散步放風";
+        } else if (h >= 17 && h < 21) {
+          text = "🌇 晚餐出動時刻";
+        } else {
+          text = "🌙 宵夜小冒險";
+        }
+        els.timeBadge.textContent = text;
+      }
+
+      function updateStatsDisplay() {
+        els.streakPill.textContent = `🏆 已出門 ${state.stats.total} 次`;
+        if (state.stats.total > 0) {
+          els.entryNote.textContent = `你已經成功打敗宅力場 ${state.stats.total} 次囉 ✨`;
+        } else {
+          els.entryNote.textContent = "放心，不會強迫你社交 ✨";
+        }
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add("show");
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          els.toast.classList.remove("show");
+        }, 2400);
+      }
+
+      function clearTimers() {
+        if (spinInterval) {
+          clearInterval(spinInterval);
+          spinInterval = null;
+        }
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        state.timerRunning = false;
+        els.slotCard.classList.remove("spinning");
+        els.btnTimer.classList.remove("running");
+        els.btnTimer.textContent = "開始衝刺";
+      }
+
+      function stopConfetti() {
+        if (confettiRaf) {
+          cancelAnimationFrame(confettiRaf);
+          confettiRaf = null;
+        }
+        const canvas = els.confettiCanvas;
+        const ctx = canvas.getContext && canvas.getContext("2d");
+        if (ctx) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      function launchConfetti() {
+        stopConfetti();
+        const canvas = els.confettiCanvas;
+        const ctx = canvas.getContext && canvas.getContext("2d");
+        if (!ctx) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const colors = ["#FF6B4A", "#FFB830", "#2EB686", "#FF9A8B", "#63B3ED", "#FFE066"];
+        const pieces = Array.from({ length: 64 }, () => ({
+          x: w * (0.2 + Math.random() * 0.6),
+          y: -16 - Math.random() * 140,
+          vx: (Math.random() - 0.5) * 6.5,
+          vy: 2.5 + Math.random() * 4.5,
+          size: 6 + Math.random() * 6,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          shape: Math.random() > 0.4 ? "rect" : "circle"
+        }));
+
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          let alive = 0;
+          for (const p of pieces) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.08;
+            p.vx *= 0.992;
+            p.rot += p.vrot;
+            if (p.y < h + 30) {
+              alive++;
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rot);
+              ctx.fillStyle = p.color;
+              if (p.shape === "rect") {
+                ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+              } else {
+                ctx.beginPath();
+                ctx.arc(0, 0, p.size / 2.2, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.restore();
+            }
+          }
+          if (alive > 0) {
+            confettiRaf = requestAnimationFrame(tick);
+          } else {
+            stopConfetti();
+          }
+        }
+        confettiRaf = requestAnimationFrame(tick);
+      }
+
+      function showScreen(targetEl) {
+        if (targetEl !== els.screenFood && spinInterval) {
+          clearInterval(spinInterval);
+          spinInterval = null;
+          els.slotCard.classList.remove("spinning");
+        }
+        if (targetEl !== els.screenPrep && countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+          state.timerRunning = false;
+          els.btnTimer.classList.remove("running");
+          els.btnTimer.textContent = "開始衝刺";
+        }
+        if (targetEl !== els.screenVictory) {
+          stopConfetti();
+        }
+
+        const screens = [
+          els.screenEntry,
+          els.screenChoice,
+          els.screenRest,
+          els.screenFood,
+          els.screenPrep,
+          els.screenVictory
+        ];
+        screens.forEach((s) => s.classList.remove("active"));
+        targetEl.classList.add("active");
+      }
+
+      // Choice screen updates
+      function applyChoiceStage() {
+        if (state.noCount === 0) {
+          els.mascotChoice.innerHTML = renderMascot("neutral");
+          els.choiceBubble.textContent = "外面陽光剛好，出門吃點熱騰騰的吧～";
+          els.yesSub.textContent = "踏出家門！";
+          els.noMain.textContent = "否";
+          els.noSub.textContent = "想當馬鈴薯";
+          els.btnYes.style.setProperty("--yes-scale", "1");
+          els.btnYes.classList.remove("pulsing");
+          els.btnNo.style.setProperty("--no-scale", "1");
+          els.btnNo.style.setProperty("--no-x", "0px");
+          els.btnNo.style.setProperty("--no-y", "0px");
+          els.btnNo.style.setProperty("--no-rot", "0deg");
+          els.btnNo.classList.remove("converted", "wiggle");
+          els.noCounterHint.classList.remove("visible");
+          els.btnRestMode.classList.remove("visible");
+          return;
+        }
+
+        const stage = NO_STAGES[Math.min(state.noCount - 1, NO_STAGES.length - 1)];
+        els.mascotChoice.innerHTML = renderMascot(stage.mood);
+        els.choiceBubble.textContent = stage.bubble;
+        els.yesSub.textContent = stage.yesSub;
+        els.noMain.textContent = stage.convert ? "是" : "否";
+        els.noSub.textContent = stage.noSub;
+        els.btnYes.style.setProperty("--yes-scale", String(stage.yesScale));
+        els.btnYes.classList.toggle("pulsing", stage.pulse);
+        els.btnNo.style.setProperty("--no-scale", String(stage.noScale));
+        els.btnNo.style.setProperty("--no-x", `${stage.noX}px`);
+        els.btnNo.style.setProperty("--no-y", `${stage.noY}px`);
+        els.btnNo.style.setProperty("--no-rot", `${stage.noRot}deg`);
+        els.btnNo.classList.toggle("converted", stage.convert);
+
+        // Retrigger wiggle cleanly
+        els.btnNo.classList.remove("wiggle");
+        void els.btnNo.offsetWidth;
+        if (!stage.convert) {
+          els.btnNo.classList.add("wiggle");
+        }
+
+        // Update barrier durability UI
+        els.noCounterHint.classList.add("visible");
+        els.barrierPct.textContent = `${stage.barrierPct}%`;
+        els.barrierFill.style.width = `${stage.barrierPct}%`;
+        if (stage.barrierPct === 0) {
+          els.barrierFill.style.background = "linear-gradient(90deg, #2EB686, #5BD8AC)";
+        } else {
+          els.barrierFill.style.background = "linear-gradient(90deg, #FF9C42, #FF6B4A)";
+        }
+
+        const blocks = els.barrierBlocks.querySelectorAll(".barrier-block");
+        const remainingBlocks = Math.round(stage.barrierPct / 20);
+        blocks.forEach((b, idx) => {
+          b.classList.toggle("broken", idx >= remainingBlocks);
+        });
+
+        // Reveal gentle rest option after 3 "No" taps
+        els.btnRestMode.classList.toggle("visible", state.noCount >= 3);
+      }
+
+      // Food slot machine
+      function getFoodPool() {
+        if (state.activeCat === "all") return FOOD_LIST;
+        const filtered = FOOD_LIST.filter((item) => item.cat === state.activeCat);
+        return filtered.length ? filtered : FOOD_LIST;
+      }
+
+      function renderFoodCard(food) {
+        els.foodEmoji.textContent = food.emoji;
+        els.foodName.textContent = food.name;
+        els.foodReason.textContent = food.reason;
+        els.foodSocial.textContent = `🔋 社交耗電：${food.social}`;
+      }
+
+      function spinFood() {
+        if (spinInterval) {
+          clearInterval(spinInterval);
+          spinInterval = null;
+        }
+        const pool = getFoodPool();
+        let candidates = pool;
+        if (pool.length > 1 && state.lastFoodName) {
+          const withoutLast = pool.filter((f) => f.name !== state.lastFoodName);
+          if (withoutLast.length > 0) candidates = withoutLast;
+        }
+        const target = candidates[Math.floor(Math.random() * candidates.length)];
+
+        els.slotCard.classList.remove("locked");
+        els.slotCard.classList.add("spinning");
+
+        let ticks = 0;
+        const totalTicks = 12;
+        spinInterval = setInterval(() => {
+          ticks++;
+          const preview = pool[Math.floor(Math.random() * pool.length)];
+          els.foodEmoji.textContent = preview.emoji;
+          els.foodName.textContent = preview.name;
+          els.foodReason.textContent = "命運轉盤加速中⋯⋯";
+          els.foodSocial.textContent = "🎲 尋找最適合今天的食物";
+          SoundFX.spin();
+
+          if (ticks >= totalTicks) {
+            clearInterval(spinInterval);
+            spinInterval = null;
+            state.selectedFood = target;
+            state.lastFoodName = target.name;
+            renderFoodCard(target);
+            els.slotCard.classList.remove("spinning");
+            els.slotCard.classList.add("locked");
+          }
+        }, 62);
+      }
+
+      // Prep micro-quests
+      function renderQuests() {
+        els.prepFoodBadge.textContent = `🎯 目標：${state.selectedFood.emoji} ${state.selectedFood.name}`;
+        els.questList.innerHTML = "";
+        QUEST_STEPS.forEach((step, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = state.checked[idx] ? "quest-item done" : "quest-item";
+          btn.setAttribute("aria-pressed", String(state.checked[idx]));
+          btn.innerHTML = `
+            <span class="quest-check" aria-hidden="true">${state.checked[idx] ? "✓" : ""}</span>
+            <span class="quest-text">${step.text}</span>
+            <span class="quest-pts">+${step.pts}</span>
+          `;
+          btn.addEventListener("click", () => {
+            state.checked[idx] = !state.checked[idx];
+            SoundFX.check();
+            renderQuests();
+          });
+          els.questList.appendChild(btn);
+        });
+
+        let score = 0;
+        let doneCount = 0;
+        QUEST_STEPS.forEach((step, idx) => {
+          if (state.checked[idx]) {
+            score += step.pts;
+            doneCount++;
+          }
+        });
+        els.prepProgressFill.style.width = `${score}%`;
+        els.prepProgressLabel.textContent = `${score} / 100 勇氣值`;
+
+        if (doneCount === QUEST_STEPS.length) {
+          els.btnDepart.classList.add("ready");
+          els.btnDepart.innerHTML = "<span>🚀 封印解除！踏出家門！</span>";
+        } else {
+          els.btnDepart.classList.remove("ready");
+          els.btnDepart.innerHTML = `<span>我已準備好，直接出發！ (${doneCount}/${QUEST_STEPS.length})</span>`;
+        }
+      }
+
+      function toggleTimer() {
+        if (state.timerRunning) {
+          if (countdownInterval) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+          }
+          state.timerRunning = false;
+          els.btnTimer.classList.remove("running");
+          els.btnTimer.textContent = "繼續衝刺";
+          return;
+        }
+        if (state.timerSec <= 0) {
+          state.timerSec = 60;
+        }
+        state.timerRunning = true;
+        SoundFX.tap();
+        els.btnTimer.classList.add("running");
+        els.btnTimer.textContent = "暫停";
+        els.timerDisplay.textContent = `⏱️ 剩餘：${state.timerSec} 秒`;
+
+        countdownInterval = setInterval(() => {
+          state.timerSec--;
+          if (state.timerSec <= 0) {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+            state.timerRunning = false;
+            state.timerSec = 0;
+            els.timerDisplay.textContent = "⏱️ 時間到！衝出門吧！";
+            els.btnTimer.classList.remove("running");
+            els.btnTimer.textContent = "重設 60 秒";
+            SoundFX.yes();
+            showToast("時間到！直接穿鞋出門就是贏家 ⚡");
+          } else {
+            els.timerDisplay.textContent = `⏱️ 剩餘：${state.timerSec} 秒`;
+          }
+        }, 1000);
+      }
+
+      function resetTimerUI() {
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        state.timerRunning = false;
+        state.timerSec = 60;
+        els.timerDisplay.textContent = "⏱️ 限時挑戰：60 秒";
+        els.btnTimer.classList.remove("running");
+        els.btnTimer.textContent = "開始衝刺";
+      }
+
+      // Victory screen
+      function goVictory() {
+        clearTimers();
+        const nextStats = computeNextStats(state.stats, new Date());
+        saveStats(nextStats);
+        updateStatsDisplay();
+
+        let title = "太強了吧！一秒就答應出門！";
+        let summary = `你幾乎沒被床跟沙發困住，現在就往「${state.selectedFood.emoji} ${state.selectedFood.name}」出發吧！`;
+        if (state.noCount >= 5) {
+          title = "逆轉勝！你戰勝了滿級宅力場！";
+          summary = `雖然點了 5 次「否」，你還是踏出了最關鍵的一步！用「${state.selectedFood.emoji} ${state.selectedFood.name}」好好犒賞自己。`;
+        } else if (state.noCount >= 1) {
+          title = "耶！成功突破宅家防線！";
+          summary = `掙扎了 ${state.noCount} 次還是選擇走出家門，現在去享用「${state.selectedFood.emoji} ${state.selectedFood.name}」剛剛好。`;
+        }
+
+        els.mascotVictory.innerHTML = renderMascot("victory");
+        els.victoryTitle.textContent = title;
+        els.victorySummary.textContent = summary;
+        els.statTotal.textContent = String(nextStats.total);
+        els.statStreak.textContent = `${nextStats.streak} 天`;
+
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(state.selectedFood.mapQuery)}`;
+        els.btnMaps.href = mapUrl;
+
+        showScreen(els.screenVictory);
+        SoundFX.victory();
+        launchConfetti();
+      }
+
+      // Share with graceful clipboard fallback
+      async function shareVictory() {
+        const text = `我剛剛在「出門吃飯嗎」成功解除宅家封印！\n今日目標：${state.selectedFood.emoji} ${state.selectedFood.name}\n累積出門：${state.stats.total} 次（連續 ${state.stats.streak} 天）🏆\n宅宅們，今天也要出門吃口熱飯！`;
+        SoundFX.tap();
+
+        try {
+          if (navigator.share) {
+            await navigator.share({
+              title: "出門吃飯嗎｜今日勇者戰績",
+              text
+            });
+            showToast("分享成功！祝你吃得開心 🍽️");
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast("戰績已複製！快傳給朋友炫耀 ✨");
+            return;
+          }
+        } catch (_) {}
+
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("戰績已複製！快傳給朋友炫耀 ✨");
+        } catch (_) {
+          showToast("目前裝置不支援自動複製，可以直接截圖喔 📸");
+        }
+      }
+
+      function proceedToFood(fromConvertedNo = false) {
+        SoundFX.yes();
+        if (fromConvertedNo) {
+          showToast("我就知道你心軟了！出發找好吃的 🎉");
+        } else if (state.noCount === 0) {
+          showToast("行動力 100 分！立刻幫你挑吃的 ✨");
+        } else {
+          showToast("太棒了！宅家結界正式瓦解 🥳");
+        }
+        showScreen(els.screenFood);
+        spinFood();
+      }
+
+      function resetAllAndGoHome() {
+        clearTimers();
+        stopConfetti();
+        state.noCount = 0;
+        state.checked = QUEST_STEPS.map(() => false);
+        resetTimerUI();
+        applyChoiceStage();
+        showScreen(els.screenEntry);
+      }
+
+      // Bind Events
+      els.btnSound.addEventListener("click", () => {
+        muted = !muted;
+        els.btnSound.textContent = muted ? "🔇" : "🔊";
+        showToast(muted ? "已靜音" : "音效已開啟");
+        if (!muted) SoundFX.tap();
+      });
+
+      els.btnStart.addEventListener("click", () => {
+        SoundFX.tap();
+        state.noCount = 0;
+        applyChoiceStage();
+        showScreen(els.screenChoice);
+      });
+
+      els.btnYes.addEventListener("click", () => {
+        proceedToFood(false);
+      });
+
+      els.btnNo.addEventListener("click", () => {
+        if (state.noCount >= NO_STAGES.length) {
+          proceedToFood(true);
+          return;
+        }
+        state.noCount++;
+        SoundFX.no();
+        applyChoiceStage();
+      });
+
+      els.btnRestMode.addEventListener("click", () => {
+        SoundFX.tap();
+        els.mascotRest.innerHTML = renderMascot("rest");
+        showScreen(els.screenRest);
+      });
+
+      els.btnBackChoice.addEventListener("click", () => {
+        SoundFX.tap();
+        showScreen(els.screenChoice);
+      });
+
+      els.btnRestHome.addEventListener("click", () => {
+        SoundFX.tap();
+        resetAllAndGoHome();
+      });
+
+      els.filterBar.addEventListener("click", (e) => {
+        const chip = e.target.closest(".filter-chip");
+        if (!chip) return;
+        SoundFX.tap();
+        state.activeCat = chip.dataset.cat || "all";
+        els.filterBar.querySelectorAll(".filter-chip").forEach((c) => {
+          c.classList.toggle("active", c === chip);
+        });
+        spinFood();
+      });
+
+      els.btnReroll.addEventListener("click", () => {
+        SoundFX.tap();
+        spinFood();
+      });
+
+      els.btnLockFood.addEventListener("click", () => {
+        if (spinInterval) {
+          clearInterval(spinInterval);
+          spinInterval = null;
+          els.slotCard.classList.remove("spinning");
+          renderFoodCard(state.selectedFood);
+        }
+        SoundFX.yes();
+        state.checked = QUEST_STEPS.map(() => false);
+        resetTimerUI();
+        renderQuests();
+        showScreen(els.screenPrep);
+      });
+
+      els.btnFoodBack.addEventListener("click", () => {
+        SoundFX.tap();
+        showScreen(els.screenChoice);
+      });
+
+      els.btnTimer.addEventListener("click", toggleTimer);
+
+      els.btnDepart.addEventListener("click", () => {
+        goVictory();
+      });
+
+      els.btnPrepBack.addEventListener("click", () => {
+        SoundFX.tap();
+        showScreen(els.screenFood);
+      });
+
+      els.btnShare.addEventListener("click", shareVictory);
+
+      els.btnReplay.addEventListener("click", () => {
+        SoundFX.tap();
+        resetAllAndGoHome();
+      });
+
+      // Initialize
+      state.stats = loadStats();
+      els.mascotEntry.innerHTML = renderMascot("entry");
+      els.mascotChoice.innerHTML = renderMascot("neutral");
+      els.mascotRest.innerHTML = renderMascot("rest");
+      els.mascotVictory.innerHTML = renderMascot("victory");
+      updateTimeBadge();
+      updateStatsDisplay();
+      applyChoiceStage();
+      renderFoodCard(state.selectedFood);
+    })();
+  </script>
+</body>
+</html>
