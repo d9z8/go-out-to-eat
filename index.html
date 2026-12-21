@@ -404,54 +404,33 @@
       align-items: center;
     }
 
-    /* Mode Selector */
-    .mode-bar {
+    /* Single Stage Banner */
+    .mode-banner {
       width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 7px;
-      margin-bottom: 12px;
-    }
-
-    .mode-chip {
-      font-family: inherit;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
-      padding: 8px 6px;
+      gap: 3px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
       border-radius: 14px;
       border: 2px solid var(--ink);
-      background: #FFFFFF;
-      color: var(--ink);
-      cursor: pointer;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      box-shadow: 0 2px 0 rgba(74, 52, 44, 0.12);
-      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .mode-chip:active {
-      transform: scale(0.96);
-    }
-
-    .mode-chip.active {
       background: #FFE4EC;
-      border-color: var(--ink);
+      color: var(--ink);
       box-shadow: 0 3px 0 var(--ink);
     }
 
-    .mode-chip .mode-title {
-      font-size: 13px;
+    .mode-banner .mode-title {
+      font-size: 14.5px;
       font-weight: 900;
       line-height: 1.2;
     }
 
-    .mode-chip .mode-desc {
-      font-size: 10.5px;
+    .mode-banner .mode-desc {
+      font-size: 11px;
       font-weight: 700;
       color: var(--text-sub);
-      line-height: 1.2;
+      line-height: 1.25;
     }
 
     /* Weapon Selector */
@@ -1342,14 +1321,6 @@
       flex: 1;
     }
 
-    #btn-endless-finish {
-      display: none;
-    }
-
-    #btn-endless-finish.visible {
-      display: inline-flex;
-    }
-
     /* Result Screen */
     .result-badge {
       display: none;
@@ -1653,26 +1624,12 @@
         <p class="subtitle">挑把順手神器，把爛藉口通通敲飛出外太空！</p>
 
         <div class="picker-label">
-          <span>🎮 選擇討伐模式</span>
-          <span id="home-mode-best">最佳：0 分</span>
+          <span>🎮 討伐關卡</span>
+          <span id="home-mode-best">歷史最高：0 分</span>
         </div>
-        <div class="mode-bar" id="mode-bar" role="group" aria-label="選擇遊戲模式">
-          <button type="button" class="mode-chip" data-mode="easy">
-            <span class="mode-title">🌸 悠閒 40s</span>
-            <span class="mode-desc">單隻慢節奏・總司令 8 血</span>
-          </button>
-          <button type="button" class="mode-chip active" data-mode="normal">
-            <span class="mode-title">🔥 順拍 40s</span>
-            <span class="mode-desc">語音完美同步・總司令 10 血</span>
-          </button>
-          <button type="button" class="mode-chip" data-mode="hard">
-            <span class="mode-title">⚡ 刺激 45s</span>
-            <span class="mode-desc">雙洞連擊・總司令 14 血</span>
-          </button>
-          <button type="button" class="mode-chip" data-mode="endless">
-            <span class="mode-title">♾️ 無限發洩</span>
-            <span class="mode-desc">不限時慢節奏・無誤擊</span>
-          </button>
+        <div class="mode-banner" id="mode-banner">
+          <span class="mode-title">💥 40秒爆打渣男</span>
+          <span class="mode-desc">語音完美同步・最後 12 秒總司令登場（10 血）</span>
         </div>
 
         <div class="picker-label">
@@ -1757,10 +1714,7 @@
 
         <div class="home-actions">
           <button type="button" class="btn btn-primary btn-full" id="btn-play">🔥 立刻開敲！</button>
-          <div class="btn-grid-2">
-            <button type="button" class="btn btn-soft btn-sm" id="btn-open-codex">📖 圖鑑與成就</button>
-            <button type="button" class="btn btn-sunny btn-sm" id="btn-quick-endless">♾️ 直接無限狂敲</button>
-          </div>
+          <button type="button" class="btn btn-soft btn-full btn-sm" id="btn-open-codex">📖 圖鑑與成就</button>
         </div>
         <p class="footer-note">純卡通舒壓惡搞・所有自訂文字僅儲存在妳的手機本地 ✨</p>
       </div>
@@ -1822,7 +1776,6 @@
         </div>
 
         <div class="play-actions">
-          <button type="button" class="btn btn-sunny btn-sm" id="btn-endless-finish">🏁 結束結算</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btn-play-abort">↩ 返回首頁</button>
         </div>
       </div>
@@ -1850,7 +1803,7 @@
           </div>
           <div class="res-stat-card">
             <div class="res-stat-val" id="res-best">0</div>
-            <div class="res-stat-lbl">該模式最高</div>
+            <div class="res-stat-lbl">歷史最高</div>
           </div>
         </div>
 
@@ -1908,7 +1861,7 @@
     (() => {
       "use strict";
 
-      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=15";
+      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=16";
       const SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
       const PROFILE_KEY = "bonk_standalone_profile_v1";
       const CUSTOM_KEY = "bonk_standalone_custom_v1";
@@ -1965,25 +1918,9 @@
       const ROBOT_VOICE_RE = /Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Fred|Junior|Kathy|Ralph|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox/i;
 
       const MODES = {
-        easy: {
-          id: "easy",
-          label: "🌸 悠閒 40s",
-          time: 40,
-          bossHp: 8,
-          bossTrigger: 10,
-          maxSpawn: 1,
-          spawnBase: 1450,
-          spawnFast: 1250,
-          stayBase: 2150,
-          stayWave2: 1850,
-          fastStay: 1450,
-          allyRate: 0.06,
-          doubleChance: 0,
-          tripleChance: 0
-        },
         normal: {
           id: "normal",
-          label: "🔥 順拍 40s",
+          label: "💥 40秒爆打渣男",
           time: 40,
           bossHp: 10,
           bossTrigger: 12,
@@ -1995,38 +1932,6 @@
           fastStay: 1200,
           allyRate: 0.10,
           doubleChance: 0.22,
-          tripleChance: 0
-        },
-        hard: {
-          id: "hard",
-          label: "⚡ 刺激 45s",
-          time: 45,
-          bossHp: 14,
-          bossTrigger: 15,
-          maxSpawn: 2,
-          spawnBase: 980,
-          spawnFast: 780,
-          stayBase: 1380,
-          stayWave2: 1150,
-          fastStay: 980,
-          allyRate: 0.13,
-          doubleChance: 0.45,
-          tripleChance: 0
-        },
-        endless: {
-          id: "endless",
-          label: "♾️ 無限發洩",
-          time: 0,
-          bossHp: 10,
-          bossTrigger: 0,
-          maxSpawn: 2,
-          spawnBase: 1250,
-          spawnFast: 1050,
-          stayBase: 1800,
-          stayWave2: 1550,
-          fastStay: 1250,
-          allyRate: 0,
-          doubleChance: 0.20,
           tripleChance: 0
         }
       };
@@ -2126,7 +2031,7 @@
         bossKOs: 0,
         ultsUsed: 0,
         plays: 0,
-        bestByMode: { easy: 0, normal: 0, hard: 0, endless: 0 },
+        bestByMode: { normal: 0 },
         counts: { jerk: 0, fast: 0, boss: 0, finalBoss: 0, sun: 0, ally: 0 },
         badges: []
       });
@@ -2165,7 +2070,6 @@
 
         homeMascot: document.getElementById("home-mascot"),
         homeModeBest: document.getElementById("home-mode-best"),
-        modeBar: document.getElementById("mode-bar"),
         weaponBar: document.getElementById("weapon-bar"),
         weaponPerk: document.getElementById("weapon-perk"),
         btnWailToggle: document.getElementById("btn-wail-toggle"),
@@ -2186,7 +2090,6 @@
         btnResetCustom: document.getElementById("btn-reset-custom"),
         btnPlay: document.getElementById("btn-play"),
         btnOpenCodex: document.getElementById("btn-open-codex"),
-        btnQuickEndless: document.getElementById("btn-quick-endless"),
 
         playTime: document.getElementById("play-time"),
         playScore: document.getElementById("play-score"),
@@ -2208,7 +2111,6 @@
         bossFx: document.getElementById("boss-fx"),
         bossArt: document.getElementById("boss-art"),
         bossQuote: document.getElementById("boss-quote"),
-        btnEndlessFinish: document.getElementById("btn-endless-finish"),
         btnPlayAbort: document.getElementById("btn-play-abort"),
 
         resultBadge: document.getElementById("result-badge"),
@@ -2265,7 +2167,6 @@
         bossHp: 10,
         bossMaxHp: 10,
         bossKo: false,
-        nextEndlessBossScore: 30,
 
         holes: Array.from({ length: 9 }, () => ({
           active: false,
@@ -2330,7 +2231,6 @@
       let finishTimeout = null;
       let beatInterval = null;
       let flashTimeout = null;
-      let bossResumeTimeout = null;
       const holeTimers = Array(9).fill(null);
 
       // Persistence helpers
@@ -2354,10 +2254,7 @@
             ultsUsed: Math.max(0, Number(p.ultsUsed) || 0),
             plays: Math.max(0, Number(p.plays) || 0),
             bestByMode: {
-              easy: Math.max(0, Number(best.easy) || 0),
-              normal: Math.max(0, Number(best.normal) || 0),
-              hard: Math.max(0, Number(best.hard) || 0),
-              endless: Math.max(0, Number(best.endless) || 0)
+              normal: Math.max(0, Number(best.normal) || 0)
             },
             counts: {
               jerk: Math.max(0, Number(cnt.jerk) || 0),
@@ -2407,7 +2304,7 @@
           const p = JSON.parse(raw);
           if (typeof p.muted === "boolean") state.muted = p.muted;
           if (typeof p.vibeEnabled === "boolean") state.vibeEnabled = p.vibeEnabled;
-          if (p.mode && MODES[p.mode]) state.mode = p.mode;
+          state.mode = "normal";
           if (p.weapon && WEAPONS[p.weapon]) state.weapon = p.weapon;
           if (p.wailMode === "off") {
             state.wailEnabled = false;
@@ -3836,7 +3733,7 @@
 
       // Helpers
       function getMode() {
-        return MODES[state.mode] || MODES.normal;
+        return MODES.normal;
       }
 
       function getWeapon() {
@@ -3875,12 +3772,7 @@
       }
 
       function syncHomeSelectors() {
-        const modeChips = els.modeBar.querySelectorAll(".mode-chip");
-        modeChips.forEach((chip) => {
-          chip.classList.toggle("active", chip.dataset.mode === state.mode);
-        });
-        const modeBest = state.profile.bestByMode[state.mode] || 0;
-        els.homeModeBest.textContent = `最佳：${modeBest} 分`;
+        els.homeModeBest.textContent = `歷史最高：${state.profile.bestByMode.normal || 0} 分`;
 
         const weaponChips = els.weaponBar.querySelectorAll(".weapon-chip");
         weaponChips.forEach((chip) => {
@@ -4000,8 +3892,7 @@
       }
 
       function updatePlayHud() {
-        const mode = getMode();
-        els.playTime.textContent = mode.id === "endless" ? "♾️" : `${state.time}s`;
+        els.playTime.textContent = `${state.time}s`;
         els.playScore.textContent = String(state.score);
         els.playCombo.textContent = `x${state.combo}`;
         els.playCombo.classList.toggle("hot", state.combo >= 6 && state.combo < 10);
@@ -4116,10 +4007,6 @@
         if (flashTimeout) {
           clearTimeout(flashTimeout);
           flashTimeout = null;
-        }
-        if (bossResumeTimeout) {
-          clearTimeout(bossResumeTimeout);
-          bossResumeTimeout = null;
         }
         if (bossImpactTimeout) {
           clearTimeout(bossImpactTimeout);
@@ -4241,7 +4128,7 @@
         state.runCounts.finalBoss += 1;
         state.score += 10;
 
-        if (state.mode !== "endless" && countdownInterval) {
+        if (countdownInterval) {
           clearInterval(countdownInterval);
           countdownInterval = null;
         }
@@ -4278,28 +4165,11 @@
           launchConfetti();
           updatePlayHud();
 
-          if (state.mode === "endless") {
-            state.nextEndlessBossScore = Math.max(state.nextEndlessBossScore + 30, state.score + 30);
-            if (bossResumeTimeout) clearTimeout(bossResumeTimeout);
-            bossResumeTimeout = setTimeout(() => {
-              bossResumeTimeout = null;
-              if (!state.running) return;
-              state.bossPhase = false;
-              els.bossArt.classList.remove("launched");
-              els.bossStage.classList.remove("active");
-              els.playGrid.style.display = "";
-              els.playShout.textContent = "✨ 總司令飛去火星啦！繼續無限狂敲發洩吧！";
-              startBeat(false);
-              scheduleNextSpawn(420);
-              updateUltBar();
-            }, 1750);
-          } else {
-            if (finishTimeout) clearTimeout(finishTimeout);
-            finishTimeout = setTimeout(() => {
-              finishTimeout = null;
-              finishGame();
-            }, 1850);
-          }
+          if (finishTimeout) clearTimeout(finishTimeout);
+          finishTimeout = setTimeout(() => {
+            finishTimeout = null;
+            finishGame();
+          }, 1850);
         };
 
         if (impactSec > 0) {
@@ -4477,10 +4347,8 @@
             if (h.type === "sun") {
               bonusPts += 3;
               state.runCounts.sun += 1;
-              if (state.mode !== "endless") {
-                const mode = getMode();
-                state.time = Math.min(mode.time + 8, state.time + 2);
-              }
+              const mode = getMode();
+              state.time = Math.min(mode.time + 8, state.time + 2);
             } else {
               cleared += 1;
               state.runBonked += 1;
@@ -4505,7 +4373,6 @@
             ? `💣 核彈轟飛 ${cleared} 隻怪！+${bonusPts} 分，小吉伊平安無事！`
             : `💣 核彈震波 +${bonusPts} 分！FEVER ×2 火力全開！`;
           updatePlayHud();
-          checkEndlessBossTrigger();
         };
 
         if (impactSec > 0) {
@@ -4536,12 +4403,6 @@
         }
       }
 
-      function checkEndlessBossTrigger() {
-        if (state.mode === "endless" && state.running && !state.bossPhase && state.score >= state.nextEndlessBossScore) {
-          startFinalBossPhase();
-        }
-      }
-
       // Grid Spawning & Tapping
       function scheduleNextSpawn(delayMs) {
         if (spawnTimeout) clearTimeout(spawnTimeout);
@@ -4555,7 +4416,7 @@
         if (!state.running || state.bossPhase) return;
         renderPlayGrid();
         const mode = getMode();
-        const isWave2 = mode.id === "endless" ? state.score >= 15 : state.time <= Math.ceil(mode.time * 0.68);
+        const isWave2 = state.time <= Math.ceil(mode.time * 0.68);
 
         let count = 1;
         if (forcedIndex === null || forcedIndex === undefined) {
@@ -4578,7 +4439,7 @@
           let type = forcedType;
           if (!type) {
             const r = Math.random();
-            const allyCutoff = (!state.fever && isWave2 && mode.id !== "endless") ? mode.allyRate : 0;
+            const allyCutoff = (!state.fever && isWave2) ? mode.allyRate : 0;
             const sunSpan = state.weapon === "wand" ? 0.22 : 0.12;
             const sunCutoff = allyCutoff + sunSpan;
             const fastCutoff = sunCutoff + (isWave2 ? 0.18 : 0.08);
@@ -4790,14 +4651,10 @@
         if (targetType === "sun") {
           state.runCounts.sun += 1;
           const mode = getMode();
-          if (mode.id !== "endless") {
-            state.time = Math.min(mode.time + 8, state.time + 2);
-            addRage(20);
-          } else {
-            addRage(24);
-          }
+          state.time = Math.min(mode.time + 8, state.time + 2);
+          addRage(20);
           SoundFX.bonkBoss(0);
-          spawnHitBurst(pos.x, pos.y, { word: mode.id === "endless" ? "呀哈!" : "+2s!", color: "#FFD86B", big: false, shards: 12 });
+          spawnHitBurst(pos.x, pos.y, { word: "+2s!", color: "#FFD86B", big: false, shards: 12 });
           if (dom) {
             dom.btn.classList.remove("windup", "hit");
             void dom.btn.offsetWidth;
@@ -4808,16 +4665,13 @@
               dom.hp.classList.remove("visible");
             }
             if (dom.pop) {
-              dom.pop.textContent = state.mode !== "endless" ? `+${pts} / +2s` : `+${pts}`;
+              dom.pop.textContent = `+${pts} / +2s`;
             }
             if (dom.wfx) dom.wfx.textContent = "☀️";
           }
-          els.playShout.textContent = state.mode === "endless"
-            ? "☀️ 烏薩奇空投維他命 D！+3 分＋怒氣大幅充能！"
-            : SUN_MSG.roast;
+          els.playShout.textContent = SUN_MSG.roast;
           if (state.combo >= 6 && !state.fever && !state.bossPhase) activateFever();
           updatePlayHud();
-          checkEndlessBossTrigger();
           holeTimers[idx] = setTimeout(() => hideHole(idx), 250);
           return;
         }
@@ -4888,7 +4742,6 @@
           els.playShout.textContent = state.fever ? `🔥 FEVER ×2 (+${pts})｜${roast}` : roast;
           if (state.combo >= 6 && !state.fever && !state.bossPhase) activateFever();
           updatePlayHud();
-          checkEndlessBossTrigger();
           const holdMs = guyDurSec > 0
             ? (targetType === "boss"
               ? Math.round(Math.max(950, Math.min(1350, guyDurSec * 850)))
@@ -4922,16 +4775,12 @@
       }
 
       // Game Lifecycle
-      function startGame(overrideMode = null) {
-        if (overrideMode && MODES[overrideMode]) {
-          state.mode = overrideMode;
-          savePrefs();
-          syncHomeSelectors();
-        }
+      function startGame() {
         stopGame();
         const mode = getMode();
         const w = getWeapon();
 
+        state.mode = "normal";
         state.running = true;
         state.time = mode.time;
         state.score = 0;
@@ -4947,7 +4796,6 @@
         state.bossHp = mode.bossHp;
         state.bossMaxHp = mode.bossHp;
         state.bossKo = false;
-        state.nextEndlessBossScore = 30;
 
         renderPlayGrid();
         for (let i = 0; i < 9; i++) {
@@ -4956,12 +4804,9 @@
           if (dom && dom.wfx) dom.wfx.textContent = w.emoji;
         }
 
-        els.btnEndlessFinish.classList.toggle("visible", mode.id === "endless");
         els.playGrid.style.display = "";
         els.bossStage.classList.remove("active");
-        els.playShout.textContent = mode.id === "endless"
-          ? `♾️ 手持「${w.emoji} ${w.name}」無限發洩！無誤擊安心狂敲！`
-          : `手持「${w.emoji} ${w.name}」開戰！${w.perk}`;
+        els.playShout.textContent = `手持「${w.emoji} ${w.name}」開戰！${w.perk}`;
 
         showScreen(els.screenPlay);
         updatePlayHud();
@@ -4969,20 +4814,18 @@
         startBeat(false);
 
         scheduleNextSpawn(420);
-        if (mode.id !== "endless") {
-          countdownInterval = setInterval(() => {
-            if (!state.running) return;
-            state.time = Math.max(0, state.time - 1);
-            if (state.time <= mode.bossTrigger && state.time > 0 && !state.bossPhase) {
-              startFinalBossPhase();
-            }
-            if (state.time <= 0) {
-              finishGame();
-              return;
-            }
-            updatePlayHud();
-          }, 1000);
-        }
+        countdownInterval = setInterval(() => {
+          if (!state.running) return;
+          state.time = Math.max(0, state.time - 1);
+          if (state.time <= mode.bossTrigger && state.time > 0 && !state.bossPhase) {
+            startFinalBossPhase();
+          }
+          if (state.time <= 0) {
+            finishGame();
+            return;
+          }
+          updatePlayHud();
+        }, 1000);
       }
 
       function evaluateNewBadges() {
@@ -5008,8 +4851,7 @@
       }
 
       function finishGame() {
-        const mode = getMode();
-        const prevBest = state.profile.bestByMode[mode.id] || 0;
+        const prevBest = state.profile.bestByMode.normal || 0;
         const isNewBest = state.score > prevBest;
         const wasKo = state.runKoCount > 0 || state.bossKo;
 
@@ -5022,7 +4864,7 @@
           state.profile.counts[k] = (state.profile.counts[k] || 0) + state.runCounts[k];
         });
         if (isNewBest) {
-          state.profile.bestByMode[mode.id] = state.score;
+          state.profile.bestByMode.normal = state.score;
         }
         const newBadges = evaluateNewBadges();
         saveProfile();
@@ -5032,7 +4874,7 @@
         els.resScore.textContent = String(state.score);
         els.resMaxCombo.textContent = `x${state.maxCombo}`;
         els.resBonked.textContent = String(state.runBonked);
-        els.resBest.textContent = String(state.profile.bestByMode[mode.id] || 0);
+        els.resBest.textContent = String(state.profile.bestByMode.normal || 0);
 
         if (wasKo && state.score >= 55) {
           els.resultMascot.src = "assets/trio.png";
@@ -5232,17 +5074,6 @@
         showScreen(els.screenHome);
       });
 
-      els.modeBar.querySelectorAll(".mode-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          const m = chip.dataset.mode;
-          if (!m || !MODES[m]) return;
-          state.mode = m;
-          savePrefs();
-          syncHomeSelectors();
-          SoundFX.tap();
-        });
-      });
-
       els.weaponBar.querySelectorAll(".weapon-chip").forEach((chip) => {
         chip.addEventListener("click", () => {
           const id = chip.dataset.weapon;
@@ -5346,18 +5177,8 @@
         warmDecodeAllClips();
         startGame();
       });
-      els.btnQuickEndless.addEventListener("click", () => {
-        SoundFX.ensure();
-        warmDecodeAllClips();
-        startGame("endless");
-      });
       bindFastTap(els.btnUlt, (evt) => handleUlt(evt));
       bindFastTap(els.bossBtn, (evt) => handleFinalBossHit(evt));
-
-      els.btnEndlessFinish.addEventListener("click", () => {
-        if (!state.running) return;
-        finishGame();
-      });
 
       els.btnPlayAbort.addEventListener("click", () => {
         SoundFX.tap();
