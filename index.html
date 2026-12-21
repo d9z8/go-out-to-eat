@@ -1107,7 +1107,7 @@
     }
 
     .bonk-hole.hit .bonk-target {
-      animation: bonkSquish 0.18s ease;
+      animation: bonkSquish 0.28s ease;
     }
 
     .bonk-pop {
@@ -1163,7 +1163,7 @@
     }
 
     .bonk-hole.hit .bonk-weapon-fx {
-      animation: weaponSlam 0.18s ease-out both;
+      animation: weaponSlam 0.28s ease-out both;
     }
 
     .bonk-hole.windup .bonk-weapon-fx,
@@ -1281,7 +1281,7 @@
     }
 
     .bonk-boss-btn.hit {
-      animation: bonkSquish 0.18s ease;
+      animation: bonkSquish 0.28s ease;
     }
 
     .boss-art {
@@ -1300,7 +1300,7 @@
     }
 
     .boss-art.launched {
-      animation: teamRocketLaunch 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: teamRocketLaunch 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .boss-fx {
@@ -1316,7 +1316,7 @@
     }
 
     .bonk-boss-btn.hit .boss-fx {
-      animation: weaponSlam 0.16s ease-out both;
+      animation: weaponSlam 0.28s ease-out both;
     }
 
     .boss-quote {
@@ -1658,20 +1658,20 @@
         </div>
         <div class="mode-bar" id="mode-bar" role="group" aria-label="選擇遊戲模式">
           <button type="button" class="mode-chip" data-mode="easy">
-            <span class="mode-title">🌸 暖身 30s</span>
-            <span class="mode-desc">節奏溫和・總司令 15 血</span>
+            <span class="mode-title">🌸 悠閒 40s</span>
+            <span class="mode-desc">單隻慢節奏・總司令 8 血</span>
           </button>
           <button type="button" class="mode-chip active" data-mode="normal">
-            <span class="mode-title">🔥 暴走 30s</span>
-            <span class="mode-desc">經典爽感・總司令 22 血</span>
+            <span class="mode-title">🔥 順拍 40s</span>
+            <span class="mode-desc">語音完美同步・總司令 10 血</span>
           </button>
           <button type="button" class="mode-chip" data-mode="hard">
-            <span class="mode-title">⚡ 地獄 35s</span>
-            <span class="mode-desc">三隻齊冒・總司令 30 血</span>
+            <span class="mode-title">⚡ 刺激 45s</span>
+            <span class="mode-desc">雙洞連擊・總司令 14 血</span>
           </button>
           <button type="button" class="mode-chip" data-mode="endless">
             <span class="mode-title">♾️ 無限發洩</span>
-            <span class="mode-desc">不限時間・無誤擊安心敲</span>
+            <span class="mode-desc">不限時慢節奏・無誤擊</span>
           </button>
         </div>
 
@@ -1769,7 +1769,7 @@
       <div id="screen-play" class="screen">
         <div class="bonk-hud">
           <div class="bonk-stat">
-            <div class="bonk-stat-val" id="play-time">30s</div>
+            <div class="bonk-stat-val" id="play-time">40s</div>
             <div class="bonk-stat-lbl">剩餘時間</div>
           </div>
           <div class="bonk-stat">
@@ -1804,11 +1804,11 @@
         <div class="bonk-grid" id="play-grid" role="group" aria-label="紅旗渣男討伐遊戲盤"></div>
 
         <div class="bonk-boss-stage" id="boss-stage">
-          <div class="boss-banner" id="boss-banner">🚨 終極紅旗歐巴總司令現身！雙手狂點踢飛他！</div>
+          <div class="boss-banner" id="boss-banner">🚨 終極紅旗歐巴總司令現身！照節奏狠敲踢飛他！</div>
           <div class="boss-hp-wrap">
             <div class="boss-hp-meta">
               <span>總司令血量</span>
-              <span id="boss-hp-label">HP 22 / 22</span>
+              <span id="boss-hp-label">HP 10 / 10</span>
             </div>
             <div class="boss-hp-track">
               <div class="boss-hp-fill" id="boss-hp-fill"></div>
@@ -1908,7 +1908,7 @@
     (() => {
       "use strict";
 
-      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=14";
+      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=15";
       const SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
       const PROFILE_KEY = "bonk_standalone_profile_v1";
       const CUSTOM_KEY = "bonk_standalone_custom_v1";
@@ -1924,29 +1924,29 @@
 
       const SFX_CLIPS = {
         girlC8: [
-          "assets/sfx/girl_c8_1.m4a?v=14",
-          "assets/sfx/girl_c8_2.m4a?v=14",
-          "assets/sfx/girl_c8_3.m4a?v=14",
-          "assets/sfx/girl_c8_4.m4a?v=14"
+          "assets/sfx/girl_c8_1.m4a?v=15",
+          "assets/sfx/girl_c8_2.m4a?v=15",
+          "assets/sfx/girl_c8_3.m4a?v=15",
+          "assets/sfx/girl_c8_4.m4a?v=15"
         ],
         girlHeavy: [
-          "assets/sfx/girl_heavy_1.m4a?v=14",
-          "assets/sfx/girl_heavy_2.m4a?v=14"
+          "assets/sfx/girl_heavy_1.m4a?v=15",
+          "assets/sfx/girl_heavy_2.m4a?v=15"
         ],
         guyHit: [
-          "assets/sfx/guy_hit_1.m4a?v=14",
-          "assets/sfx/guy_hit_2.m4a?v=14",
-          "assets/sfx/guy_hit_3.m4a?v=14",
-          "assets/sfx/guy_hit_4.m4a?v=14"
+          "assets/sfx/guy_hit_1.m4a?v=15",
+          "assets/sfx/guy_hit_2.m4a?v=15",
+          "assets/sfx/guy_hit_3.m4a?v=15",
+          "assets/sfx/guy_hit_4.m4a?v=15"
         ],
         guyHeavy: [
-          "assets/sfx/guy_beg_1.m4a?v=14",
-          "assets/sfx/guy_beg_2.m4a?v=14",
-          "assets/sfx/guy_beg_3.m4a?v=14",
-          "assets/sfx/guy_beg_4.m4a?v=14"
+          "assets/sfx/guy_beg_1.m4a?v=15",
+          "assets/sfx/guy_beg_2.m4a?v=15",
+          "assets/sfx/guy_beg_3.m4a?v=15",
+          "assets/sfx/guy_beg_4.m4a?v=15"
         ],
-        guyUlt: ["assets/sfx/guy_ult.m4a?v=14"],
-        guyKo: ["assets/sfx/guy_ko.m4a?v=14"]
+        guyUlt: ["assets/sfx/guy_ult.m4a?v=15"],
+        guyKo: ["assets/sfx/guy_ko.m4a?v=15"]
       };
 
       const WAIL_LINES_HIT = [
@@ -1960,71 +1960,73 @@
         "으아아악! 살려줘! 오빠 잘못했어!"
       ];
 
+      const BEG_TAGS = ["아악! 아파!😭", "잠깐만!💦", "잘못했어!😭", "살려줘!😭"];
+
       const ROBOT_VOICE_RE = /Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|Fred|Junior|Kathy|Ralph|Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox/i;
 
       const MODES = {
         easy: {
           id: "easy",
-          label: "🌸 暖身 30s",
-          time: 30,
-          bossHp: 15,
-          bossTrigger: 7,
-          maxSpawn: 2,
-          spawnBase: 760,
-          spawnFast: 560,
-          stayBase: 920,
-          stayWave2: 760,
-          fastStay: 760,
-          allyRate: 0.08,
-          doubleChance: 0.34,
+          label: "🌸 悠閒 40s",
+          time: 40,
+          bossHp: 8,
+          bossTrigger: 10,
+          maxSpawn: 1,
+          spawnBase: 1450,
+          spawnFast: 1250,
+          stayBase: 2150,
+          stayWave2: 1850,
+          fastStay: 1450,
+          allyRate: 0.06,
+          doubleChance: 0,
           tripleChance: 0
         },
         normal: {
           id: "normal",
-          label: "🔥 暴走 30s",
-          time: 30,
-          bossHp: 22,
-          bossTrigger: 7,
+          label: "🔥 順拍 40s",
+          time: 40,
+          bossHp: 10,
+          bossTrigger: 12,
           maxSpawn: 2,
-          spawnBase: 620,
-          spawnFast: 440,
-          stayBase: 740,
-          stayWave2: 580,
-          fastStay: 620,
-          allyRate: 0.13,
-          doubleChance: 0.58,
+          spawnBase: 1250,
+          spawnFast: 1020,
+          stayBase: 1750,
+          stayWave2: 1480,
+          fastStay: 1200,
+          allyRate: 0.10,
+          doubleChance: 0.22,
           tripleChance: 0
         },
         hard: {
           id: "hard",
-          label: "⚡ 地獄 35s",
-          time: 35,
-          bossHp: 30,
-          bossTrigger: 8,
-          maxSpawn: 3,
-          spawnBase: 510,
-          spawnFast: 350,
-          stayBase: 620,
-          stayWave2: 490,
-          fastStay: 560,
-          allyRate: 0.17,
-          doubleChance: 0.52,
-          tripleChance: 0.24
+          label: "⚡ 刺激 45s",
+          time: 45,
+          bossHp: 14,
+          bossTrigger: 15,
+          maxSpawn: 2,
+          spawnBase: 980,
+          spawnFast: 780,
+          stayBase: 1380,
+          stayWave2: 1150,
+          fastStay: 980,
+          allyRate: 0.13,
+          doubleChance: 0.45,
+          tripleChance: 0
         },
         endless: {
           id: "endless",
           label: "♾️ 無限發洩",
           time: 0,
-          bossHp: 15,
+          bossHp: 10,
           bossTrigger: 0,
           maxSpawn: 2,
-          spawnBase: 600,
-          spawnFast: 460,
-          stayBase: 780,
-          stayWave2: 650,
-          fastStay: 650,
+          spawnBase: 1250,
+          spawnFast: 1050,
+          stayBase: 1800,
+          stayWave2: 1550,
+          fastStay: 1250,
           allyRate: 0,
-          doubleChance: 0.54,
+          doubleChance: 0.20,
           tripleChance: 0
         }
       };
@@ -2247,7 +2249,7 @@
         profile: DEFAULT_PROFILE(),
 
         running: false,
-        time: 30,
+        time: 40,
         score: 0,
         combo: 0,
         maxCombo: 0,
@@ -2260,14 +2262,15 @@
         beatStep: 0,
 
         bossPhase: false,
-        bossHp: 22,
-        bossMaxHp: 22,
+        bossHp: 10,
+        bossMaxHp: 10,
         bossKo: false,
-        nextEndlessBossScore: 35,
+        nextEndlessBossScore: 30,
 
         holes: Array.from({ length: 9 }, () => ({
           active: false,
           hit: false,
+          windingUp: false,
           type: "jerk",
           hp: 1,
           maxHp: 1,
@@ -2293,12 +2296,21 @@
       let audioUnlocked = false;
       let speechWatchdogTimeout = null;
       let activeGirlSource = null;
+      let activeGirlGain = null;
       let activeGuySource = null;
+      let activeGuyGain = null;
       let lastGirlAt = 0;
       let girlBusyUntil = 0;
       let guyBusyUntil = 0;
+      let lastScheduledGuyDur = 0;
+      let fallbackGuyTimeout = null;
       let silentKeeperActive = false;
+      let bossBusy = false;
+      let bossQueuedHit = false;
+      let bossQueuedPos = null;
       let bossImpactTimeout = null;
+      let bossRecoverTimeout = null;
+      let ultImpactTimeout = null;
       const holeImpactTimers = Array(9).fill(null);
       const rawClipCache = {};
       const decodedClipCache = {};
@@ -2898,39 +2910,82 @@
           lastClipPick[key] = idx;
           return pool[idx];
         },
+        fadeOutChannel(channel) {
+          const src = channel === "girl" ? activeGirlSource : activeGuySource;
+          const gain = channel === "girl" ? activeGirlGain : activeGuyGain;
+          if (channel === "girl") {
+            activeGirlSource = null;
+            activeGirlGain = null;
+          } else {
+            activeGuySource = null;
+            activeGuyGain = null;
+          }
+          if (!src) return;
+          try {
+            const ctx = audioCtx;
+            if (ctx && gain && gain.gain && typeof src.stop === "function") {
+              const now = ctx.currentTime || 0;
+              if (typeof gain.gain.cancelScheduledValues === "function") {
+                gain.gain.cancelScheduledValues(now);
+              }
+              const curVal = Math.max(0.0001, Number(gain.gain.value) || 0.9);
+              if (typeof gain.gain.setValueAtTime === "function") {
+                gain.gain.setValueAtTime(curVal, now);
+              }
+              if (typeof gain.gain.linearRampToValueAtTime === "function") {
+                gain.gain.linearRampToValueAtTime(0.0001, now + 0.03);
+                src.stop(now + 0.035);
+                return;
+              }
+              if (typeof gain.gain.exponentialRampToValueAtTime === "function") {
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
+                src.stop(now + 0.035);
+                return;
+              }
+            }
+          } catch (_) {}
+          try {
+            if (typeof src.stop === "function") src.stop();
+          } catch (_) {}
+        },
         playBufferChannel(url, channel, delaySec = 0, rate = 1.0, vol = 1.0) {
           const buf = url && decodedClipCache[url];
           if (!buf) return false;
           const ctx = this.ensure();
           if (!ctx) return false;
           try {
-            if (channel === "girl" && activeGirlSource && typeof activeGirlSource.stop === "function") {
-              try { activeGirlSource.stop(); } catch (_) {}
-              activeGirlSource = null;
-            } else if (channel === "guy" && activeGuySource && typeof activeGuySource.stop === "function") {
-              try { activeGuySource.stop(); } catch (_) {}
-              activeGuySource = null;
-            }
+            this.fadeOutChannel(channel);
             const src = ctx.createBufferSource();
             src.buffer = buf;
             if (src.playbackRate) {
               src.playbackRate.value = rate;
             }
             const gain = ctx.createGain();
-            gain.gain.setValueAtTime(vol, ctx.currentTime);
+            const when = (ctx.currentTime || 0) + Math.max(0, delaySec);
+            gain.gain.setValueAtTime(vol, when);
             src.connect(gain);
             gain.connect(ctx.destination);
             src.onended = () => {
-              if (channel === "girl" && activeGirlSource === src) activeGirlSource = null;
-              if (channel === "guy" && activeGuySource === src) activeGuySource = null;
+              if (channel === "girl" && activeGirlSource === src) {
+                activeGirlSource = null;
+                activeGirlGain = null;
+              }
+              if (channel === "guy" && activeGuySource === src) {
+                activeGuySource = null;
+                activeGuyGain = null;
+              }
             };
-            const when = (ctx.currentTime || 0) + Math.max(0, delaySec);
             const rawOffset = clipTrimOffset[url] || 0;
             const maxOffset = Math.max(0, (buf.duration || 1.0) - 0.05);
             const offset = Math.min(rawOffset, maxOffset);
             src.start(when, offset);
-            if (channel === "girl") activeGirlSource = src;
-            else activeGuySource = src;
+            if (channel === "girl") {
+              activeGirlSource = src;
+              activeGirlGain = gain;
+            } else {
+              activeGuySource = src;
+              activeGuyGain = gain;
+            }
             return true;
           } catch (_) {
             return false;
@@ -2954,13 +3009,13 @@
           }
         },
         playPackWail(pack = "c8", intensity = "hit", isPreview = false) {
-          if (state.muted || !state.wailEnabled) return { impactSec: 0 };
+          if (state.muted || !state.wailEnabled) return { impactSec: 0, guyDurSec: 0 };
           ensurePlaybackAudioSession();
           startSilentAudioKeeper();
           const nowMs = Date.now();
 
           if (pack === "cry") {
-            if (!isPreview && intensity === "hit" && nowMs - lastPackWailAt < 180) return { impactSec: 0 };
+            if (!isPreview && intensity === "hit" && nowMs - lastPackWailAt < 180) return { impactSec: 0, guyDurSec: 0 };
             lastPackWailAt = nowMs;
             const guyPool = intensity === "ko"
               ? SFX_CLIPS.guyKo
@@ -2970,17 +3025,19 @@
               ? SFX_CLIPS.guyHeavy
               : SFX_CLIPS.guyHit;
             const guyUrl = this.pickNextClip(guyPool, `cry:${intensity}`);
-            const rate = (intensity === "ko" || isPreview) ? 1.0 : 0.97 + Math.random() * 0.06;
+            const rate = (intensity === "ko" || isPreview) ? 1.0 : 0.98 + Math.random() * 0.04;
+            const guyFallbackDur = intensity === "ko" ? 2.15 : intensity === "ult" ? 2.1 : (intensity === "heavy" || isPreview) ? 1.4 : 0.60;
+            const guyDurSec = getEffectiveClipDur(guyUrl, guyFallbackDur) / rate;
             if (!this.playBufferChannel(guyUrl, "guy", 0, rate, 1.0)) {
               warmDecodeClip(guyUrl);
               this.playFallbackHtmlAudio(guyUrl);
             }
-            return { impactSec: 0 };
+            return { impactSec: 0, guyDurSec };
           }
 
           // Real-life 2-beat non-overlapping choreography:
           // Beat 1 (0ms): Girl raises weapon & shouts C8!
-          // Beat 2 (impactSec): Weapon smashes + jerk flinches/squishes + Korean male begs (ZERO overlap!)
+          // Beat 2 (impactSec): Weapon smashes + jerk flinches/cries + Korean male begs (ZERO overlap!)
           const girlPool = intensity === "hit" ? SFX_CLIPS.girlC8 : SFX_CLIPS.girlHeavy;
           const guyPool = intensity === "ko"
             ? SFX_CLIPS.guyKo
@@ -2992,40 +3049,57 @@
 
           const girlUrl = this.pickNextClip(girlPool, `girl:${intensity}`);
           const guyUrl = this.pickNextClip(guyPool, `guy:${intensity}`);
+          const gRate = isPreview ? 1.0 : 0.99 + Math.random() * 0.03;
+          const mRate = (intensity === "ko" || isPreview) ? 1.0 : 0.98 + Math.random() * 0.04;
+          const rawGirlDur = getEffectiveClipDur(girlUrl, intensity === "hit" ? 0.32 : 0.52) / gRate;
+          const guyFallbackDur = intensity === "ko" ? 2.15 : intensity === "ult" ? 2.1 : (intensity === "heavy" || isPreview) ? 1.4 : 0.58;
+          const rawGuyDur = getEffectiveClipDur(guyUrl, guyFallbackDur) / mRate;
           const isBig = isPreview || intensity === "heavy" || intensity === "ult" || intensity === "ko";
           const shouldShoutGirl = isBig || nowMs >= girlBusyUntil;
 
           if (shouldShoutGirl) {
-            const rawDur = getEffectiveClipDur(girlUrl, intensity === "hit" ? 0.34 : 0.48);
+            if (fallbackGuyTimeout) {
+              clearTimeout(fallbackGuyTimeout);
+              fallbackGuyTimeout = null;
+            }
             const impactSec = intensity === "hit"
-              ? Math.max(0.24, Math.min(0.40, rawDur - 0.02))
-              : Math.max(0.36, Math.min(0.56, rawDur - 0.02));
+              ? Math.max(0.24, Math.min(0.44, rawGirlDur - 0.015))
+              : Math.max(0.44, Math.min(0.60, rawGirlDur - 0.015));
             lastGirlAt = nowMs;
-            girlBusyUntil = nowMs + Math.round(impactSec * 1000) + 40;
-            guyBusyUntil = nowMs + Math.round((impactSec + 0.55) * 1000);
+            girlBusyUntil = nowMs + Math.round(impactSec * 1000) + 25;
+            guyBusyUntil = nowMs + Math.round((impactSec + rawGuyDur) * 1000);
+            lastScheduledGuyDur = rawGuyDur;
 
-            const gRate = isPreview ? 1.0 : 0.98 + Math.random() * 0.06;
-            if (!this.playBufferChannel(girlUrl, "girl", 0, gRate, 1.0)) {
+            // Stop any lingering previous guy clip before girl shouts so voices never overlap
+            this.fadeOutChannel("guy");
+
+            const girlPlayed = this.playBufferChannel(girlUrl, "girl", 0, gRate, 1.0);
+            if (!girlPlayed) {
               warmDecodeClip(girlUrl);
               this.playFallbackHtmlAudio(girlUrl);
             }
 
-            const mRate = (intensity === "ko" || isPreview) ? 1.0 : 0.97 + Math.random() * 0.06;
-            if (!this.playBufferChannel(guyUrl, "guy", impactSec + 0.02, mRate, 0.98)) {
+            const guyPlayed = this.playBufferChannel(guyUrl, "guy", impactSec + 0.015, mRate, 0.98);
+            if (!guyPlayed) {
               warmDecodeClip(guyUrl);
+              fallbackGuyTimeout = setTimeout(() => {
+                fallbackGuyTimeout = null;
+                if (!state.muted && state.wailEnabled) {
+                  if (!this.playBufferChannel(guyUrl, "guy", 0, mRate, 0.98)) {
+                    this.playFallbackHtmlAudio(guyUrl);
+                  }
+                }
+              }, Math.round((impactSec + 0.02) * 1000));
             }
-            return { impactSec };
+            return { impactSec, guyDurSec: rawGuyDur };
           }
 
-          // Super-fast rapid mash while girl is mid-shout: instant visual hit, no voice overlap
-          if (nowMs >= guyBusyUntil) {
-            guyBusyUntil = nowMs + 520;
-            const mRate = 0.97 + Math.random() * 0.06;
-            if (!this.playBufferChannel(guyUrl, "guy", 0.06, mRate, 0.96)) {
-              warmDecodeClip(guyUrl);
-            }
-          }
-          return { impactSec: 0 };
+          // 2nd grid hole tapped while girl is still mid-shout: sync impact to the remaining beat
+          const remainingSec = Math.max(0, (girlBusyUntil - nowMs - 25) / 1000);
+          return {
+            impactSec: remainingSec >= 0.05 ? remainingSec : 0,
+            guyDurSec: lastScheduledGuyDur || rawGuyDur
+          };
         },
         playSpeechWail(intensity = "hit", combo = 1, isPreview = false) {
           if (state.muted || !state.wailEnabled) return;
@@ -3163,13 +3237,13 @@
           }
         },
         wail(intensity = "hit", combo = 1, isPreview = false) {
-          if (state.muted || !state.wailEnabled) return { impactSec: 0 };
+          if (state.muted || !state.wailEnabled) return { impactSec: 0, guyDurSec: 0 };
           if (state.wailMode === "speech") {
             this.playSpeechWail(intensity, combo, isPreview);
-            return { impactSec: 0 };
+            return { impactSec: 0, guyDurSec: 0.55 };
           } else if (state.wailMode === "record") {
             this.playRecordedWail(intensity, combo, isPreview);
-            return { impactSec: 0 };
+            return { impactSec: 0, guyDurSec: 0.55 };
           } else if (state.wailMode === "cry") {
             return this.playPackWail("cry", intensity, isPreview);
           } else {
@@ -3181,20 +3255,27 @@
             clearTimeout(speechWatchdogTimeout);
             speechWatchdogTimeout = null;
           }
+          if (fallbackGuyTimeout) {
+            clearTimeout(fallbackGuyTimeout);
+            fallbackGuyTimeout = null;
+          }
           if (activeGirlSource && typeof activeGirlSource.stop === "function") {
             try { activeGirlSource.stop(); } catch (_) {}
           }
           activeGirlSource = null;
+          activeGirlGain = null;
           if (activeGuySource && typeof activeGuySource.stop === "function") {
             try { activeGuySource.stop(); } catch (_) {}
           }
           activeGuySource = null;
+          activeGuyGain = null;
           if (activeWailSource && typeof activeWailSource.stop === "function") {
             try { activeWailSource.stop(); } catch (_) {}
           }
           activeWailSource = null;
           girlBusyUntil = 0;
           guyBusyUntil = 0;
+          lastScheduledGuyDur = 0;
           if (activeHtmlAudio && activeHtmlAudio !== els.sfxPlayer) {
             try {
               activeHtmlAudio.pause();
@@ -3638,6 +3719,8 @@
              <path d="M28 48l16 8-3 8-14-7z" fill="#2B2430" stroke="${INK}" stroke-width="1.8" transform="rotate(-12 35 55)"/>
              <text x="34" y="61" font-size="12" font-weight="900" fill="${INK}">@</text>
              <text x="55" y="61" font-size="12" font-weight="900" fill="${INK}">@</text>
+             <path d="M37 63 C34 70 35 76 37 79 L41 79 C40 73 41 68 41 63 Z" fill="#7CC6FE" opacity="0.9"/>
+             <path d="M63 63 C66 70 65 76 63 79 L59 79 C60 73 59 68 59 63 Z" fill="#7CC6FE" opacity="0.9"/>
              <ellipse cx="50" cy="73" rx="6.5" ry="5" fill="#FF4D6D" stroke="${INK}" stroke-width="2"/>
              <path d="M74 22l3 5 5 2-5 2-3 5-3-5-5-2 5-2z" fill="#FFD86B"/>`
           : `<rect x="31" y="51" width="16" height="10" rx="3" fill="#2B2430" stroke="${INK}" stroke-width="2"/>
@@ -3660,7 +3743,7 @@
         `;
       }
 
-      function renderFinalBossSvg(hp, maxHp = 22) {
+      function renderFinalBossSvg(hp, maxHp = 10) {
         const INK = "#4A342C";
         const ratio = maxHp > 0 ? hp / maxHp : 0;
         const isKo = hp <= 0;
@@ -3901,6 +3984,7 @@
         const h = state.holes[idx];
         h.active = false;
         h.hit = false;
+        h.windingUp = false;
         h.hp = 1;
         h.maxHp = 1;
         h.data = null;
@@ -3923,7 +4007,7 @@
         els.playCombo.classList.toggle("hot", state.combo >= 6 && state.combo < 10);
         els.playCombo.classList.toggle("blazing", state.combo >= 10);
 
-        const skyPct = Math.min(100, Math.round((state.score / 36) * 100));
+        const skyPct = Math.min(100, Math.round((state.score / 30) * 100));
         els.playSkyPct.textContent = `${skyPct}%`;
         els.playSkyFill.style.width = `${skyPct}%`;
         if (skyPct >= 100) {
@@ -3937,7 +4021,7 @@
           els.playSkyFill.style.background = "linear-gradient(90deg, #9FB6C8, #FFD86B)";
         }
 
-        const isSunny = state.score >= 30 || state.profile.totalBonked >= 20;
+        const isSunny = state.score >= 25 || state.profile.totalBonked >= 20;
         els.moodBadge.textContent = isSunny ? "☀️ 心情大放晴！" : "🌧️ 德國陰鬱防線";
         els.moodBadge.classList.toggle("sunny", isSunny);
         els.totalPill.textContent = `🏆 累計敲飛 ${state.profile.totalBonked + state.runBonked} 隻`;
@@ -3953,7 +4037,7 @@
         els.btnUlt.classList.toggle("ready", ready);
         if (ready) {
           els.ultLabel.textContent = state.bossPhase
-            ? "💣 怒氣已滿！點我轟掉總司令 6 HP！"
+            ? "💣 怒氣已滿！點我轟掉總司令 4 HP！"
             : "💣 怒氣已滿！點我核彈清場＋啟動 FEVER！";
         } else {
           els.ultLabel.textContent = `🔥 怒氣集氣中 ${pct}%（滿格釋放核彈清場！）`;
@@ -3994,7 +4078,7 @@
           clearInterval(beatInterval);
           beatInterval = null;
         }
-        const bpmMs = intense ? 235 : 390;
+        const bpmMs = intense ? 390 : 540;
         beatInterval = setInterval(() => {
           if (!state.running) return;
           SoundFX.beatTick(state.beatStep, intense || state.fever);
@@ -4041,11 +4125,23 @@
           clearTimeout(bossImpactTimeout);
           bossImpactTimeout = null;
         }
+        if (bossRecoverTimeout) {
+          clearTimeout(bossRecoverTimeout);
+          bossRecoverTimeout = null;
+        }
+        if (ultImpactTimeout) {
+          clearTimeout(ultImpactTimeout);
+          ultImpactTimeout = null;
+        }
         for (let i = 0; i < 9; i++) {
           hideHole(i);
         }
         state.fever = false;
+        bossBusy = false;
+        bossQueuedHit = false;
+        bossQueuedPos = null;
         girlBusyUntil = 0;
+        lastScheduledGuyDur = 0;
         els.gameCard.classList.remove("bonk-fever", "bonk-shake");
         els.playFeverBadge.classList.remove("active");
         els.bossBtn.classList.remove("windup", "hit");
@@ -4083,7 +4179,7 @@
         const name = getBossDisplayName();
         const hp = Math.max(0, state.bossHp);
         const maxHp = Math.max(1, state.bossMaxHp);
-        els.bossBanner.textContent = `🚨 終極「${name}」總司令現身！狂點把他踢飛外太空！`;
+        els.bossBanner.textContent = `🚨 終極「${name}」總司令現身！狠敲把他踢飛外太空！`;
         els.bossHpLabel.textContent = `HP ${hp} / ${maxHp}`;
         els.bossHpFill.style.width = `${Math.round((hp / maxHp) * 100)}%`;
         els.bossArt.innerHTML = renderFinalBossSvg(hp, maxHp);
@@ -4109,6 +4205,17 @@
         for (let i = 0; i < 9; i++) {
           hideHole(i);
         }
+        if (bossImpactTimeout) {
+          clearTimeout(bossImpactTimeout);
+          bossImpactTimeout = null;
+        }
+        if (bossRecoverTimeout) {
+          clearTimeout(bossRecoverTimeout);
+          bossRecoverTimeout = null;
+        }
+        bossBusy = false;
+        bossQueuedHit = false;
+        bossQueuedPos = null;
         state.bossPhase = true;
         state.bossHp = mode.bossHp;
         state.bossMaxHp = mode.bossHp;
@@ -4116,8 +4223,8 @@
         els.bossArt.classList.remove("launched");
         els.playGrid.style.display = "none";
         els.bossStage.classList.add("active");
-        els.bossBtn.classList.remove("hit");
-        els.playShout.textContent = `🚨 終極「${getBossDisplayName()}」總司令現身！雙手狂點 ${mode.bossHp} 下轟上外太空！`;
+        els.bossBtn.classList.remove("windup", "hit");
+        els.playShout.textContent = `🚨 終極「${getBossDisplayName()}」總司令現身！照節奏狠敲 ${mode.bossHp} 下轟上外太空！`;
         updateFinalBossUI();
         updateUltBar();
         triggerCardShake();
@@ -4142,6 +4249,13 @@
           clearTimeout(bossImpactTimeout);
           bossImpactTimeout = null;
         }
+        if (bossRecoverTimeout) {
+          clearTimeout(bossRecoverTimeout);
+          bossRecoverTimeout = null;
+        }
+        bossBusy = false;
+        bossQueuedHit = false;
+        bossQueuedPos = null;
 
         const { impactSec } = SoundFX.wail("ko", state.combo);
         SoundFX.launchKo(impactSec);
@@ -4165,7 +4279,7 @@
           updatePlayHud();
 
           if (state.mode === "endless") {
-            state.nextEndlessBossScore = Math.max(state.nextEndlessBossScore + 35, state.score + 35);
+            state.nextEndlessBossScore = Math.max(state.nextEndlessBossScore + 30, state.score + 30);
             if (bossResumeTimeout) clearTimeout(bossResumeTimeout);
             bossResumeTimeout = setTimeout(() => {
               bossResumeTimeout = null;
@@ -4176,15 +4290,15 @@
               els.playGrid.style.display = "";
               els.playShout.textContent = "✨ 總司令飛去火星啦！繼續無限狂敲發洩吧！";
               startBeat(false);
-              scheduleNextSpawn(360);
+              scheduleNextSpawn(420);
               updateUltBar();
-            }, 820);
+            }, 1750);
           } else {
             if (finishTimeout) clearTimeout(finishTimeout);
             finishTimeout = setTimeout(() => {
               finishTimeout = null;
               finishGame();
-            }, 760);
+            }, 1850);
           }
         };
 
@@ -4206,6 +4320,11 @@
 
       function handleFinalBossHit(evt) {
         if (!state.running || !state.bossPhase || state.bossKo) return;
+        if (bossBusy) {
+          bossQueuedHit = true;
+          bossQueuedPos = getElementCenter(els.bossBtn, evt);
+          return;
+        }
         const w = getWeapon();
         state.bossHp = Math.max(0, state.bossHp - 1);
         const pts = state.fever ? 2 : 1;
@@ -4214,20 +4333,15 @@
         if (state.combo > state.maxCombo) state.maxCombo = state.combo;
 
         const pos = getElementCenter(els.bossBtn, evt);
-        addRage(7);
+        addRage(12);
 
         if (state.bossHp === 0) {
           completeFinalBossKo();
           return;
         }
 
-        if (bossImpactTimeout) {
-          clearTimeout(bossImpactTimeout);
-          bossImpactTimeout = null;
-        }
-
-        const isHeavy = state.bossHp % 5 === 0;
-        const { impactSec } = SoundFX.wail(isHeavy ? "heavy" : "hit", state.combo);
+        const isHeavy = state.bossHp % 4 === 0;
+        const { impactSec, guyDurSec } = SoundFX.wail(isHeavy ? "heavy" : "hit", state.combo);
         SoundFX.hitWeapon(state.weapon, state.combo, impactSec);
         els.bossFx.textContent = w.emoji;
 
@@ -4244,15 +4358,41 @@
             big: isHeavy,
             shards: 10
           });
-          els.playShout.textContent = `${w.emoji} ${w.word} 連打爆擊 +${pts}！（還差 ${state.bossHp} 下發射外太空！）`;
+          els.playShout.textContent = `${w.emoji} ${w.word} 狠敲爆擊 +${pts}！（還差 ${state.bossHp} 下發射外太空！）`;
           updateFinalBossUI();
           updatePlayHud();
+
+          if (impactSec > 0) {
+            const recoverMs = Math.round(Math.max(420, Math.min(720, (guyDurSec || 0.58) * 720)));
+            if (bossRecoverTimeout) clearTimeout(bossRecoverTimeout);
+            bossRecoverTimeout = setTimeout(() => {
+              bossRecoverTimeout = null;
+              bossBusy = false;
+              if (bossQueuedHit && state.running && state.bossPhase && !state.bossKo) {
+                const qPos = bossQueuedPos;
+                bossQueuedHit = false;
+                bossQueuedPos = null;
+                handleFinalBossHit(qPos ? { clientX: qPos.x, clientY: qPos.y } : null);
+              }
+            }, recoverMs);
+          } else {
+            bossBusy = false;
+          }
         };
 
         if (impactSec > 0) {
+          bossBusy = true;
+          bossQueuedHit = false;
+          bossQueuedPos = null;
           els.bossBtn.classList.remove("hit");
           els.bossBtn.classList.add("windup");
-          spawnHitBurst(pos.x, pos.y, { word: "씨발!", color: "#FF85A1", big: false, shards: 3 });
+          spawnHitBurst(pos.x, pos.y, {
+            word: isHeavy ? "야 씨발!" : "씨발!",
+            color: "#FF85A1",
+            big: isHeavy,
+            shards: 3
+          });
+          els.playShout.textContent = "🤬 韓女喊「씨발!」蓄力舉高神器⋯⋯";
           updatePlayHud();
           bossImpactTimeout = setTimeout(() => {
             bossImpactTimeout = null;
@@ -4269,73 +4409,131 @@
         state.rage = 0;
         state.runUsedUlt = true;
         state.profile.ultsUsed += 1;
-        SoundFX.ult();
-        triggerScreenFlash();
-        triggerCardShake();
-        activateFever();
+        updateUltBar();
+
+        if (bossImpactTimeout) {
+          clearTimeout(bossImpactTimeout);
+          bossImpactTimeout = null;
+        }
+        if (bossRecoverTimeout) {
+          clearTimeout(bossRecoverTimeout);
+          bossRecoverTimeout = null;
+        }
+        if (ultImpactTimeout) {
+          clearTimeout(ultImpactTimeout);
+          ultImpactTimeout = null;
+        }
+        bossBusy = false;
+        bossQueuedHit = false;
+        bossQueuedPos = null;
+
+        if (!state.bossPhase) {
+          for (let i = 0; i < 9; i++) {
+            const h = state.holes[i];
+            if (h.active && !h.hit && h.type !== "ally" && holeTimers[i]) {
+              clearTimeout(holeTimers[i]);
+              holeTimers[i] = null;
+            }
+          }
+        }
 
         const pos = getElementCenter(els.btnUlt, evt);
-        spawnHitBurst(pos.x, pos.y, { word: "核彈清場!", color: "#FFD86B", big: true, shards: 24 });
+        const { impactSec } = SoundFX.wail("ult", state.combo);
+        SoundFX.ult(impactSec);
 
-        if (state.bossPhase && !state.bossKo) {
-          const dmg = 6;
-          state.bossHp = Math.max(0, state.bossHp - dmg);
-          state.score += state.fever ? 8 : 4;
-          updateFinalBossUI();
-          updatePlayHud();
-          if (state.bossHp === 0) {
-            completeFinalBossKo();
-          } else {
-            SoundFX.wail("ult", state.combo);
-            els.playShout.textContent = `💣 怒氣核彈轟炸總司令 -${dmg} HP！FEVER ×2 啟動！`;
-          }
-          return;
-        }
+        const applyUltBlast = () => {
+          if (!state.running) return;
+          triggerScreenFlash();
+          triggerCardShake();
+          activateFever();
+          SoundFX.vibrate([40, 25, 50]);
+          spawnHitBurst(pos.x, pos.y, { word: "核彈清場!", color: "#FFD86B", big: true, shards: 24 });
 
-        let cleared = 0;
-        let bonusPts = 0;
-        for (let i = 0; i < 9; i++) {
-          const h = state.holes[i];
-          if (!h.active || h.hit || h.type === "ally") continue;
-          const dom = getHoleEls(i);
-          if (dom && dom.btn) {
-            const p = getElementCenter(dom.btn);
-            spawnHitBurst(p.x, p.y, { word: "轟!", color: "#FF4D6D", big: true, shards: 8 });
-          }
-          if (h.type === "sun") {
-            bonusPts += 3;
-            state.runCounts.sun += 1;
-            if (state.mode !== "endless") {
-              const mode = getMode();
-              state.time = Math.min(mode.time + 8, state.time + 2);
-            }
-          } else {
-            cleared += 1;
-            state.runBonked += 1;
-            if (h.type === "boss") {
-              bonusPts += 5;
-              state.runCounts.boss += 1;
-            } else if (h.type === "fast") {
-              bonusPts += state.weapon === "slipper" ? 6 : 3;
-              state.runCounts.fast += 1;
+          if (state.bossPhase && !state.bossKo) {
+            els.bossBtn.classList.remove("windup");
+            const dmg = 4;
+            state.bossHp = Math.max(0, state.bossHp - dmg);
+            state.score += state.fever ? 8 : 4;
+            updateFinalBossUI();
+            updatePlayHud();
+            if (state.bossHp === 0) {
+              completeFinalBossKo();
             } else {
-              bonusPts += 2;
-              state.runCounts.jerk += 1;
+              els.playShout.textContent = `💣 怒氣核彈轟炸總司令 -${dmg} HP！FEVER ×2 啟動！`;
+            }
+            return;
+          }
+
+          let cleared = 0;
+          let bonusPts = 0;
+          for (let i = 0; i < 9; i++) {
+            const h = state.holes[i];
+            if (!h.active || h.hit || h.type === "ally") continue;
+            const dom = getHoleEls(i);
+            if (dom && dom.btn) {
+              const p = getElementCenter(dom.btn);
+              spawnHitBurst(p.x, p.y, { word: "轟!", color: "#FF4D6D", big: true, shards: 8 });
+            }
+            if (h.type === "sun") {
+              bonusPts += 3;
+              state.runCounts.sun += 1;
+              if (state.mode !== "endless") {
+                const mode = getMode();
+                state.time = Math.min(mode.time + 8, state.time + 2);
+              }
+            } else {
+              cleared += 1;
+              state.runBonked += 1;
+              if (h.type === "boss") {
+                bonusPts += 5;
+                state.runCounts.boss += 1;
+              } else if (h.type === "fast") {
+                bonusPts += state.weapon === "slipper" ? 6 : 3;
+                state.runCounts.fast += 1;
+              } else {
+                bonusPts += 2;
+                state.runCounts.jerk += 1;
+              }
+            }
+            hideHole(i);
+          }
+          if (cleared === 0) {
+            bonusPts += 6;
+          }
+          state.score += bonusPts;
+          els.playShout.textContent = cleared > 0
+            ? `💣 核彈轟飛 ${cleared} 隻怪！+${bonusPts} 分，小吉伊平安無事！`
+            : `💣 核彈震波 +${bonusPts} 分！FEVER ×2 火力全開！`;
+          updatePlayHud();
+          checkEndlessBossTrigger();
+        };
+
+        if (impactSec > 0) {
+          if (state.bossPhase && !state.bossKo) {
+            els.bossFx.textContent = "💣";
+            els.bossBtn.classList.remove("hit");
+            els.bossBtn.classList.add("windup");
+          } else {
+            for (let i = 0; i < 9; i++) {
+              const h = state.holes[i];
+              if (!h.active || h.hit || h.type === "ally") continue;
+              const dom = getHoleEls(i);
+              if (dom && dom.btn) {
+                dom.btn.classList.remove("hit");
+                dom.btn.classList.add("windup");
+                if (dom.wfx) dom.wfx.textContent = "💣";
+              }
             }
           }
-          hideHole(i);
-        }
-        if (cleared === 0) {
-          bonusPts += 6;
+          spawnHitBurst(pos.x, pos.y, { word: "꺼져! 씨발!", color: "#FF85A1", big: true, shards: 4 });
+          els.playShout.textContent = "🤬 韓女怒喊「꺼져! 씨발!」核彈蓄力落下中⋯⋯";
+          ultImpactTimeout = setTimeout(() => {
+            ultImpactTimeout = null;
+            applyUltBlast();
+          }, Math.round(impactSec * 1000));
         } else {
-          SoundFX.wail("ult", state.combo);
+          applyUltBlast();
         }
-        state.score += bonusPts;
-        els.playShout.textContent = cleared > 0
-          ? `💣 核彈轟飛 ${cleared} 隻怪！+${bonusPts} 分，小吉伊平安無事！`
-          : `💣 核彈震波 +${bonusPts} 分！FEVER ×2 火力全開！`;
-        updatePlayHud();
-        checkEndlessBossTrigger();
       }
 
       function checkEndlessBossTrigger() {
@@ -4408,6 +4606,7 @@
           const hole = state.holes[idx];
           hole.active = true;
           hole.hit = false;
+          hole.windingUp = false;
           hole.type = type;
           hole.hp = maxHp;
           hole.maxHp = maxHp;
@@ -4447,7 +4646,7 @@
           }
 
           const stayMs = type === "boss"
-            ? (isWave2 ? 1250 : 1450)
+            ? (isWave2 ? 2300 : 2600)
             : type === "fast"
             ? mode.fastStay
             : isWave2
@@ -4475,7 +4674,7 @@
 
       function handleHoleTap(idx, evt) {
         const hole = state.holes[idx];
-        if (!state.running || state.bossPhase || !hole || !hole.active || hole.hit) return;
+        if (!state.running || state.bossPhase || !hole || !hole.active || hole.hit || hole.windingUp) return;
         const dom = getHoleEls(idx);
         const w = getWeapon();
 
@@ -4518,12 +4717,13 @@
             }
             const curHp = hole.hp;
             const pos = getElementCenter(dom && dom.btn, evt);
-            addRage(8);
+            addRage(10);
             const { impactSec } = SoundFX.wail("hit", state.combo + 1);
             SoundFX.hitWeapon(w.id, state.combo + 1, impactSec);
 
             const applyPartialImpact = () => {
               if (!state.running || !hole.active) return;
+              hole.windingUp = false;
               triggerCardShake();
               SoundFX.vibrate(20);
               spawnHitBurst(pos.x, pos.y, { word: dmg > 1 ? "破甲 -2!" : w.word, color: "#FFD86B", big: dmg > 1, shards: 10 });
@@ -4539,10 +4739,11 @@
                 ? `🔨 大錘重擊破甲！海王直扣 2 HP，只剩 ${curHp} 血！`
                 : `💥 敲碎墨鏡一層！還差 ${curHp} 下 KO「${hole.data ? hole.data.tag : ""}」！`;
               if (holeTimers[idx]) clearTimeout(holeTimers[idx]);
-              holeTimers[idx] = setTimeout(() => hideHole(idx), 980);
+              holeTimers[idx] = setTimeout(() => hideHole(idx), 1850);
             };
 
             if (impactSec > 0) {
+              hole.windingUp = true;
               if (dom) {
                 dom.btn.classList.remove("hit");
                 dom.btn.classList.add("windup");
@@ -4591,9 +4792,9 @@
           const mode = getMode();
           if (mode.id !== "endless") {
             state.time = Math.min(mode.time + 8, state.time + 2);
-            addRage(18);
+            addRage(20);
           } else {
-            addRage(22);
+            addRage(24);
           }
           SoundFX.bonkBoss(0);
           spawnHitBurst(pos.x, pos.y, { word: mode.id === "endless" ? "呀哈!" : "+2s!", color: "#FFD86B", big: false, shards: 12 });
@@ -4624,18 +4825,18 @@
         state.runBonked += 1;
         if (targetType === "boss") {
           state.runCounts.boss += 1;
-          addRage(18);
+          addRage(22);
         } else if (targetType === "fast") {
           state.runCounts.fast += 1;
-          addRage(15);
+          addRage(20);
         } else {
           state.runCounts.jerk += 1;
-          addRage(12);
+          addRage(15);
         }
 
         const wailIntensity = targetType === "boss" ? "heavy" : "hit";
         const wailCombo = targetType === "fast" ? state.combo + 2 : state.combo;
-        const { impactSec } = SoundFX.wail(wailIntensity, wailCombo);
+        const { impactSec, guyDurSec } = SoundFX.wail(wailIntensity, wailCombo);
         if (targetType === "boss") {
           SoundFX.bonkBoss(impactSec);
         } else {
@@ -4676,6 +4877,11 @@
             }
             if (dom.pop) dom.pop.textContent = `+${pts}`;
             if (dom.wfx) dom.wfx.textContent = w.emoji;
+            if (dom.tag) {
+              dom.tag.textContent = targetType === "boss"
+                ? "살려줘!😭"
+                : BEG_TAGS[state.combo % BEG_TAGS.length];
+            }
           }
 
           const roast = targetData && targetData.roast ? targetData.roast : `${w.emoji} 敲飛紅旗怪！`;
@@ -4683,7 +4889,12 @@
           if (state.combo >= 6 && !state.fever && !state.bossPhase) activateFever();
           updatePlayHud();
           checkEndlessBossTrigger();
-          holeTimers[idx] = setTimeout(() => hideHole(idx), 250);
+          const holdMs = guyDurSec > 0
+            ? (targetType === "boss"
+              ? Math.round(Math.max(950, Math.min(1350, guyDurSec * 850)))
+              : Math.round(Math.max(620, Math.min(900, guyDurSec * 1000 + 80))))
+            : 480;
+          holeTimers[idx] = setTimeout(() => hideHole(idx), holdMs);
         };
 
         if (impactSec > 0) {
@@ -4736,7 +4947,7 @@
         state.bossHp = mode.bossHp;
         state.bossMaxHp = mode.bossHp;
         state.bossKo = false;
-        state.nextEndlessBossScore = 35;
+        state.nextEndlessBossScore = 30;
 
         renderPlayGrid();
         for (let i = 0; i < 9; i++) {
@@ -4757,7 +4968,7 @@
         SoundFX.tap();
         startBeat(false);
 
-        spawnTarget();
+        scheduleNextSpawn(420);
         if (mode.id !== "endless") {
           countdownInterval = setInterval(() => {
             if (!state.running) return;
@@ -4878,7 +5089,7 @@
           {
             key: "fast",
             name: "極速斷線怪",
-            desc: "620ms 快閃 (粉紅拖鞋 +6 分)",
+            desc: "1.2s 快閃 (粉紅拖鞋 +6 分)",
             preview: renderBonkTargetArt("fast", false)
           },
           {
