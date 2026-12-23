@@ -63,8 +63,25 @@
       justify-content: center;
       padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
       overflow-x: hidden;
+      overscroll-behavior: contain;
       -webkit-font-smoothing: antialiased;
       position: relative;
+      transition: background 0.6s ease;
+    }
+
+    body.weather-cloudy {
+      background: linear-gradient(165deg, #E4EDF5 0%, #DCE6F2 54%, #EAE8F5 100%);
+      background-attachment: fixed;
+    }
+
+    body.weather-clearing {
+      background: linear-gradient(165deg, #FFF9EB 0%, #FFF0F4 52%, #DFF0FF 100%);
+      background-attachment: fixed;
+    }
+
+    body.weather-sunny {
+      background: linear-gradient(165deg, #FFF6CC 0%, #FFE7EE 52%, #FFF3C4 100%);
+      background-attachment: fixed;
     }
 
     body::before,
@@ -252,6 +269,10 @@
       width: 100%;
     }
 
+    #screen-play {
+      position: relative;
+    }
+
     .screen.active {
       display: flex;
       animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -321,6 +342,19 @@
       0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
       20% { transform: translate(-10px, 8px) rotate(-18deg) scale(1.12); opacity: 1; }
       100% { transform: translate(185px, -220px) rotate(720deg) scale(0.08); opacity: 0; }
+    }
+
+    @keyframes cheerPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.22) rotate(-6deg); }
+      75% { transform: scale(0.96) rotate(4deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes holeMiss {
+      0%, 100% { transform: translateX(0); }
+      30% { transform: translateX(-3px); }
+      70% { transform: translateX(3px); }
     }
 
     .eyebrow {
@@ -821,6 +855,15 @@
       animation: slotBump 0.28s ease infinite alternate;
     }
 
+    .bonk-stat-val.urgent {
+      color: #D9385A;
+      animation: slotBump 0.28s ease infinite alternate;
+    }
+
+    .bonk-stat-val.bump {
+      animation: slotBump 0.22s ease;
+    }
+
     .bonk-stat-lbl {
       font-size: 10.5px;
       font-weight: 800;
@@ -933,21 +976,41 @@
       transform: scale(0.96);
     }
 
-    .bonk-shout {
+    .bonk-shout-box {
       width: 100%;
-      min-height: 44px;
+      min-height: 48px;
       background: #FFF9FB;
       border: 2px solid var(--ink);
       border-radius: 14px;
-      padding: 6px 10px;
-      font-size: 12.5px;
-      font-weight: 800;
-      line-height: 1.38;
-      color: var(--ink);
+      padding: 5px 10px 5px 7px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 8px;
       margin-bottom: 9px;
+    }
+
+    .play-cheer-img {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      object-fit: contain;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .play-cheer-img.cheer-pop {
+      animation: cheerPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bonk-shout-text {
+      flex: 1;
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+      text-align: left;
       word-break: break-word;
     }
 
@@ -957,6 +1020,8 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 10px;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .bonk-hole {
@@ -977,6 +1042,10 @@
 
     .bonk-hole:active {
       transform: scale(0.95);
+    }
+
+    .bonk-hole.miss {
+      animation: holeMiss 0.18s ease;
     }
 
     .bonk-hole.is-fast {
@@ -1178,6 +1247,8 @@
     /* Final Boss Stage */
     .bonk-boss-stage {
       display: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     .bonk-boss-stage.active {
@@ -1263,6 +1334,10 @@
       animation: bonkSquish 0.28s ease;
     }
 
+    .bonk-boss-btn.is-ready {
+      box-shadow: 0 0 0 3px rgba(255, 133, 161, 0.35);
+    }
+
     .boss-art {
       width: 142px;
       height: 114px;
@@ -1298,6 +1373,38 @@
       animation: weaponSlam 0.28s ease-out both;
     }
 
+    .boss-cue {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      background: #FFE4EC;
+      color: #B4234F;
+      line-height: 1.25;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+
+    .boss-cue.is-ready {
+      background: #FFE4EC;
+      color: #B4234F;
+      animation: slotBump 0.6s ease infinite alternate;
+    }
+
+    .boss-cue.is-busy {
+      background: #FFF3D1;
+      color: #8A5300;
+    }
+
+    .boss-cue.is-queued {
+      background: #E2F8EE;
+      color: #1B7A56;
+      transform: scale(1.06);
+    }
+
     .boss-quote {
       font-size: 12.5px;
       font-weight: 900;
@@ -1321,7 +1428,102 @@
       flex: 1;
     }
 
+    /* Pause Overlay */
+    .pause-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 253, 247, 0.88);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 24px;
+      z-index: 20;
+      padding: 16px;
+    }
+
+    .pause-overlay.visible {
+      display: flex;
+      animation: popIn 0.2s ease both;
+    }
+
+    .pause-card {
+      width: 100%;
+      max-width: 270px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: 0 6px 0 #F2CFD8, 0 12px 24px rgba(74, 52, 44, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pause-img {
+      width: 96px;
+      height: 74px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    .pause-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .pause-desc {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
     /* Result Screen */
+    .result-top-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .result-rank {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      font-size: 12.5px;
+      font-weight: 900;
+      box-shadow: 0 2px 0 var(--ink);
+    }
+
+    .result-rank.rank-sp {
+      background: linear-gradient(90deg, #FFD86B, #FF85A1);
+      color: var(--ink);
+    }
+
+    .result-rank.rank-s {
+      background: #FFE4EC;
+      color: #B4234F;
+    }
+
+    .result-rank.rank-a {
+      background: #FFF7D6;
+      color: #7A5400;
+    }
+
+    .result-rank.rank-b {
+      background: #EAF6FF;
+      color: #355C7D;
+    }
+
     .result-badge {
       display: none;
       padding: 4px 12px;
@@ -1331,7 +1533,6 @@
       color: var(--ink);
       font-size: 12.5px;
       font-weight: 900;
-      margin-bottom: 6px;
       box-shadow: 0 2px 0 var(--ink);
     }
 
@@ -1345,7 +1546,20 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin: 10px 0;
+      margin: 10px 0 8px;
+    }
+
+    .res-breakdown {
+      width: 100%;
+      background: #FFFDF7;
+      border: 1.5px dashed rgba(74, 52, 44, 0.3);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #6B4D42;
+      margin-bottom: 8px;
+      line-height: 1.35;
     }
 
     .res-stat-card {
@@ -1592,6 +1806,49 @@
       font-weight: 700;
       line-height: 1.25;
     }
+
+    @media (max-height: 760px) {
+      .game-card {
+        padding: 14px 14px 14px;
+        border-radius: 24px;
+      }
+      .bonk-hud {
+        gap: 5px;
+        margin-bottom: 6px;
+      }
+      .bonk-stat {
+        padding: 4px 4px;
+      }
+      .bonk-stat-val {
+        font-size: 17px;
+      }
+      .sky-meter {
+        margin-bottom: 6px;
+      }
+      .btn-ult {
+        min-height: 36px;
+        margin-bottom: 6px;
+        padding: 4px 8px;
+      }
+      .bonk-shout-box {
+        min-height: 42px;
+        margin-bottom: 7px;
+        padding: 4px 8px 4px 6px;
+      }
+      .play-cheer-img {
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+      }
+      .bonk-grid {
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      .bonk-hole {
+        min-height: 78px;
+        border-radius: 15px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1753,7 +2010,10 @@
           <span class="ult-label" id="ult-label">🔥 怒氣集氣中 0%（滿格釋放核彈清場！）</span>
         </button>
 
-        <div class="bonk-shout" id="play-shout">準備開敲！記住別誤擊小吉伊 🥺</div>
+        <div class="bonk-shout-box" id="play-shout-box">
+          <img id="play-cheer-img" class="play-cheer-img" src="assets/trio.png" alt="吉伊卡哇應援" decoding="async">
+          <div class="bonk-shout-text" id="play-shout">準備開敲！記住別誤擊小吉伊 🥺</div>
+        </div>
 
         <div class="bonk-grid" id="play-grid" role="group" aria-label="紅旗渣男討伐遊戲盤"></div>
 
@@ -1771,18 +2031,32 @@
           <button type="button" class="bonk-boss-btn" id="boss-btn" aria-label="狂點討伐終極總司令">
             <span class="boss-fx" id="boss-fx" aria-hidden="true">🔨</span>
             <span class="boss-art" id="boss-art" aria-hidden="true"></span>
+            <span class="boss-cue is-ready" id="boss-cue">💥 可以敲了！點他！</span>
             <span class="boss-quote" id="boss-quote">哼！就這點力氣？😏</span>
           </button>
         </div>
 
         <div class="play-actions">
+          <button type="button" class="btn btn-soft btn-sm" id="btn-play-pause">⏸️ 暫停</button>
           <button type="button" class="btn btn-ghost btn-sm" id="btn-play-abort">↩ 返回首頁</button>
+        </div>
+
+        <div class="pause-overlay" id="pause-overlay" role="dialog" aria-modal="true" aria-label="遊戲暫停">
+          <div class="pause-card">
+            <img class="pause-img" src="assets/chiikawa-rest.png" alt="小吉伊休息中" decoding="async">
+            <div class="pause-title">☕ 暫停休息一下</div>
+            <div class="pause-desc">倒數與配音已暫停，準備好就繼續敲飛紅旗怪！</div>
+            <button type="button" class="btn btn-primary btn-full btn-sm" id="btn-play-resume">▶ 繼續爆敲！</button>
+          </div>
         </div>
       </div>
 
       <!-- Screen 3: Result -->
       <div id="screen-result" class="screen">
-        <span class="result-badge" id="result-badge">🆕 破紀錄！</span>
+        <div class="result-top-pills">
+          <span class="result-rank rank-a" id="result-rank">A・放晴小能手</span>
+          <span class="result-badge" id="result-badge">🆕 破紀錄！</span>
+        </div>
         <div class="mascot-box result-box">
           <img id="result-mascot" class="mascot-img" src="assets/trio.png" alt="吉伊卡哇慶祝" decoding="async">
         </div>
@@ -1806,6 +2080,8 @@
             <div class="res-stat-lbl">歷史最高</div>
           </div>
         </div>
+
+        <div class="res-breakdown" id="res-breakdown">紅旗怪 0・快閃 0・海王 0・陽光 0</div>
 
         <span class="res-ko-pill" id="res-ko-pill">下次把總司令發射外太空！</span>
 
@@ -1861,7 +2137,7 @@
     (() => {
       "use strict";
 
-      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=16";
+      const SHARE_URL = "https://d9z8.github.io/go-out-to-eat/?v=17";
       const SILENT_WAV_DATA_URI = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
       const PROFILE_KEY = "bonk_standalone_profile_v1";
       const CUSTOM_KEY = "bonk_standalone_custom_v1";
@@ -1977,19 +2253,35 @@
         { tag: "剛睡醒忘記回", roast: "💥 一覺睡 48 小時你是冬眠熊嗎？醒醒！" },
         { tag: "前任狀態不好", roast: "💥 那你回去當她專屬面紙，慢走不送！" },
         { tag: "對妳最特別了", roast: "💥 群發名單裡每個人都收到同一句吧！" },
-        { tag: "歐巴真的累了", roast: "💥 演深情戲演累了吧？神器伺候！" }
+        { tag: "歐巴真的累了", roast: "💥 演深情戲演累了吧？神器伺候！" },
+        { tag: "我不想傷害妳", roast: "💥 翻譯：我想先閃人還要你感謝我！敲爆！" },
+        { tag: "妳太敏感了吧", roast: "💥 明明是你做錯還反怪人敏感？下去！" },
+        { tag: "她是我乾姊姊", roast: "💥 乾姊乾妹乾學妹，族譜厚到可以砸人！" },
+        { tag: "等我事業穩定", roast: "💥 畫大餅畫到開麵包店了吧？沒收！" }
       ];
 
       const FAST_EXCUSES = [
         { tag: "訊號不好先掛", roast: "⚡ 神速攔截！裝斷線也逃不過本宮的手掌心！" },
         { tag: "電量只剩1%", roast: "⚡ 神速攔截！只剩 1% 卻還能按別人限動愛心？" },
-        { tag: "剛在洗澡沒看到", roast: "⚡ 神速攔截！洗了六個小時你是海豚嗎？" }
+        { tag: "剛在洗澡沒看到", roast: "⚡ 神速攔截！洗了六個小時你是海豚嗎？" },
+        { tag: "手機調靜音沒看", roast: "⚡ 神速攔截！別人的訊息怎麼震動得這麼準時？" },
+        { tag: "剛搭地鐵沒網路", roast: "⚡ 神速攔截！你搭的地鐵開去外太空了嗎？" }
       ];
 
       const BOSS_EXCUSES = [
         { tag: "同時釣五條魚", roast: "⚡ 暴擊 KO +5！海王歐巴濾鏡徹底粉碎！" },
         { tag: "已讀三天說睡著", roast: "⚡ 暴擊 KO +5！睡 72 小時是冬眠嗎？敲醒！" },
-        { tag: "消失一週說手機壞", roast: "⚡ 暴擊 KO +5！手機壞了但限動照樣發？抓包！" }
+        { tag: "消失一週說手機壞", roast: "⚡ 暴擊 KO +5！手機壞了但限動照樣發？抓包！" },
+        { tag: "說要冷靜卻聯誼", roast: "⚡ 暴擊 KO +5！說好冷靜結果熱絡得像夏天？飛走！" }
+      ];
+
+      const BOSS_HIT_QUOTES = [
+        "아악! 等等別打了啦 💦",
+        "오빠 잘못했어! 我改我改 😭",
+        "잠깐만! 髮型都亂掉了啦 😵",
+        "제발! 眼鏡裂成蜘蛛網了 💦",
+        "미안해! 我刪掉魚塘總行吧 😭",
+        "살려줘! 再打就要飛去火星了 🚀"
       ];
 
       const ALLY_MSG = {
@@ -2008,7 +2300,9 @@
         "德國冬天陰陰冷冷容易emo，但小可愛們永遠站在妳這邊！把爛人留給昨天，等下買份熱騰騰好料犒賞自己吧 🍜✨",
         "呀哈！渣男的劇本永遠是那幾句，妳卻是獨一無二的寶藏女孩！明天太陽還是會照亮妳的 🐰🌈",
         "別因為遇到不對的人懷疑自己的真心。溫柔留給懂妳的人，拖鞋跟平底鍋留給紅旗怪！今天好好睡一覺吧 🫧💖",
-        "把這局分數當作妳的護體結界！以後再看到『最近好忙』，直接內心咚！一聲把他彈飛出銀河系 🚀🌟"
+        "把這局分數當作妳的護體結界！以後再看到『最近好忙』，直接內心咚！一聲把他彈飛出銀河系 🚀🌟",
+        "德國的天氣再灰，妳心裡也有小太陽喔 ☀️ 氣消完記得多喝水、早點休息，明天一定更清爽！",
+        "恭喜把爛藉口全部清零！真正愛妳的人根本不會讓妳內耗，繼續當閃閃發光的主角吧 ✨💕"
       ];
 
       const BADGES = [
@@ -2101,6 +2395,8 @@
         btnUlt: document.getElementById("btn-ult"),
         ultFill: document.getElementById("ult-fill"),
         ultLabel: document.getElementById("ult-label"),
+        playShoutBox: document.getElementById("play-shout-box"),
+        playCheerImg: document.getElementById("play-cheer-img"),
         playShout: document.getElementById("play-shout"),
         playGrid: document.getElementById("play-grid"),
         bossStage: document.getElementById("boss-stage"),
@@ -2110,9 +2406,14 @@
         bossBtn: document.getElementById("boss-btn"),
         bossFx: document.getElementById("boss-fx"),
         bossArt: document.getElementById("boss-art"),
+        bossCue: document.getElementById("boss-cue"),
         bossQuote: document.getElementById("boss-quote"),
+        btnPlayPause: document.getElementById("btn-play-pause"),
         btnPlayAbort: document.getElementById("btn-play-abort"),
+        pauseOverlay: document.getElementById("pause-overlay"),
+        btnPlayResume: document.getElementById("btn-play-resume"),
 
+        resultRank: document.getElementById("result-rank"),
         resultBadge: document.getElementById("result-badge"),
         resultMascot: document.getElementById("result-mascot"),
         resultTitle: document.getElementById("result-title"),
@@ -2120,6 +2421,7 @@
         resMaxCombo: document.getElementById("res-max-combo"),
         resBonked: document.getElementById("res-bonked"),
         resBest: document.getElementById("res-best"),
+        resBreakdown: document.getElementById("res-breakdown"),
         resKoPill: document.getElementById("res-ko-pill"),
         resComfortQuote: document.getElementById("res-comfort-quote"),
         resNewBadges: document.getElementById("res-new-badges"),
@@ -2151,6 +2453,7 @@
         profile: DEFAULT_PROFILE(),
 
         running: false,
+        paused: false,
         time: 40,
         score: 0,
         combo: 0,
@@ -2227,11 +2530,16 @@
       let countdownInterval = null;
       let spawnTimeout = null;
       let feverTimeout = null;
+      let feverEndsAt = 0;
+      let feverRemainingMs = 0;
       let shakeTimeout = null;
       let finishTimeout = null;
       let beatInterval = null;
       let flashTimeout = null;
+      let scoreBumpTimeout = null;
+      let cheerPopTimeout = null;
       const holeTimers = Array(9).fill(null);
+      const holeMissTimers = Array(9).fill(null);
 
       // Persistence helpers
       function sanitizeText(val, maxLen) {
@@ -3756,9 +4064,79 @@
         return JERK_EXCUSES;
       }
 
+      function syncWeatherTheme(phase = null) {
+        if (typeof document === "undefined" || !document.body || !document.body.classList) return;
+        document.body.classList.remove("weather-cloudy", "weather-clearing", "weather-sunny");
+        if (phase === "cloudy" || phase === "clearing" || phase === "sunny") {
+          document.body.classList.add(`weather-${phase}`);
+        }
+      }
+
+      function setCheerMood(mood = "trio") {
+        if (!els.playCheerImg) return;
+        const map = {
+          trio: { src: "assets/trio.png", alt: "吉伊卡哇三人組應援" },
+          happy: { src: "assets/hachiware.png", alt: "小八開心應援" },
+          hype: { src: "assets/usagi.png", alt: "烏薩奇暴走應援" },
+          cry: { src: "assets/chiikawa-cry.png", alt: "小吉伊哭哭了" }
+        };
+        const meta = map[mood] || map.trio;
+        els.playCheerImg.src = meta.src;
+        els.playCheerImg.alt = meta.alt;
+        els.playCheerImg.classList.remove("cheer-pop");
+        void els.playCheerImg.offsetWidth;
+        els.playCheerImg.classList.add("cheer-pop");
+        if (cheerPopTimeout) clearTimeout(cheerPopTimeout);
+        cheerPopTimeout = setTimeout(() => {
+          cheerPopTimeout = null;
+          if (els.playCheerImg) els.playCheerImg.classList.remove("cheer-pop");
+        }, 360);
+      }
+
+      function setBossCue(phase = "ready") {
+        if (!els.bossCue) return;
+        els.bossCue.classList.remove("is-ready", "is-busy", "is-queued");
+        if (els.bossBtn) els.bossBtn.classList.toggle("is-ready", phase === "ready");
+        if (phase === "windup") {
+          els.bossCue.textContent = "🤬 韓女開罵蓄力中⋯";
+          els.bossCue.classList.add("is-busy");
+        } else if (phase === "recover") {
+          els.bossCue.textContent = "😭 歐巴求饒中⋯";
+          els.bossCue.classList.add("is-busy");
+        } else if (phase === "queued") {
+          els.bossCue.textContent = "⚡ 下一擊已蓄勢待發！";
+          els.bossCue.classList.add("is-queued");
+        } else if (phase === "ko") {
+          els.bossCue.textContent = "🚀 發射外太空！！";
+          els.bossCue.classList.add("is-queued");
+        } else {
+          els.bossCue.textContent = "💥 可以敲了！點他！";
+          els.bossCue.classList.add("is-ready");
+        }
+      }
+
+      function bumpScoreStat() {
+        if (!els.playScore) return;
+        els.playScore.classList.remove("bump");
+        void els.playScore.offsetWidth;
+        els.playScore.classList.add("bump");
+        if (scoreBumpTimeout) clearTimeout(scoreBumpTimeout);
+        scoreBumpTimeout = setTimeout(() => {
+          scoreBumpTimeout = null;
+          if (els.playScore) els.playScore.classList.remove("bump");
+        }, 230);
+      }
+
+      function computeRank(score, wasKo) {
+        if (wasKo && score >= 50) return { grade: "S+", label: "銀河討伐神", cls: "rank-sp" };
+        if (wasKo || score >= 35) return { grade: "S", label: "暴走大將軍", cls: "rank-s" };
+        if (score >= 18) return { grade: "A", label: "放晴小能手", cls: "rank-a" };
+        return { grade: "B", label: "暖身解氣王", cls: "rank-b" };
+      }
+
       function syncTopBar() {
         els.totalPill.textContent = `🏆 累計敲飛 ${state.profile.totalBonked} 隻`;
-        const sunny = state.score >= 30 || state.profile.totalBonked >= 20;
+        const sunny = state.score >= 25 || state.profile.totalBonked >= 20;
         els.moodBadge.textContent = sunny ? "☀️ 心情大放晴！" : "🌧️ 德國陰鬱防線";
         els.moodBadge.classList.toggle("sunny", sunny);
 
@@ -3873,6 +4251,10 @@
           clearTimeout(holeTimers[idx]);
           holeTimers[idx] = null;
         }
+        if (holeMissTimers[idx]) {
+          clearTimeout(holeMissTimers[idx]);
+          holeMissTimers[idx] = null;
+        }
         const h = state.holes[idx];
         h.active = false;
         h.hit = false;
@@ -3883,7 +4265,7 @@
 
         const dom = getHoleEls(idx);
         if (!dom) return;
-        dom.btn.classList.remove("windup", "hit", "hit-sun", "hit-boss", "hit-ally", "is-ally", "is-fast");
+        dom.btn.classList.remove("windup", "hit", "miss", "hit-sun", "hit-boss", "hit-ally", "is-ally", "is-fast");
         if (dom.target) dom.target.classList.remove("up");
         if (dom.hp) {
           dom.hp.textContent = "";
@@ -3893,6 +4275,7 @@
 
       function updatePlayHud() {
         els.playTime.textContent = `${state.time}s`;
+        els.playTime.classList.toggle("urgent", state.running && state.time > 0 && state.time <= 5);
         els.playScore.textContent = String(state.score);
         els.playCombo.textContent = `x${state.combo}`;
         els.playCombo.classList.toggle("hot", state.combo >= 6 && state.combo < 10);
@@ -3910,6 +4293,10 @@
         } else {
           els.playSkyLabel.textContent = "🌧️ 德國濕冷陰天・準備驅散烏雲";
           els.playSkyFill.style.background = "linear-gradient(90deg, #9FB6C8, #FFD86B)";
+        }
+
+        if (state.running) {
+          syncWeatherTheme((skyPct >= 100 || state.fever) ? "sunny" : skyPct >= 50 ? "clearing" : "cloudy");
         }
 
         const isSunny = state.score >= 25 || state.profile.totalBonked >= 20;
@@ -3946,9 +4333,12 @@
           clearTimeout(feverTimeout);
           feverTimeout = null;
         }
+        feverEndsAt = 0;
+        feverRemainingMs = 0;
         state.fever = false;
         els.gameCard.classList.remove("bonk-fever");
         els.playFeverBadge.classList.remove("active");
+        if (state.running) updatePlayHud();
       }
 
       function activateFever() {
@@ -3956,9 +4346,13 @@
         const secTxt = state.weapon === "wand" ? "7 秒" : "5 秒";
         if (feverTimeout) clearTimeout(feverTimeout);
         state.fever = true;
+        feverEndsAt = Date.now() + dur;
+        feverRemainingMs = dur;
         els.gameCard.classList.add("bonk-fever");
         els.playFeverBadge.textContent = `🔥 呀哈暴走 FEVER ×2（${secTxt}）！全場無誤擊狂敲！`;
         els.playFeverBadge.classList.add("active");
+        setCheerMood("hype");
+        syncWeatherTheme("sunny");
         feverTimeout = setTimeout(() => {
           clearFever();
         }, dur);
@@ -3971,14 +4365,109 @@
         }
         const bpmMs = intense ? 390 : 540;
         beatInterval = setInterval(() => {
-          if (!state.running) return;
+          if (!state.running || state.paused) return;
           SoundFX.beatTick(state.beatStep, intense || state.fever);
           state.beatStep += 1;
         }, bpmMs);
       }
 
+      function startCountdown() {
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        const mode = getMode();
+        countdownInterval = setInterval(() => {
+          if (!state.running || state.paused) return;
+          state.time = Math.max(0, state.time - 1);
+          if (state.time <= 3 && state.time > 0) {
+            SoundFX.tone(880, 0.045, "triangle", 0.045);
+          }
+          if (state.time <= mode.bossTrigger && state.time > 0 && !state.bossPhase) {
+            startFinalBossPhase();
+          }
+          if (state.time <= 0) {
+            finishGame();
+            return;
+          }
+          updatePlayHud();
+        }, 1000);
+      }
+
+      function pauseGame() {
+        if (!state.running || state.paused || state.bossKo) return;
+        state.paused = true;
+        if (countdownInterval) {
+          clearInterval(countdownInterval);
+          countdownInterval = null;
+        }
+        if (spawnTimeout) {
+          clearTimeout(spawnTimeout);
+          spawnTimeout = null;
+        }
+        if (beatInterval) {
+          clearInterval(beatInterval);
+          beatInterval = null;
+        }
+        if (bossImpactTimeout) {
+          clearTimeout(bossImpactTimeout);
+          bossImpactTimeout = null;
+        }
+        if (bossRecoverTimeout) {
+          clearTimeout(bossRecoverTimeout);
+          bossRecoverTimeout = null;
+        }
+        if (ultImpactTimeout) {
+          clearTimeout(ultImpactTimeout);
+          ultImpactTimeout = null;
+        }
+        if (state.fever && feverTimeout) {
+          clearTimeout(feverTimeout);
+          feverTimeout = null;
+          feverRemainingMs = Math.max(0, feverEndsAt - Date.now());
+        }
+        bossBusy = false;
+        bossQueuedHit = false;
+        bossQueuedPos = null;
+        els.bossBtn.classList.remove("windup", "hit", "is-ready");
+        for (let i = 0; i < 9; i++) {
+          hideHole(i);
+        }
+        SoundFX.stopWail();
+        els.pauseOverlay.classList.add("visible");
+        els.btnPlayPause.textContent = "▶ 繼續";
+      }
+
+      function resumeGame() {
+        if (!state.running || !state.paused) return;
+        state.paused = false;
+        els.pauseOverlay.classList.remove("visible");
+        els.btnPlayPause.textContent = "⏸️ 暫停";
+        if (state.fever) {
+          if (feverRemainingMs > 0) {
+            const rem = feverRemainingMs;
+            feverEndsAt = Date.now() + rem;
+            feverTimeout = setTimeout(() => {
+              clearFever();
+            }, rem);
+          } else {
+            clearFever();
+          }
+        }
+        startBeat(state.bossPhase);
+        startCountdown();
+        if (!state.bossPhase) {
+          scheduleNextSpawn(420);
+        } else {
+          setBossCue("ready");
+        }
+        updatePlayHud();
+        SoundFX.tap();
+      }
+
       function stopGame() {
         state.running = false;
+        state.paused = false;
         state.bossPhase = false;
         if (countdownInterval) {
           clearInterval(countdownInterval);
@@ -4020,10 +4509,20 @@
           clearTimeout(ultImpactTimeout);
           ultImpactTimeout = null;
         }
+        if (scoreBumpTimeout) {
+          clearTimeout(scoreBumpTimeout);
+          scoreBumpTimeout = null;
+        }
+        if (cheerPopTimeout) {
+          clearTimeout(cheerPopTimeout);
+          cheerPopTimeout = null;
+        }
         for (let i = 0; i < 9; i++) {
           hideHole(i);
         }
         state.fever = false;
+        feverEndsAt = 0;
+        feverRemainingMs = 0;
         bossBusy = false;
         bossQueuedHit = false;
         bossQueuedPos = null;
@@ -4031,7 +4530,12 @@
         lastScheduledGuyDur = 0;
         els.gameCard.classList.remove("bonk-fever", "bonk-shake");
         els.playFeverBadge.classList.remove("active");
-        els.bossBtn.classList.remove("windup", "hit");
+        els.playTime.classList.remove("urgent");
+        els.playScore.classList.remove("bump");
+        if (els.playCheerImg) els.playCheerImg.classList.remove("cheer-pop");
+        els.pauseOverlay.classList.remove("visible");
+        els.btnPlayPause.textContent = "⏸️ 暫停";
+        els.bossBtn.classList.remove("windup", "hit", "is-ready");
         els.bossArt.classList.remove("launched");
         els.bossStage.classList.remove("active");
         els.playGrid.style.display = "";
@@ -4054,6 +4558,9 @@
         }
         if (targetEl !== els.screenPlay && targetEl !== els.screenResult) {
           stopFx();
+        }
+        if (targetEl === els.screenHome || targetEl === els.screenCodex) {
+          syncWeatherTheme(null);
         }
         [els.screenHome, els.screenPlay, els.screenResult, els.screenCodex].forEach((s) => {
           s.classList.toggle("active", s === targetEl);
@@ -4111,6 +4618,8 @@
         els.playGrid.style.display = "none";
         els.bossStage.classList.add("active");
         els.bossBtn.classList.remove("windup", "hit");
+        setBossCue("ready");
+        setCheerMood("hype");
         els.playShout.textContent = `🚨 終極「${getBossDisplayName()}」總司令現身！照節奏狠敲 ${mode.bossHp} 下轟上外太空！`;
         updateFinalBossUI();
         updateUltBar();
@@ -4143,6 +4652,8 @@
         bossBusy = false;
         bossQueuedHit = false;
         bossQueuedPos = null;
+        setBossCue("ko");
+        setCheerMood("hype");
 
         const { impactSec } = SoundFX.wail("ko", state.combo);
         SoundFX.launchKo(impactSec);
@@ -4163,6 +4674,7 @@
           triggerCardShake();
           SoundFX.vibrate([35, 25, 35, 25, 100]);
           launchConfetti();
+          bumpScoreStat();
           updatePlayHud();
 
           if (finishTimeout) clearTimeout(finishTimeout);
@@ -4189,10 +4701,12 @@
       }
 
       function handleFinalBossHit(evt) {
-        if (!state.running || !state.bossPhase || state.bossKo) return;
+        if (!state.running || state.paused || !state.bossPhase || state.bossKo) return;
         if (bossBusy) {
           bossQueuedHit = true;
           bossQueuedPos = getElementCenter(els.bossBtn, evt);
+          setBossCue("queued");
+          SoundFX.vibrate(8);
           return;
         }
         const w = getWeapon();
@@ -4216,7 +4730,7 @@
         els.bossFx.textContent = w.emoji;
 
         const applyBossImpact = () => {
-          if (!state.running || state.bossKo) return;
+          if (!state.running || state.paused || state.bossKo) return;
           els.bossBtn.classList.remove("windup", "hit");
           void els.bossBtn.offsetWidth;
           els.bossBtn.classList.add("hit");
@@ -4230,23 +4744,30 @@
           });
           els.playShout.textContent = `${w.emoji} ${w.word} 狠敲爆擊 +${pts}！（還差 ${state.bossHp} 下發射外太空！）`;
           updateFinalBossUI();
+          els.bossQuote.textContent = BOSS_HIT_QUOTES[state.combo % BOSS_HIT_QUOTES.length];
+          bumpScoreStat();
+          setCheerMood(state.combo >= 4 || state.fever ? "hype" : "happy");
           updatePlayHud();
 
           if (impactSec > 0) {
+            setBossCue(bossQueuedHit ? "queued" : "recover");
             const recoverMs = Math.round(Math.max(420, Math.min(720, (guyDurSec || 0.58) * 720)));
             if (bossRecoverTimeout) clearTimeout(bossRecoverTimeout);
             bossRecoverTimeout = setTimeout(() => {
               bossRecoverTimeout = null;
               bossBusy = false;
-              if (bossQueuedHit && state.running && state.bossPhase && !state.bossKo) {
+              if (bossQueuedHit && state.running && !state.paused && state.bossPhase && !state.bossKo) {
                 const qPos = bossQueuedPos;
                 bossQueuedHit = false;
                 bossQueuedPos = null;
                 handleFinalBossHit(qPos ? { clientX: qPos.x, clientY: qPos.y } : null);
+              } else if (state.running && state.bossPhase && !state.bossKo) {
+                setBossCue("ready");
               }
             }, recoverMs);
           } else {
             bossBusy = false;
+            setBossCue("ready");
           }
         };
 
@@ -4254,6 +4775,7 @@
           bossBusy = true;
           bossQueuedHit = false;
           bossQueuedPos = null;
+          setBossCue("windup");
           els.bossBtn.classList.remove("hit");
           els.bossBtn.classList.add("windup");
           spawnHitBurst(pos.x, pos.y, {
@@ -4275,7 +4797,7 @@
 
       // Ultimate Nuke
       function handleUlt(evt) {
-        if (!state.running || state.rage < 100) return;
+        if (!state.running || state.paused || state.rage < 100) return;
         state.rage = 0;
         state.runUsedUlt = true;
         state.profile.ultsUsed += 1;
@@ -4316,6 +4838,7 @@
           triggerScreenFlash();
           triggerCardShake();
           activateFever();
+          bumpScoreStat();
           SoundFX.vibrate([40, 25, 50]);
           spawnHitBurst(pos.x, pos.y, { word: "核彈清場!", color: "#FFD86B", big: true, shards: 24 });
 
@@ -4413,7 +4936,7 @@
       }
 
       function spawnTarget(forcedIndex = null, forcedType = null) {
-        if (!state.running || state.bossPhase) return;
+        if (!state.running || state.paused || state.bossPhase) return;
         renderPlayGrid();
         const mode = getMode();
         const isWave2 = state.time <= Math.ceil(mode.time * 0.68);
@@ -4535,8 +5058,25 @@
 
       function handleHoleTap(idx, evt) {
         const hole = state.holes[idx];
-        if (!state.running || state.bossPhase || !hole || !hole.active || hole.hit || hole.windingUp) return;
+        if (!state.running || state.paused || state.bossPhase || !hole) return;
         const dom = getHoleEls(idx);
+        if (!hole.active) {
+          if (dom && dom.btn) {
+            dom.btn.classList.remove("miss");
+            void dom.btn.offsetWidth;
+            dom.btn.classList.add("miss");
+            if (holeMissTimers[idx]) clearTimeout(holeMissTimers[idx]);
+            holeMissTimers[idx] = setTimeout(() => {
+              holeMissTimers[idx] = null;
+              dom.btn.classList.remove("miss");
+            }, 180);
+          }
+          const missPos = getElementCenter(dom && dom.btn, evt);
+          spawnHitBurst(missPos.x, missPos.y, { word: "咻~", color: "#B5D9F5", big: false, shards: 3 });
+          SoundFX.tone(240, 0.045, "sine", 0.035, 0, 170);
+          return;
+        }
+        if (hole.hit || hole.windingUp) return;
         const w = getWeapon();
 
         // Ally trap: flash crying Chiikawa, -2 clamped >= 0, reset combo
@@ -4557,6 +5097,7 @@
             if (dom.pop) dom.pop.textContent = "誤擊 -2";
             if (dom.wfx) dom.wfx.textContent = "🥺";
           }
+          setCheerMood("cry");
           els.playShout.textContent = ALLY_MSG.roast;
           updatePlayHud();
           holeTimers[idx] = setTimeout(() => hideHole(idx), 340);
@@ -4669,6 +5210,8 @@
             }
             if (dom.wfx) dom.wfx.textContent = "☀️";
           }
+          setCheerMood("happy");
+          bumpScoreStat();
           els.playShout.textContent = SUN_MSG.roast;
           if (state.combo >= 6 && !state.fever && !state.bossPhase) activateFever();
           updatePlayHud();
@@ -4740,6 +5283,8 @@
 
           const roast = targetData && targetData.roast ? targetData.roast : `${w.emoji} 敲飛紅旗怪！`;
           els.playShout.textContent = state.fever ? `🔥 FEVER ×2 (+${pts})｜${roast}` : roast;
+          bumpScoreStat();
+          setCheerMood((state.combo >= 4 || state.fever || targetType === "boss") ? "hype" : "happy");
           if (state.combo >= 6 && !state.fever && !state.bossPhase) activateFever();
           updatePlayHud();
           const holdMs = guyDurSec > 0
@@ -4780,8 +5325,10 @@
         const mode = getMode();
         const w = getWeapon();
 
+        preloadClipAssets();
         state.mode = "normal";
         state.running = true;
+        state.paused = false;
         state.time = mode.time;
         state.score = 0;
         state.combo = 0;
@@ -4806,6 +5353,8 @@
 
         els.playGrid.style.display = "";
         els.bossStage.classList.remove("active");
+        setCheerMood("trio");
+        setBossCue("ready");
         els.playShout.textContent = `手持「${w.emoji} ${w.name}」開戰！${w.perk}`;
 
         showScreen(els.screenPlay);
@@ -4814,18 +5363,7 @@
         startBeat(false);
 
         scheduleNextSpawn(420);
-        countdownInterval = setInterval(() => {
-          if (!state.running) return;
-          state.time = Math.max(0, state.time - 1);
-          if (state.time <= mode.bossTrigger && state.time > 0 && !state.bossPhase) {
-            startFinalBossPhase();
-          }
-          if (state.time <= 0) {
-            finishGame();
-            return;
-          }
-          updatePlayHud();
-        }, 1000);
+        startCountdown();
       }
 
       function evaluateNewBadges() {
@@ -4870,11 +5408,15 @@
         saveProfile();
 
         // Render Result Screen
+        const rank = computeRank(state.score, wasKo);
+        els.resultRank.textContent = `${rank.grade}・${rank.label}`;
+        els.resultRank.className = `result-rank ${rank.cls}`;
         els.resultBadge.classList.toggle("visible", isNewBest);
         els.resScore.textContent = String(state.score);
         els.resMaxCombo.textContent = `x${state.maxCombo}`;
         els.resBonked.textContent = String(state.runBonked);
         els.resBest.textContent = String(state.profile.bestByMode.normal || 0);
+        els.resBreakdown.textContent = `紅旗怪 ${state.runCounts.jerk}・快閃 ${state.runCounts.fast}・海王 ${state.runCounts.boss}・陽光 ${state.runCounts.sun}`;
 
         if (wasKo && state.score >= 55) {
           els.resultMascot.src = "assets/trio.png";
@@ -4910,6 +5452,7 @@
         }
 
         showScreen(els.screenResult);
+        syncWeatherTheme(wasKo || state.score >= 25 ? "sunny" : "clearing");
         SoundFX.victory();
         launchConfetti();
       }
@@ -5018,8 +5561,9 @@
         const mode = getMode();
         const w = getWeapon();
         const bossName = getBossDisplayName();
+        const rank = computeRank(state.score, state.runKoCount > 0 || state.bossKo);
         const koTxt = state.runKoCount > 0 ? `終極「${bossName}」已發射外太空 🚀` : "下次補他一記核彈！";
-        const text = `🔨 紅旗渣男討伐戰報告\n模式：${mode.label}｜神器：${w.emoji} ${w.name}\n狂轟 ${state.score} 分（最高連擊 x${state.maxCombo}・敲飛 ${state.runBonked} 隻）｜${koTxt}\n德國陰天退散、爛藉口退散！來敲兩下超解氣：\n${SHARE_URL}`;
+        const text = `🔨 紅旗渣男討伐戰報告\n關卡：${mode.label}｜神器：${w.emoji} ${w.name}｜評級：${rank.grade} ${rank.label}\n狂轟 ${state.score} 分（最高連擊 x${state.maxCombo}・敲飛 ${state.runBonked} 隻）｜${koTxt}\n德國陰天退散、爛藉口退散！來敲兩下超解氣：\n${SHARE_URL}`;
         SoundFX.tap();
         try {
           if (navigator && typeof navigator.share === "function") {
@@ -5180,6 +5724,16 @@
       bindFastTap(els.btnUlt, (evt) => handleUlt(evt));
       bindFastTap(els.bossBtn, (evt) => handleFinalBossHit(evt));
 
+      els.btnPlayPause.addEventListener("click", () => {
+        if (!state.running) return;
+        if (state.paused) resumeGame();
+        else pauseGame();
+      });
+
+      els.btnPlayResume.addEventListener("click", () => {
+        resumeGame();
+      });
+
       els.btnPlayAbort.addEventListener("click", () => {
         SoundFX.tap();
         stopGame();
@@ -5202,7 +5756,11 @@
         });
         document.addEventListener("visibilitychange", () => {
           if (document.hidden) {
-            SoundFX.stopWail();
+            if (state.running && !state.paused && !state.bossKo) {
+              pauseGame();
+            } else {
+              SoundFX.stopWail();
+            }
             stopSilentAudioKeeper();
           } else if (!state.muted && audioUnlocked) {
             startSilentAudioKeeper();
